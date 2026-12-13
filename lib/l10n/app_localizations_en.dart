@@ -1,0 +1,446 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'FarmWise';
+
+  @override
+  String get appTagline => 'Every crop gets an answer.';
+
+  @override
+  String get a00Checking => 'Opening FarmWise…';
+
+  @override
+  String get a00CheckingLabel => 'Checking session';
+
+  @override
+  String get a00RetryMessage =>
+      'Couldn\'t check your session. Check your connection and try again.';
+
+  @override
+  String get a00TryAgain => 'Try again';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get a01Title => 'Sign in';
+
+  @override
+  String get a01Subtitle => 'Use your assigned phone number and password.';
+
+  @override
+  String get a01PhoneLabel => 'Phone number';
+
+  @override
+  String get a01PhoneHint => 'Enter phone number';
+
+  @override
+  String get a01PasswordLabel => 'Password';
+
+  @override
+  String get a01PasswordHint => 'Enter password';
+
+  @override
+  String get a01ShowPassword => 'Show password';
+
+  @override
+  String get a01HidePassword => 'Hide password';
+
+  @override
+  String get a01Submit => 'Sign in';
+
+  @override
+  String get a01PhoneRequired => 'Enter your phone number.';
+
+  @override
+  String get a01PasswordRequired => 'Enter your password.';
+
+  @override
+  String get a01ErrorInvalid => 'Phone number or password is incorrect.';
+
+  @override
+  String get a01ErrorExpired =>
+      'Your session expired. Sign in again to continue.';
+
+  @override
+  String get a01ErrorRateLimited =>
+      'Too many attempts. Wait a minute and try again.';
+
+  @override
+  String get a01ErrorUnavailable =>
+      'Couldn\'t reach FarmWise. Check your connection and try again.';
+
+  @override
+  String get a01ErrorUnsupported =>
+      'This account can\'t use the app. Contact your coordinator.';
+
+  @override
+  String get a01ErrorUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get mockModeLabel => 'Mock data';
+
+  @override
+  String get signOutDialogTitle => 'Sign out?';
+
+  @override
+  String get signOutDialogBody =>
+      'You\'ll need your phone number and password to sign in again.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get homePlaceholderFarmer =>
+      'Farmer home (F01) is built by the crop reporting owner.';
+
+  @override
+  String get homePlaceholderExpert =>
+      'Expert home (E01) is built by the expert review owner.';
+
+  @override
+  String signedInAs(String role) {
+    return 'Signed in as $role';
+  }
+
+  @override
+  String get roleFarmer => 'farmer';
+
+  @override
+  String get roleExpert => 'extension worker';
+
+  @override
+  String get a01NewHere => 'New to FarmWise?';
+
+  @override
+  String get a01CreateAccount => 'Create an account';
+
+  @override
+  String get a01ErrorPending =>
+      'Your account is waiting for approval. You can sign in once your office approves it.';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get a02Title => 'Create your account';
+
+  @override
+  String get a02Subtitle => 'Tell us how you will use FarmWise.';
+
+  @override
+  String get a02Step => 'Step 1 of 3: account type';
+
+  @override
+  String get a02FarmerTitle => 'I am a farmer';
+
+  @override
+  String get a02FarmerBody =>
+      'Report crop problems with a photo and get early answers and expert replies.';
+
+  @override
+  String get a02WorkerTitle => 'I am an extension worker';
+
+  @override
+  String get a02WorkerBody =>
+      'Review cases from your woreda and reply to farmers.';
+
+  @override
+  String get a02WorkerNote => 'Needs approval before you can sign in';
+
+  @override
+  String get a02Continue => 'Continue';
+
+  @override
+  String get a02HaveAccount => 'Already have an account?';
+
+  @override
+  String get a02SignIn => 'Sign in';
+
+  @override
+  String get a03FarmerTitle => 'Farmer account';
+
+  @override
+  String get a03WorkerTitle => 'Extension worker account';
+
+  @override
+  String get a03Step => 'Step 2 of 3';
+
+  @override
+  String get a03NameLabel => 'Full name';
+
+  @override
+  String get a03NameHint => 'Your name';
+
+  @override
+  String get a03NameRequired => 'Enter your name.';
+
+  @override
+  String get a03WoredaLabel => 'Woreda';
+
+  @override
+  String get a03WorkerWoredaLabel => 'Assigned woreda';
+
+  @override
+  String get a03WoredaHint => 'Choose your woreda';
+
+  @override
+  String get a03WoredaRequired => 'Choose your woreda.';
+
+  @override
+  String get a03WoredaRetry => 'Retry';
+
+  @override
+  String get a03PasswordHint => 'Create a password';
+
+  @override
+  String get a03PasswordHelper => 'Use at least 8 characters.';
+
+  @override
+  String get a03PasswordTooShort => 'Use at least 8 characters.';
+
+  @override
+  String get a03PhoneInvalid =>
+      'Enter the 9 digits after +251, starting with 9 or 7.';
+
+  @override
+  String get a03PhoneTaken =>
+      'An account with this phone number already exists. Sign in instead.';
+
+  @override
+  String get a03CreateFarmer => 'Create account';
+
+  @override
+  String get a03SubmitWorker => 'Submit for approval';
+
+  @override
+  String get a03Terms =>
+      'By creating an account you agree to the FarmWise terms.';
+
+  @override
+  String get a04Title => 'You are all set';
+
+  @override
+  String get a04Subtitle => 'Your farmer account is ready.';
+
+  @override
+  String get a04Next => 'What you can do now';
+
+  @override
+  String get a04Item1Title => 'Report a crop problem';
+
+  @override
+  String get a04Item1Body => 'Take a photo and describe what you see.';
+
+  @override
+  String get a04Item2Title => 'Get an early answer';
+
+  @override
+  String get a04Item2Body => 'Preliminary feedback from AI, not a diagnosis.';
+
+  @override
+  String get a04Item3Title => 'Hear from an expert';
+
+  @override
+  String get a04Item3Body => 'An extension worker in your woreda can reply.';
+
+  @override
+  String get a04GoHome => 'Go to home';
+
+  @override
+  String get a05Title => 'Waiting for approval';
+
+  @override
+  String get a05Subtitle => 'We are checking your details.';
+
+  @override
+  String get a05Next => 'What happens next';
+
+  @override
+  String get a05Step1 => 'Details sent';
+
+  @override
+  String get a05Step2 => 'Your office confirms your staff ID and woreda';
+
+  @override
+  String get a05Step3 => 'You can sign in and review cases';
+
+  @override
+  String get a05Note =>
+      'You can only see cases from the woreda you are approved for.';
+
+  @override
+  String get a05BackToSignIn => 'Back to sign in';
+
+  @override
+  String get a03RegionLabel => 'Region';
+
+  @override
+  String get a03RegionHint => 'Choose your region';
+
+  @override
+  String get a03RegionRequired => 'Choose your region.';
+
+  @override
+  String get a03ZoneLabel => 'Zone';
+
+  @override
+  String get a03ZoneHint => 'Choose your zone';
+
+  @override
+  String get a03ZoneRequired => 'Choose your zone.';
+
+  @override
+  String get a03AreasLoadFailed =>
+      'Couldn\'t load the list. Check your connection.';
+
+  @override
+  String get a03Search => 'Search';
+
+  @override
+  String get a03NoMatches => 'No matches. Check the spelling.';
+
+  @override
+  String get a03InviteRequired => 'Enter your invite code.';
+
+  @override
+  String get a03InviteInvalid =>
+      'This invite code is not valid. Check it, or ask your office for a new one.';
+
+  @override
+  String get oSkip => 'Skip';
+
+  @override
+  String get oNext => 'Next';
+
+  @override
+  String oProgress(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get o1Title => 'Show us what is wrong with your crop';
+
+  @override
+  String get o1Body =>
+      'Take a clear photo of the affected leaf or stem and add a few words about what you see.';
+
+  @override
+  String get o1PhotoLabel => 'Farmer taking a photo of a maize leaf';
+
+  @override
+  String get o1CardTitle => 'Photo added';
+
+  @override
+  String get o1CardBody => 'Maize, example report';
+
+  @override
+  String get o2Title => 'Get an early answer';
+
+  @override
+  String get o2Body =>
+      'Our AI gives a first assessment of the photo. It is a starting point, not a diagnosis.';
+
+  @override
+  String get o2PhotoLabel => 'Tomato leaf with brown spots';
+
+  @override
+  String get o2CardLabel => 'Possible issue';
+
+  @override
+  String get o2CardResult => 'Example result';
+
+  @override
+  String get o2CardConfidence => 'Fairly sure';
+
+  @override
+  String get o3Title => 'Hear from an expert near you';
+
+  @override
+  String get o3Body =>
+      'An extension worker in your woreda can review your case and reply in the app.';
+
+  @override
+  String get o3PhotoLabel =>
+      'Extension worker checking a maize leaf with a farmer';
+
+  @override
+  String get o3CardTitle => 'Extension worker';
+
+  @override
+  String get o3CardSubtitle => 'Your woreda';
+
+  @override
+  String get o3CardBody =>
+      'Please arrange a field inspection with your local extension worker.';
+
+  @override
+  String get o3CreateAccount => 'Create an account';
+
+  @override
+  String get o3HaveAccount => 'I already have an account';
+
+  @override
+  String get phoneHint => '9XX XXX XXX';
+
+  @override
+  String get phoneHelper => 'Ethiopian mobile number, starting with 9 or 7.';
+
+  @override
+  String get phoneIncomplete => 'Enter all 9 digits after +251.';
+
+  @override
+  String get a01CardTitle => 'Welcome back';
+
+  @override
+  String get a03DetailsTitle => 'Your details';
+
+  @override
+  String get a03DetailsBody =>
+      'We use these to set up your account and connect you to your woreda.';
+
+  @override
+  String get a03Continue => 'Continue';
+
+  @override
+  String get a03InviteTitle => 'Enter your invite code';
+
+  @override
+  String get a03InviteBody =>
+      'Your office gives each staff member their own code. It works once.';
+
+  @override
+  String get a03InviteStep => 'Step 3 of 3';
+
+  @override
+  String get a03InviteIncomplete =>
+      'Enter all 8 characters of your invite code.';
+
+  @override
+  String get a03InviteSemantic => 'Invite code, 8 characters';
+
+  @override
+  String get a04CardTitle => 'Account created';
+
+  @override
+  String get a05CardTitle => 'Request sent';
+
+  @override
+  String get a05CardSubtitle => 'Your office will check it';
+
+  @override
+  String get authFarmerPhotoLabel =>
+      'Farmer standing in a bean field, holding fresh green beans';
+
+  @override
+  String get authWorkerPhotoLabel =>
+      'Extension worker checking crops in a field with a clipboard';
+}
