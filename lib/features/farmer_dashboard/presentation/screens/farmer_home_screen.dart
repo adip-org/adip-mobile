@@ -421,9 +421,9 @@ Future<void> _confirmSignOut(BuildContext context, WidgetRef ref) async {
       title: Text(l10n.signOutDialogTitle),
       content: Text(l10n.signOutDialogBody),
       actions: [
-        TextButton(
+        OutlinedButton(
           onPressed: () => Navigator.pop(context, false),
-          child: Text(l10n.cancel),
+          child: Text(l10n.signOutStaySignedIn),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, true),

@@ -269,5 +269,16 @@
   "f04NoAiFeedbackYet": "No preliminary AI feedback yet.",
   "f04UnavailableTitle": "This case is unavailable",
   "f04UnavailableBody": "It may have been removed or belongs to another account.",
-  "f04BackToCases": "Back to cases"
+  "f04BackToCases": "Back to cases",
+  "f02PickerUnavailable": "Camera or gallery picker is not available on this device.",
+  "f04PossibleIssue": "Possible issue",
+  "f04HowSure": "How sure",
+  "f04ConfidenceLow": "Low confidence",
+  "f04ConfidenceFair": "Fairly sure",
+  "f04ConfidenceHigh": "Very sure",
+  "f04ConfidenceHint": "Shown only when the AI service returns it.",
+  "f04NextStepsHeading": "What you can do now",
+  "f04NextStepNearby": "Check nearby plants for the same signs.",
+  "f04NextStepExpert": "Ask an expert in your woreda to confirm.",
+  "signOutStaySignedIn": "Stay signed in"
 }

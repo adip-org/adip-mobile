@@ -79,7 +79,17 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
 
   Future<void> _pickPhoto(PhotoPickSource source) async {
     final l10n = AppLocalizations.of(context);
-    final picked = await ref.read(photoPickerServiceProvider).pickPhoto(source);
+    PhotoSelection? picked;
+    try {
+      picked = await ref.read(photoPickerServiceProvider).pickPhoto(source);
+    } on PhotoPickerUnavailableException {
+      if (mounted) {
+        ref
+            .read(newReportProvider.notifier)
+            .setPhotoError(l10n.f02PickerUnavailable);
+      }
+      return;
+    }
     if (picked == null) return;
     final mime = PhotoSelection.detectMime(picked.bytes);
     if (mime == null) {

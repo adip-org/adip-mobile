@@ -468,21 +468,153 @@ class _AiFeedbackSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    if (cropCase.assessment == null) {
+    final textTheme = Theme.of(context).textTheme;
+    final assessment = cropCase.assessment;
+    if (assessment == null) {
       return FwStateCard(
         title: l10n.f04PreliminaryHeading,
         body: l10n.f04NoAiFeedbackYet,
       );
     }
+
+    final confidence = assessment.confidence;
+    final segments = confidence == null
+        ? 0
+        : (confidence >= 0.8 ? 3 : (confidence >= 0.5 ? 2 : 1));
+    final confidenceLabel = switch (segments) {
+      3 => l10n.f04ConfidenceHigh,
+      2 => l10n.f04ConfidenceFair,
+      _ => l10n.f04ConfidenceLow,
+    };
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _AiSummaryCard(
-          assessment: cropCase.assessment!,
-          isEarlier: cropCase.workerReply != null,
+        _SurfaceCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.f04PossibleIssue,
+                style: textTheme.labelSmall?.copyWith(color: FwColors.inkSoft),
+              ),
+              const SizedBox(height: FwSpacing.s1),
+              Text(
+                switch (assessment.outcome) {
+                  AssessmentOutcome.successful =>
+                    assessment.label ?? l10n.f04StatusEarlyAnswer,
+                  AssessmentOutcome.uncertain => l10n.f04AiUncertain,
+                  AssessmentOutcome.unsupported => l10n.f04AiUnsupported,
+                  AssessmentOutcome.failed => l10n.f04AiFailedTitle,
+                  AssessmentOutcome.pending ||
+                  AssessmentOutcome.unknown => l10n.f04StatusCheckingPhoto,
+                },
+                style: textTheme.titleLarge,
+              ),
+              if (confidence != null) ...[
+                const SizedBox(height: FwSpacing.s3),
+                Row(
+                  children: [
+                    Text(l10n.f04HowSure, style: textTheme.bodySmall),
+                    const SizedBox(width: FwSpacing.s2),
+                    for (var i = 1; i <= 3; i++) ...[
+                      Container(
+                        width: 22,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: i <= segments ? FwColors.sprout : FwColors.line,
+                          borderRadius: BorderRadius.circular(FwRadius.pill),
+                        ),
+                      ),
+                      if (i < 3) const SizedBox(width: 4),
+                    ],
+                    const SizedBox(width: FwSpacing.s2),
+                    Expanded(
+                      child: Text(
+                        confidenceLabel,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: FwColors.forest,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: FwSpacing.s1),
+                Text(
+                  l10n.f04ConfidenceHint,
+                  style: textTheme.bodySmall?.copyWith(color: FwColors.inkSoft),
+                ),
+              ],
+            ],
+          ),
         ),
-        const SizedBox(height: FwSpacing.s3),
-        _DescriptionCard(symptoms: cropCase.symptoms),
+        if (assessment.outcome == AssessmentOutcome.successful) ...[
+          const SizedBox(height: FwSpacing.s3),
+          _SurfaceCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.f04NextStepsHeading, style: textTheme.titleMedium),
+                const SizedBox(height: FwSpacing.s3),
+                _NextStepRow(
+                  icon: Icons.visibility_outlined,
+                  text: l10n.f04NextStepNearby,
+                ),
+                const SizedBox(height: FwSpacing.s2),
+                _NextStepRow(
+                  icon: Icons.chat_bubble_outline,
+                  text: l10n.f04NextStepExpert,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: FwSpacing.s3),
+          Row(
+            children: [
+              const Icon(
+                Icons.warning_amber_rounded,
+                size: 18,
+                color: FwColors.inkSoft,
+              ),
+              const SizedBox(width: FwSpacing.s2),
+              Expanded(
+                child: Text(
+                  l10n.f04EarlyAssessmentNote,
+                  style: textTheme.bodySmall?.copyWith(color: FwColors.inkSoft),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _NextStepRow extends StatelessWidget {
+  const _NextStepRow({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          width: 32,
+          height: 32,
+          decoration: const BoxDecoration(
+            color: FwColors.fieldTint,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, size: 16, color: FwColors.field),
+        ),
+        const SizedBox(width: FwSpacing.s3),
+        Expanded(
+          child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
+        ),
       ],
     );
   }

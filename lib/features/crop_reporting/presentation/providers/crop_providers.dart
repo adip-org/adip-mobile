@@ -3,24 +3,19 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../../../core/config/app_config.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/network/dio_factory.dart';
 import '../../data/models/crop_models.dart';
 import '../../data/photo_picker_service.dart';
 import '../../data/repositories/crop_repository.dart';
-import '../../data/repositories/fake_crop_repository.dart';
 import '../../data/repositories/http_crop_repository.dart';
 
-final cropRepositoryProvider = Provider<CropRepository>((ref) {
-  final config = ref.watch(appConfigProvider);
-  return config.useMocks
-      ? FakeCropRepository()
-      : HttpCropRepository(ref.watch(cropDioProvider));
-});
+final cropRepositoryProvider = Provider<CropRepository>(
+  (ref) => HttpCropRepository(ref.watch(cropDioProvider)),
+);
 
 final photoPickerServiceProvider = Provider<PhotoPickerService>(
-  (ref) => SyntheticPhotoPickerService(),
+  (ref) => PlatformPhotoPickerService(),
 );
 
 final adminAreasProvider = FutureProvider<List<LookupItem>>((ref) async {

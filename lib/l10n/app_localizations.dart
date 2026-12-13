@@ -1467,6 +1467,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to cases'**
   String get f04BackToCases;
+
+  /// No description provided for @f02PickerUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera or gallery picker is not available on this device.'**
+  String get f02PickerUnavailable;
+
+  /// No description provided for @f04PossibleIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible issue'**
+  String get f04PossibleIssue;
+
+  /// No description provided for @f04HowSure.
+  ///
+  /// In en, this message translates to:
+  /// **'How sure'**
+  String get f04HowSure;
+
+  /// No description provided for @f04ConfidenceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low confidence'**
+  String get f04ConfidenceLow;
+
+  /// No description provided for @f04ConfidenceFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairly sure'**
+  String get f04ConfidenceFair;
+
+  /// No description provided for @f04ConfidenceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very sure'**
+  String get f04ConfidenceHigh;
+
+  /// No description provided for @f04ConfidenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown only when the AI service returns it.'**
+  String get f04ConfidenceHint;
+
+  /// No description provided for @f04NextStepsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What you can do now'**
+  String get f04NextStepsHeading;
+
+  /// No description provided for @f04NextStepNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Check nearby plants for the same signs.'**
+  String get f04NextStepNearby;
+
+  /// No description provided for @f04NextStepExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask an expert in your woreda to confirm.'**
+  String get f04NextStepExpert;
+
+  /// No description provided for @signOutStaySignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get signOutStaySignedIn;
 }
 
 class _AppLocalizationsDelegate

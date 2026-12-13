@@ -740,4 +740,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get f04BackToCases => 'Back to cases';
+
+  @override
+  String get f02PickerUnavailable =>
+      'Camera or gallery picker is not available on this device.';
+
+  @override
+  String get f04PossibleIssue => 'Possible issue';
+
+  @override
+  String get f04HowSure => 'How sure';
+
+  @override
+  String get f04ConfidenceLow => 'Low confidence';
+
+  @override
+  String get f04ConfidenceFair => 'Fairly sure';
+
+  @override
+  String get f04ConfidenceHigh => 'Very sure';
+
+  @override
+  String get f04ConfidenceHint => 'Shown only when the AI service returns it.';
+
+  @override
+  String get f04NextStepsHeading => 'What you can do now';
+
+  @override
+  String get f04NextStepNearby => 'Check nearby plants for the same signs.';
+
+  @override
+  String get f04NextStepExpert => 'Ask an expert in your woreda to confirm.';
+
+  @override
+  String get signOutStaySignedIn => 'Stay signed in';
 }
