@@ -12,6 +12,9 @@ import '../features/auth/presentation/screens/sign_up_screen.dart';
 import '../features/auth/presentation/screens/startup_screen.dart';
 import '../features/auth/presentation/screens/worker_invite_screen.dart';
 import '../features/auth/presentation/screens/worker_pending_screen.dart';
+import '../features/case_history/presentation/screens/case_detail_screen.dart';
+import '../features/case_history/presentation/screens/my_cases_screen.dart';
+import '../features/crop_reporting/presentation/screens/new_report_screen.dart';
 import '../features/expert_dashboard/presentation/screens/expert_home_screen.dart';
 import '../features/farmer_dashboard/presentation/screens/farmer_home_screen.dart';
 
@@ -27,7 +30,12 @@ abstract final class Routes {
   static const registerPending = '/register/pending'; // A05
   static const welcome = '/welcome'; // A04
   static const farmerHome = '/farmer/home';
+  static const cases = '/cases';
+  static const newCase = '/cases/new';
+  static const caseDetail = '/cases/:id';
   static const expertHome = '/expert/home';
+
+  static String caseDetailPath(String id) => '/cases/$id';
 
   /// Farmer-only and expert-only route prefixes, for the role guard.
   static const farmerPrefixes = ['/farmer', '/cases', '/notifications'];
@@ -111,6 +119,19 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.farmerHome,
         builder: (_, _) => const FarmerHomeScreen(),
+      ),
+      GoRoute(
+        path: Routes.cases,
+        builder: (_, _) => const MyCasesScreen(),
+      ),
+      GoRoute(
+        path: Routes.newCase,
+        builder: (_, _) => const NewReportScreen(),
+      ),
+      GoRoute(
+        path: Routes.caseDetail,
+        builder: (_, state) =>
+            CaseDetailScreen(caseId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: Routes.expertHome,

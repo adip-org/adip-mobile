@@ -1,0 +1,737 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
+
+import '../../../../app/router.dart';
+import '../../../../app/theme/fw_colors.dart';
+import '../../../../app/theme/fw_radius.dart';
+import '../../../../app/theme/fw_spacing.dart';
+import '../../../../core/network/app_failure.dart';
+import '../../../../core/widgets/fw_message_banner.dart';
+import '../../../../core/widgets/fw_state_card.dart';
+import '../../../../core/widgets/fw_status_pill.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../crop_reporting/data/models/crop_models.dart';
+import '../../../crop_reporting/presentation/providers/crop_providers.dart';
+import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
+import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
+
+enum _DetailTab { overview, aiFeedback, expert }
+
+/// F04 Case detail and preliminary AI / expert reply screen (owner: Henok).
+class CaseDetailScreen extends ConsumerStatefulWidget {
+  const CaseDetailScreen({super.key, required this.caseId});
+
+  final String caseId;
+
+  @override
+  ConsumerState<CaseDetailScreen> createState() => _CaseDetailScreenState();
+}
+
+class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
+  static const _uuid = Uuid();
+
+  _DetailTab _tab = _DetailTab.overview;
+  bool _requestingReview = false;
+  String? _referKey;
+  AppFailure? _referFailure;
+
+  Future<void> _requestReview(CropCase c) async {
+    setState(() {
+      _requestingReview = true;
+      _referFailure = null;
+      _referKey ??= _uuid.v4();
+    });
+    try {
+      final updated = await ref
+          .read(cropRepositoryProvider)
+          .referCase(c.id, _referKey!);
+      ref.read(farmerCasesProvider.notifier).upsertCase(updated);
+      ref.invalidate(caseDetailProvider(widget.caseId));
+    } on AppFailure catch (e) {
+      if (e.kind == FailureKind.conflict || e.kind == FailureKind.unavailable) {
+        ref.invalidate(caseDetailProvider(widget.caseId));
+      }
+      if (mounted) setState(() => _referFailure = e);
+    } finally {
+      if (mounted) setState(() => _requestingReview = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final caseAsync = ref.watch(caseDetailProvider(widget.caseId));
+
+    return caseAsync.when(
+      loading: () => Scaffold(
+        backgroundColor: FwColors.mist,
+        appBar: AppBar(
+          backgroundColor: FwColors.mist,
+          leading: BackButton(onPressed: () => _goBack(context)),
+        ),
+        body: const Center(child: CircularProgressIndicator()),
+      ),
+      error: (err, _) {
+        final unavailable =
+            err is AppFailure &&
+            (err.kind == FailureKind.notFound ||
+                err.kind == FailureKind.forbidden);
+        return Scaffold(
+          backgroundColor: FwColors.mist,
+          appBar: AppBar(
+            backgroundColor: FwColors.mist,
+            leading: BackButton(onPressed: () => _goBack(context)),
+          ),
+          body: Padding(
+            padding: const EdgeInsets.all(FwSpacing.page),
+            child: FwStateCard(
+              title: unavailable ? l10n.f04UnavailableTitle : l10n.f01LoadError,
+              body: unavailable
+                  ? l10n.f04UnavailableBody
+                  : l10n.a01ErrorUnavailable,
+              actionLabel: unavailable ? l10n.f04BackToCases : l10n.f01Retry,
+              onAction: unavailable
+                  ? () => context.go(Routes.cases)
+                  : () => ref.invalidate(caseDetailProvider(widget.caseId)),
+              icon: Icons.info_outline,
+              isDanger: !unavailable,
+            ),
+          ),
+        );
+      },
+      data: (c) => _buildLoaded(context, c, l10n),
+    );
+  }
+
+  void _goBack(BuildContext context) {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(Routes.cases);
+    }
+  }
+
+  Widget _buildLoaded(
+    BuildContext context,
+    CropCase c,
+    AppLocalizations l10n,
+  ) {
+    final (statusLabel, tone, showSpinner) = caseStatusDisplay(c, l10n);
+    final subtitleParts = [
+      formatCaseTimestamp(c.createdAt),
+      if (c.woredaName != null) c.woredaName!,
+    ];
+
+    return Scaffold(
+      backgroundColor: FwColors.mist,
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 248,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  CasePhotoImage(cropCase: c),
+                  const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          FwColors.photoScrim,
+                          Colors.transparent,
+                          FwColors.photoScrim,
+                        ],
+                      ),
+                    ),
+                  ),
+                  SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.all(FwSpacing.page),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              IconButton(
+                                tooltip: l10n.back,
+                                onPressed: () => _goBack(context),
+                                style: IconButton.styleFrom(
+                                  backgroundColor: FwColors.photoScrim,
+                                  foregroundColor: FwColors.surface,
+                                ),
+                                icon: const Icon(Icons.arrow_back),
+                              ),
+                              Expanded(
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      '${c.cropName} ${c.shortRef}',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(color: FwColors.surface),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    Text(
+                                      subtitleParts.join(', '),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(color: FwColors.mist),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: FwSpacing.touchTarget),
+                            ],
+                          ),
+                          const Spacer(),
+                          FwStatusPill(
+                            label: statusLabel,
+                            tone: tone,
+                            showSpinner: showSpinner,
+                          ),
+                          const SizedBox(height: FwSpacing.s2),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Transform.translate(
+              offset: const Offset(0, -14),
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: FwColors.mist,
+                  borderRadius: FwRadius.sheetTop,
+                ),
+                padding: const EdgeInsets.fromLTRB(
+                  FwSpacing.page,
+                  FwSpacing.s4,
+                  FwSpacing.page,
+                  FwSpacing.s8,
+                ),
+                child: c.status == CaseStatus.submitted && !c.referralPending
+                    ? _PendingBody(
+                        cropCase: c,
+                        onRefresh: () =>
+                            ref.invalidate(caseDetailProvider(widget.caseId)),
+                      )
+                    : _TabbedBody(
+                        cropCase: c,
+                        tab: _tab,
+                        onTabChanged: (t) => setState(() => _tab = t),
+                        requestingReview: _requestingReview,
+                        referFailure: _referFailure,
+                        onRequestReview: () => _requestReview(c),
+                      ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PendingBody extends StatelessWidget {
+  const _PendingBody({required this.cropCase, required this.onRefresh});
+
+  final CropCase cropCase;
+  final VoidCallback onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SurfaceCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2.5),
+                  ),
+                  const SizedBox(width: FwSpacing.s3),
+                  Expanded(
+                    child: Text(
+                      l10n.f04StatusCheckingPhoto,
+                      style: textTheme.titleMedium,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: FwSpacing.s2),
+              Text(l10n.f04CheckingPhotoBody, style: textTheme.bodyMedium),
+            ],
+          ),
+        ),
+        const SizedBox(height: FwSpacing.s3),
+        _DescriptionCard(symptoms: cropCase.symptoms),
+        const SizedBox(height: FwSpacing.s4),
+        OutlinedButton.icon(
+          onPressed: onRefresh,
+          icon: const Icon(Icons.refresh),
+          label: Text(l10n.f04Refresh),
+        ),
+      ],
+    );
+  }
+}
+
+class _TabbedBody extends StatelessWidget {
+  const _TabbedBody({
+    required this.cropCase,
+    required this.tab,
+    required this.onTabChanged,
+    required this.requestingReview,
+    required this.referFailure,
+    required this.onRequestReview,
+  });
+
+  final CropCase cropCase;
+  final _DetailTab tab;
+  final ValueChanged<_DetailTab> onTabChanged;
+  final bool requestingReview;
+  final AppFailure? referFailure;
+  final VoidCallback onRequestReview;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _DetailTabs(active: tab, onChanged: onTabChanged),
+        const SizedBox(height: FwSpacing.s4),
+        if (referFailure != null) ...[
+          FwMessageBanner(message: l10n.a01ErrorUnavailable),
+          const SizedBox(height: FwSpacing.s3),
+        ],
+        switch (tab) {
+          _DetailTab.overview => _buildOverview(context, l10n),
+          _DetailTab.aiFeedback => _AiFeedbackSection(cropCase: cropCase),
+          _DetailTab.expert => _ExpertSection(cropCase: cropCase),
+        },
+      ],
+    );
+  }
+
+  Widget _buildOverview(BuildContext context, AppLocalizations l10n) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (cropCase.workerReply != null) ...[
+          _ExpertReplyCard(
+            reply: cropCase.workerReply!,
+            woredaName: cropCase.woredaName,
+          ),
+          const SizedBox(height: FwSpacing.s3),
+        ] else if (cropCase.referralPending) ...[
+          if (cropCase.assessment?.outcome == AssessmentOutcome.failed) ...[
+            FwMessageBanner(
+              message:
+                  '${l10n.f04AiFailedTitle} ${l10n.f04AiFailedSaved}',
+            ),
+            const SizedBox(height: FwSpacing.s3),
+          ],
+          _InfoHighlightCard(
+            icon: Icons.person_outline,
+            title: l10n.f04StatusArrangingReview,
+            body: l10n.f04ArrangingReview,
+          ),
+          const SizedBox(height: FwSpacing.s3),
+        ] else if (cropCase.status == CaseStatus.referred) ...[
+          _InfoHighlightCard(
+            icon: Icons.person_outline,
+            title: l10n.f04StatusSentToExpert,
+            body: l10n.f04SentToExpertBody,
+          ),
+          const SizedBox(height: FwSpacing.s3),
+        ],
+        if (cropCase.assessment != null) ...[
+          _AiSummaryCard(
+            assessment: cropCase.assessment!,
+            isEarlier: cropCase.workerReply != null,
+          ),
+          const SizedBox(height: FwSpacing.s3),
+        ],
+        _DescriptionCard(symptoms: cropCase.symptoms),
+        if (cropCase.canRequestReview) ...[
+          const SizedBox(height: FwSpacing.s4),
+          FilledButton(
+            onPressed: requestingReview ? null : onRequestReview,
+            child: Text(
+              requestingReview
+                  ? l10n.f04RequestingReview
+                  : l10n.f04RequestExpertReview,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _DetailTabs extends StatelessWidget {
+  const _DetailTabs({required this.active, required this.onChanged});
+
+  final _DetailTab active;
+  final ValueChanged<_DetailTab> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final items = [
+      (_DetailTab.overview, Icons.grid_view_outlined, l10n.f04TabOverview),
+      (_DetailTab.aiFeedback, Icons.auto_awesome_outlined, l10n.f04TabAiFeedback),
+      (_DetailTab.expert, Icons.chat_bubble_outline, l10n.f04TabExpert),
+    ];
+    return Container(
+      decoration: BoxDecoration(
+        color: FwColors.surface,
+        borderRadius: FwRadius.cardAll,
+        border: Border.all(color: FwColors.line),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Row(
+        children: [
+          for (final (tab, icon, label) in items)
+            Expanded(
+              child: InkWell(
+                onTap: () => onChanged(tab),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: FwSpacing.s3),
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(
+                        color: active == tab
+                            ? FwColors.field
+                            : Colors.transparent,
+                        width: 2.5,
+                      ),
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        icon,
+                        size: 20,
+                        color: active == tab
+                            ? FwColors.field
+                            : FwColors.inkSoft,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        label,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: active == tab
+                              ? FwColors.field
+                              : FwColors.inkSoft,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AiFeedbackSection extends StatelessWidget {
+  const _AiFeedbackSection({required this.cropCase});
+
+  final CropCase cropCase;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (cropCase.assessment == null) {
+      return FwStateCard(
+        title: l10n.f04PreliminaryHeading,
+        body: l10n.f04NoAiFeedbackYet,
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _AiSummaryCard(
+          assessment: cropCase.assessment!,
+          isEarlier: cropCase.workerReply != null,
+        ),
+        const SizedBox(height: FwSpacing.s3),
+        _DescriptionCard(symptoms: cropCase.symptoms),
+      ],
+    );
+  }
+}
+
+class _ExpertSection extends StatelessWidget {
+  const _ExpertSection({required this.cropCase});
+
+  final CropCase cropCase;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (cropCase.workerReply != null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _ExpertReplyCard(
+            reply: cropCase.workerReply!,
+            woredaName: cropCase.woredaName,
+          ),
+          if (cropCase.assessment != null) ...[
+            const SizedBox(height: FwSpacing.s3),
+            _AiSummaryCard(assessment: cropCase.assessment!, isEarlier: true),
+          ],
+          const SizedBox(height: FwSpacing.s3),
+          _DescriptionCard(symptoms: cropCase.symptoms),
+        ],
+      );
+    }
+    if (cropCase.referralPending) {
+      return _InfoHighlightCard(
+        icon: Icons.person_outline,
+        title: l10n.f04StatusArrangingReview,
+        body: l10n.f04ArrangingReview,
+      );
+    }
+    if (cropCase.status == CaseStatus.referred) {
+      return _InfoHighlightCard(
+        icon: Icons.person_outline,
+        title: l10n.f04StatusSentToExpert,
+        body: l10n.f04SentToExpertBody,
+      );
+    }
+    return FwStateCard(
+      title: l10n.f04ExtensionWorker,
+      body: l10n.f04NoExpertReplyYet,
+    );
+  }
+}
+
+class _AiSummaryCard extends StatelessWidget {
+  const _AiSummaryCard({required this.assessment, this.isEarlier = false});
+
+  final AssessmentSnapshot assessment;
+  final bool isEarlier;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final heading = isEarlier
+        ? l10n.f04EarlierAiHeading
+        : l10n.f04PreliminaryHeading;
+
+    final body = switch (assessment.outcome) {
+      AssessmentOutcome.successful =>
+        assessment.label ?? l10n.f04StatusEarlyAnswer,
+      AssessmentOutcome.uncertain => l10n.f04AiUncertain,
+      AssessmentOutcome.unsupported => l10n.f04AiUnsupported,
+      AssessmentOutcome.failed => l10n.f04AiFailedTitle,
+      AssessmentOutcome.pending ||
+      AssessmentOutcome.unknown => l10n.f04StatusCheckingPhoto,
+    };
+
+    return _SurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            heading,
+            style: textTheme.labelSmall?.copyWith(color: FwColors.inkSoft),
+          ),
+          const SizedBox(height: FwSpacing.s1),
+          Text(body, style: textTheme.titleMedium),
+          if (assessment.outcome == AssessmentOutcome.successful) ...[
+            if (assessment.confidence != null) ...[
+              const SizedBox(height: FwSpacing.s1),
+              Text(
+                l10n.f04ConfidenceLabel((assessment.confidence! * 100).round()),
+                style: textTheme.bodySmall,
+              ),
+            ],
+            const SizedBox(height: FwSpacing.s1),
+            Text(
+              l10n.f04EarlyAssessmentNote,
+              style: textTheme.bodySmall?.copyWith(color: FwColors.inkSoft),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ExpertReplyCard extends StatelessWidget {
+  const _ExpertReplyCard({required this.reply, this.woredaName});
+
+  final WorkerReplySnapshot reply;
+  final String? woredaName;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final actionText = reply.action == ReplyAction.requestClearerPhoto
+        ? l10n.f04ActionClearerPhoto
+        : l10n.f04ActionAdvice;
+    final meta = [
+      ?woredaName,
+      formatCaseTimestamp(reply.createdAt),
+    ].join(', ');
+
+    return _SurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: const BoxDecoration(
+                  color: FwColors.sprout,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.person_outline,
+                  color: FwColors.forest,
+                ),
+              ),
+              const SizedBox(width: FwSpacing.s3),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.f04ExtensionWorker, style: textTheme.titleMedium),
+                    Text(
+                      meta,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: FwColors.inkSoft,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              FwStatusPill(label: actionText, tone: FwStatusTone.done),
+            ],
+          ),
+          const SizedBox(height: FwSpacing.s3),
+          Text(reply.message, style: textTheme.bodyLarge),
+        ],
+      ),
+    );
+  }
+}
+
+class _InfoHighlightCard extends StatelessWidget {
+  const _InfoHighlightCard({
+    required this.icon,
+    required this.title,
+    required this.body,
+  });
+
+  final IconData icon;
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return _SurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: const BoxDecoration(
+                  color: FwColors.sprout,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, color: FwColors.forest, size: 20),
+              ),
+              const SizedBox(width: FwSpacing.s3),
+              Expanded(child: Text(title, style: textTheme.titleMedium)),
+            ],
+          ),
+          const SizedBox(height: FwSpacing.s2),
+          Text(body, style: textTheme.bodyMedium),
+        ],
+      ),
+    );
+  }
+}
+
+class _DescriptionCard extends StatelessWidget {
+  const _DescriptionCard({required this.symptoms});
+
+  final String symptoms;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    return _SurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.f04YourDescription,
+            style: textTheme.labelSmall?.copyWith(color: FwColors.inkSoft),
+          ),
+          const SizedBox(height: FwSpacing.s1),
+          Text(symptoms, style: textTheme.bodyLarge),
+        ],
+      ),
+    );
+  }
+}
+
+class _SurfaceCard extends StatelessWidget {
+  const _SurfaceCard({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(FwSpacing.s4),
+      decoration: BoxDecoration(
+        color: FwColors.surface,
+        borderRadius: FwRadius.cardAll,
+        border: Border.all(color: FwColors.line),
+      ),
+      child: child,
+    );
+  }
+}

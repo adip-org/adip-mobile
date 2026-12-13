@@ -80,3 +80,13 @@ final authDioProvider = Provider<Dio>((ref) {
     onUnauthorized: ref.watch(unauthorizedRelayProvider).notify,
   );
 });
+
+/// Dio for the crop reporting service (3002).
+final cropDioProvider = Provider<Dio>((ref) {
+  final config = ref.watch(appConfigProvider);
+  return createServiceDio(
+    baseUrl: config.cropBaseUrl,
+    tokens: ref.watch(tokenStorageProvider),
+    onUnauthorized: ref.watch(unauthorizedRelayProvider).notify,
+  );
+});
