@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -77,8 +77,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,9 +85,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1533,6 +1530,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stay signed in'**
   String get signOutStaySignedIn;
+
+  /// No description provided for @e01Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert dashboard'**
+  String get e01Title;
+
+  /// No description provided for @e01Pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get e01Pending;
+
+  /// No description provided for @e01Answered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get e01Answered;
+
+  /// No description provided for @e01OpenQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Open queue'**
+  String get e01OpenQueue;
+
+  /// No description provided for @e01LoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your referrals.'**
+  String get e01LoadError;
+
+  /// No description provided for @e02Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Referrals'**
+  String get e02Title;
+
+  /// No description provided for @e02EmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No referrals yet'**
+  String get e02EmptyTitle;
+
+  /// No description provided for @e02EmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases from your woreda will show up here.'**
+  String get e02EmptyBody;
 }
 
 class _AppLocalizationsDelegate

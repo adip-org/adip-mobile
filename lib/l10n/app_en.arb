@@ -280,5 +280,13 @@
   "f04NextStepsHeading": "What you can do now",
   "f04NextStepNearby": "Check nearby plants for the same signs.",
   "f04NextStepExpert": "Ask an expert in your woreda to confirm.",
-  "signOutStaySignedIn": "Stay signed in"
+  "signOutStaySignedIn": "Stay signed in",
+  "e01Title": "Expert dashboard",
+  "e01Pending": "Pending",
+  "e01Answered": "Answered",
+  "e01OpenQueue": "Open queue",
+  "e01LoadError": "Couldn't load your referrals.",
+  "e02Title": "Referrals",
+  "e02EmptyTitle": "No referrals yet",
+  "e02EmptyBody": "Cases from your woreda will show up here."
 }

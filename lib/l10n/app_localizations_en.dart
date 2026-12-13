@@ -774,4 +774,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOutStaySignedIn => 'Stay signed in';
+
+  @override
+  String get e01Title => 'Expert dashboard';
+
+  @override
+  String get e01Pending => 'Pending';
+
+  @override
+  String get e01Answered => 'Answered';
+
+  @override
+  String get e01OpenQueue => 'Open queue';
+
+  @override
+  String get e01LoadError => 'Couldn\'t load your referrals.';
+
+  @override
+  String get e02Title => 'Referrals';
+
+  @override
+  String get e02EmptyTitle => 'No referrals yet';
+
+  @override
+  String get e02EmptyBody => 'Cases from your woreda will show up here.';
 }
