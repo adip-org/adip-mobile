@@ -334,7 +334,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Take a clear photo of the affected leaf or stem and add a few words about what you see.';
 
   @override
-  String get o1PhotoLabel => 'Farmer working in a green field';
+  String get o1PhotoLabel => 'Farmer taking a photo of a maize leaf';
 
   @override
   String get o1CardTitle => 'Photo added';
@@ -369,7 +369,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'An extension worker in your woreda can review your case and reply in the app.';
 
   @override
-  String get o3PhotoLabel => 'Maize plants with damaged leaves';
+  String get o3PhotoLabel =>
+      'Extension worker checking a maize leaf with a farmer';
 
   @override
   String get o3CardTitle => 'Extension worker';

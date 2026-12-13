@@ -700,7 +700,7 @@ abstract class AppLocalizations {
   /// No description provided for @o1PhotoLabel.
   ///
   /// In en, this message translates to:
-  /// **'Farmer working in a green field'**
+  /// **'Farmer taking a photo of a maize leaf'**
   String get o1PhotoLabel;
 
   /// No description provided for @o1CardTitle.
@@ -766,7 +766,7 @@ abstract class AppLocalizations {
   /// No description provided for @o3PhotoLabel.
   ///
   /// In en, this message translates to:
-  /// **'Maize plants with damaged leaves'**
+  /// **'Extension worker checking a maize leaf with a farmer'**
   String get o3PhotoLabel;
 
   /// No description provided for @o3CardTitle.

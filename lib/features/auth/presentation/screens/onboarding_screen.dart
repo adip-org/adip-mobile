@@ -50,7 +50,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final l10n = AppLocalizations.of(context);
     final pages = [
       _OnboardingPage(
-        image: 'assets/brand/sign_in_hero.jpg',
+        image: 'assets/brand/onboarding_report.jpg',
         imageLabel: l10n.o1PhotoLabel,
         imageAlignment: const Alignment(0.2, -0.2),
         card: _ReportCard(title: l10n.o1CardTitle, body: l10n.o1CardBody),
