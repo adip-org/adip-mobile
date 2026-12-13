@@ -1,19 +1,22 @@
 import 'package:adip_mobile/app/app.dart';
 import 'package:adip_mobile/core/network/app_failure.dart';
+import 'package:adip_mobile/core/widgets/fw_hero_layout.dart';
 import 'package:adip_mobile/core/storage/token_storage.dart';
 import 'package:adip_mobile/features/auth/presentation/screens/account_type_screen.dart';
 import 'package:adip_mobile/features/auth/presentation/screens/farmer_ready_screen.dart';
 import 'package:adip_mobile/features/auth/presentation/screens/login_screen.dart';
 import 'package:adip_mobile/features/auth/presentation/screens/sign_up_screen.dart';
+import 'package:adip_mobile/features/auth/presentation/screens/worker_invite_screen.dart';
 import 'package:adip_mobile/features/auth/presentation/screens/worker_pending_screen.dart';
 import 'package:adip_mobile/features/farmer_dashboard/presentation/screens/farmer_home_screen.dart';
 import 'dart:ui' show Size;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/widgets.dart' show Key;
+import 'package:flutter/widgets.dart' show Key, Offset, Scrollable;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../../helpers/fake_auth.dart';
+import '../../../../helpers/finders.dart';
 
 void main() {
   late ScriptedAuthRepository repo;
@@ -39,20 +42,16 @@ void main() {
 
   /// A01 → "Create an account" → A02 → choose role → Continue → A03.
   Future<void> openSignUp(WidgetTester tester, {bool worker = false}) async {
-    await tester.tap(find.byKey(LoginScreen.createAccountKey));
-    await tester.pumpAndSettle();
+    await scrollAndTap(tester, find.byKey(LoginScreen.createAccountKey));
     expect(find.byType(AccountTypeScreen), findsOneWidget);
     if (worker) await tester.tap(find.text('I am an extension worker'));
-    await tester.tap(find.byKey(AccountTypeScreen.continueKey));
-    await tester.pumpAndSettle();
+    await scrollAndTap(tester, find.byKey(AccountTypeScreen.continueKey));
     expect(find.byType(SignUpScreen), findsOneWidget);
   }
 
   /// Opens one level's picker and taps an entry.
   Future<void> pick(WidgetTester tester, Key field, String name) async {
-    await tester.ensureVisible(find.byKey(field));
-    await tester.tap(find.byKey(field));
-    await tester.pumpAndSettle();
+    await scrollAndTap(tester, find.byKey(field));
     await tester.tap(find.text(name).last);
     await tester.pumpAndSettle();
   }
@@ -60,23 +59,29 @@ void main() {
   Future<void> fillForm(
     WidgetTester tester, {
     String password = 'strong-pass-1',
-    String? inviteCode,
   }) async {
     await tester.enterText(find.byKey(SignUpScreen.nameKey), 'Almaz Bekele');
-    await tester.enterText(find.byKey(SignUpScreen.phoneKey), '0911223344');
+    await tester.enterText(find.byKey(SignUpScreen.phoneKey), '911223344');
     await pick(tester, SignUpScreen.regionKey, 'Oromia');
     await pick(tester, SignUpScreen.zoneKey, 'East Shewa');
     await pick(tester, SignUpScreen.woredaKey, 'Dugda');
-    if (inviteCode != null) {
-      await tester.enterText(find.byKey(SignUpScreen.inviteKey), inviteCode);
-    }
-    await tester.enterText(find.byKey(SignUpScreen.passwordKey), password);
+    await scrollAndEnter(
+      tester,
+      find.byKey(SignUpScreen.passwordKey),
+      password,
+    );
   }
 
-  Future<void> submit(WidgetTester tester) async {
-    await tester.ensureVisible(find.byKey(SignUpScreen.submitKey));
-    await tester.tap(find.byKey(SignUpScreen.submitKey));
-    await tester.pumpAndSettle();
+  Future<void> submit(WidgetTester tester) =>
+      scrollAndTap(tester, find.byKey(SignUpScreen.submitKey));
+
+  /// Worker: details → Continue → step 3 → enter [code] → Submit for approval.
+  Future<void> submitInvite(WidgetTester tester, String code) async {
+    await submit(tester);
+    expect(find.byType(WorkerInviteScreen), findsOneWidget);
+    await tester.enterText(find.byKey(WorkerInviteScreen.codeKey), code);
+    await tester.pump();
+    await scrollAndTap(tester, find.byKey(WorkerInviteScreen.submitKey));
   }
 
   testWidgets('farmer: A02 → A03 → A04 → Go to home lands on the farmer home', (
@@ -92,11 +97,11 @@ void main() {
     expect(repo.lastSignUpRole, 'farmer');
     expect(repo.lastSignUp?.woredaId, '00000000-0000-4000-8000-000000000012');
     expect(repo.lastSignUp?.inviteCode, isNull);
+    expect(repo.lastSignUp?.phone, '+251911223344');
     expect(find.byType(FarmerReadyScreen), findsOneWidget);
     expect(await tokens.readToken(), 'new-farmer-token');
 
-    await tester.tap(find.byKey(FarmerReadyScreen.goHomeKey));
-    await tester.pumpAndSettle();
+    await scrollAndTap(tester, find.byKey(FarmerReadyScreen.goHomeKey));
     expect(find.byType(FarmerHomeScreen), findsOneWidget);
   });
 
@@ -107,16 +112,15 @@ void main() {
     await openSignUp(tester, worker: true);
     expect(find.text('Extension worker account'), findsOneWidget);
 
-    await fillForm(tester, inviteCode: 'k7qm-3xpa');
-    await submit(tester);
+    await fillForm(tester);
+    await submitInvite(tester, 'k7qm-3xpa');
 
     expect(repo.lastSignUpRole, 'extension_worker');
-    expect(repo.lastSignUp?.inviteCode, 'k7qm-3xpa');
+    expect(repo.lastSignUp?.inviteCode, 'K7QM-3XPA');
     expect(find.byType(WorkerPendingScreen), findsOneWidget);
     expect(await tokens.readToken(), isNull);
 
-    await tester.tap(find.text('Back to sign in'));
-    await tester.pumpAndSettle();
+    await scrollAndTap(tester, find.text('Back to sign in'));
     expect(find.byType(LoginScreen), findsOneWidget);
   });
 
@@ -127,8 +131,8 @@ void main() {
     await openSignUp(tester);
 
     await tester.enterText(find.byKey(SignUpScreen.nameKey), 'Almaz');
-    await tester.enterText(find.byKey(SignUpScreen.phoneKey), '0911223344');
-    await tester.enterText(find.byKey(SignUpScreen.passwordKey), 'short');
+    await tester.enterText(find.byKey(SignUpScreen.phoneKey), '911223344');
+    await scrollAndEnter(tester, find.byKey(SignUpScreen.passwordKey), 'short');
     await submit(tester);
 
     expect(find.text('Choose your woreda.'), findsOneWidget);
@@ -168,7 +172,7 @@ void main() {
     );
     await pumpApp(tester);
 
-    await tester.enterText(find.byKey(LoginScreen.phoneFieldKey), '0922334455');
+    await tester.enterText(find.byKey(LoginScreen.phoneFieldKey), '922334455');
     await tester.enterText(
       find.byKey(LoginScreen.passwordFieldKey),
       'pw-12345',
@@ -191,9 +195,7 @@ void main() {
       await openSignUp(tester);
 
       // Zone is locked until a region is chosen.
-      await tester.ensureVisible(find.byKey(SignUpScreen.zoneKey));
-      await tester.tap(find.byKey(SignUpScreen.zoneKey));
-      await tester.pumpAndSettle();
+      await scrollAndTap(tester, find.byKey(SignUpScreen.zoneKey));
       expect(find.text('East Shewa'), findsNothing);
 
       await pick(tester, SignUpScreen.regionKey, 'Oromia');
@@ -225,8 +227,8 @@ void main() {
     );
     await pumpApp(tester);
     await openSignUp(tester, worker: true);
-    await fillForm(tester, inviteCode: 'ZZZZ-ZZZZ');
-    await submit(tester);
+    await fillForm(tester);
+    await submitInvite(tester, 'ZZZZZZZZ');
 
     expect(
       find.text(
@@ -234,6 +236,70 @@ void main() {
       ),
       findsOneWidget,
     );
+    expect(find.byType(WorkerInviteScreen), findsOneWidget);
+  });
+
+  testWidgets('worker: Back from the code step keeps the details', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await openSignUp(tester, worker: true);
+    await fillForm(tester);
+    await submit(tester);
+    expect(find.byType(WorkerInviteScreen), findsOneWidget);
+
+    await scrollAndTap(tester, find.byTooltip('Back'));
+
     expect(find.byType(SignUpScreen), findsOneWidget);
+    expect(find.text('Almaz Bekele'), findsOneWidget);
+    expect(find.text('911 223 344'), findsOneWidget);
+    await scrollTo(tester, find.text('Dugda'));
+    expect(find.text('Oromia'), findsOneWidget);
+    expect(find.text('East Shewa'), findsOneWidget);
+  });
+
+  testWidgets('worker: an incomplete code is caught before sending', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await openSignUp(tester, worker: true);
+    await fillForm(tester);
+    await submitInvite(tester, 'K7QM');
+
+    expect(
+      find.text('Enter all 8 characters of your invite code.'),
+      findsOneWidget,
+    );
+    expect(repo.lastSignUp, isNull);
+  });
+
+  testWidgets('phone field accepts only +2519/+2517 numbers', (tester) async {
+    await pumpApp(tester);
+    await openSignUp(tester);
+    await tester.enterText(find.byKey(SignUpScreen.phoneKey), '8112345678');
+    await tester.pump();
+    expect(find.text('+251'), findsOneWidget);
+    expect(find.text('811 234 567'), findsNothing);
+  });
+
+  testWidgets('sign-up: the photo and button stay put; only the form scrolls', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    await openSignUp(tester);
+
+    final photo = find.byType(FwHeroImage);
+    final button = find.byKey(SignUpScreen.submitKey);
+    final name = find.byKey(SignUpScreen.nameKey);
+    final photoBefore = tester.getTopLeft(photo);
+    final buttonBefore = tester.getTopLeft(button);
+    final nameBefore = tester.getTopLeft(name);
+
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
+    await tester.pumpAndSettle();
+
+    expect(tester.getTopLeft(photo), photoBefore);
+    expect(tester.getTopLeft(button), buttonBefore);
+    expect(tester.getTopLeft(name).dy, lessThan(nameBefore.dy));
   });
 }

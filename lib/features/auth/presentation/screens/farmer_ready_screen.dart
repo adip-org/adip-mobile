@@ -15,7 +15,11 @@ class FarmerReadyScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     return OutcomeLayout(
-      icon: Icons.check_rounded,
+      image: 'assets/brand/farmer.jpg',
+      imageLabel: l10n.authFarmerPhotoLabel,
+      cardIcon: Icons.check_rounded,
+      cardTitle: l10n.a04CardTitle,
+      cardSubtitle: l10n.a03FarmerTitle,
       title: l10n.a04Title,
       subtitle: l10n.a04Subtitle,
       sectionTitle: l10n.a04Next,

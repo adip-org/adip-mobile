@@ -209,7 +209,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a03PhoneInvalid =>
-      'Enter an Ethiopian mobile number, like 0911 22 33 44.';
+      'Enter the 9 digits after +251, starting with 9 or 7.';
 
   @override
   String get a03PhoneTaken =>
@@ -309,16 +309,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get a03NoMatches => 'No matches. Check the spelling.';
 
   @override
-  String get a03InviteLabel => 'Invite code';
-
-  @override
-  String get a03InviteHint => 'e.g. K7QM-3XPA';
-
-  @override
-  String get a03InviteHelper =>
-      'Your office gives each staff member their own code. It works once.';
-
-  @override
   String get a03InviteRequired => 'Enter your invite code.';
 
   @override
@@ -396,4 +386,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get o3HaveAccount => 'I already have an account';
+
+  @override
+  String get phoneHint => '9XX XXX XXX';
+
+  @override
+  String get phoneHelper => 'Ethiopian mobile number, starting with 9 or 7.';
+
+  @override
+  String get phoneIncomplete => 'Enter all 9 digits after +251.';
+
+  @override
+  String get a01CardTitle => 'Welcome back';
+
+  @override
+  String get a03DetailsTitle => 'Your details';
+
+  @override
+  String get a03DetailsBody =>
+      'We use these to set up your account and connect you to your woreda.';
+
+  @override
+  String get a03Continue => 'Continue';
+
+  @override
+  String get a03InviteTitle => 'Enter your invite code';
+
+  @override
+  String get a03InviteBody =>
+      'Your office gives each staff member their own code. It works once.';
+
+  @override
+  String get a03InviteStep => 'Step 3 of 3';
+
+  @override
+  String get a03InviteIncomplete =>
+      'Enter all 8 characters of your invite code.';
+
+  @override
+  String get a03InviteSemantic => 'Invite code, 8 characters';
+
+  @override
+  String get a04CardTitle => 'Account created';
+
+  @override
+  String get a05CardTitle => 'Request sent';
+
+  @override
+  String get a05CardSubtitle => 'Your office will check it';
+
+  @override
+  String get authFarmerPhotoLabel =>
+      'Farmer standing in a bean field, holding fresh green beans';
+
+  @override
+  String get authWorkerPhotoLabel =>
+      'Extension worker checking crops in a field with a clipboard';
 }

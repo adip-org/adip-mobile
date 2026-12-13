@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/router.dart';
 import '../../../../app/theme/fw_colors.dart';
 import '../../../../app/theme/fw_spacing.dart';
+import '../../../../core/widgets/fw_hero_layout.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../providers/session_provider.dart';
 
@@ -147,7 +148,7 @@ class _OnboardingPage {
   final int page;
 }
 
-/// Photo with the overlapping example card, progress, copy and actions.
+/// One onboarding page on the shared FarmWise layout.
 class _PageScaffold extends StatelessWidget {
   const _PageScaffold({
     required this.page,
@@ -161,197 +162,31 @@ class _PageScaffold extends StatelessWidget {
   final VoidCallback onSkip;
   final List<Widget> actions;
 
-  static const _photoRadius = BorderRadius.vertical(
-    bottom: Radius.circular(32),
-  );
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final text = Theme.of(context).textTheme;
-    final screen = MediaQuery.sizeOf(context);
-    final photoHeight = (screen.height * 0.5).clamp(260.0, 440.0);
-
-    return LayoutBuilder(
-      builder: (context, constraints) => SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: IntrinsicHeight(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    SizedBox(
-                      height: photoHeight,
-                      width: double.infinity,
-                      child: ClipRRect(
-                        borderRadius: _photoRadius,
-                        child: Semantics(
-                          image: true,
-                          label: page.imageLabel,
-                          child: Image.asset(
-                            page.image,
-                            fit: BoxFit.cover,
-                            alignment: page.imageAlignment,
-                            errorBuilder: (_, _, _) =>
-                                const ColoredBox(color: FwColors.forest),
-                          ),
-                        ),
-                      ),
-                    ),
-                    if (showSkip)
-                      Positioned(
-                        top: MediaQuery.paddingOf(context).top + FwSpacing.s4,
-                        right: FwSpacing.s4,
-                        child: TextButton(
-                          key: OnboardingScreen.skipKey,
-                          onPressed: onSkip,
-                          style: TextButton.styleFrom(
-                            foregroundColor: FwColors.mist,
-                            backgroundColor: FwColors.photoScrim,
-                            minimumSize: const Size(48, 40),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: FwSpacing.s4,
-                            ),
-                            shape: const StadiumBorder(),
-                          ),
-                          child: Text(l10n.oSkip),
-                        ),
-                      ),
-                    Positioned(
-                      left: FwSpacing.s4,
-                      right: FwSpacing.s4,
-                      bottom: -36,
-                      child: _DarkCard(child: page.card),
-                    ),
-                  ],
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      FwSpacing.s5,
-                      FwSpacing.s16,
-                      FwSpacing.s5,
-                      FwSpacing.s6 + 4,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _Progress(current: page.page, total: 3),
-                        const SizedBox(height: FwSpacing.s5),
-                        Text(
-                          page.title,
-                          style: text.displaySmall?.copyWith(
-                            height: 1.125,
-                            letterSpacing: -0.32,
-                          ),
-                        ),
-                        const SizedBox(height: FwSpacing.s2 + 2),
-                        Text(
-                          page.body,
-                          style: text.bodyLarge?.copyWith(
-                            color: FwColors.inkMuted,
-                          ),
-                        ),
-                        const Spacer(),
-                        const SizedBox(height: FwSpacing.s6),
-                        ...actions,
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
+    return FwHeroLayout(
+      background: FwHeroImage(
+        asset: page.image,
+        semanticLabel: page.imageLabel,
+        alignment: page.imageAlignment,
       ),
-    );
-  }
-}
-
-/// Three bars: done = Field, current = wide Field, upcoming = Line.
-class _Progress extends StatelessWidget {
-  const _Progress({required this.current, required this.total});
-
-  final int current;
-  final int total;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Semantics(
-      label: l10n.oProgress(current + 1, total),
-      child: ExcludeSemantics(
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: SizedBox(
-            width: 96,
-            child: Row(
-              children: [
-                for (var i = 0; i < total; i++) ...[
-                  if (i > 0) const SizedBox(width: 6),
-                  Expanded(
-                    flex: i == current ? 3 : 1,
-                    child: Container(
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: i <= current ? FwColors.field : FwColors.line,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
+      trailing: showSkip
+          ? FwHeroPillButton(
+              key: OnboardingScreen.skipKey,
+              label: l10n.oSkip,
+              onPressed: onSkip,
+            )
+          : null,
+      card: FwDarkCard(child: page.card),
+      progress: (
+        current: page.page,
+        total: 3,
+        label: l10n.oProgress(page.page + 1, 3),
       ),
-    );
-  }
-}
-
-class _DarkCard extends StatelessWidget {
-  const _DarkCard({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: FwColors.forestRaised,
-        border: Border.all(color: FwColors.forestLine),
-        borderRadius: BorderRadius.circular(18),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: FwSpacing.s4,
-          vertical: 14,
-        ),
-        child: child,
-      ),
-    );
-  }
-}
-
-class _SproutBadge extends StatelessWidget {
-  const _SproutBadge({required this.icon, this.size = 40});
-
-  final IconData icon;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: const BoxDecoration(
-        color: FwColors.sprout,
-        shape: BoxShape.circle,
-      ),
-      child: Icon(icon, color: FwColors.forest, size: size * 0.5),
+      title: page.title,
+      body: page.body,
+      actions: actions,
     );
   }
 }
@@ -377,7 +212,7 @@ class _ReportCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const _SproutBadge(icon: Icons.photo_camera_outlined),
+        const FwSproutBadge(icon: Icons.photo_camera_outlined),
         const SizedBox(width: FwSpacing.s3),
         Expanded(
           child: Column(
@@ -454,7 +289,7 @@ class _ExpertCard extends StatelessWidget {
       children: [
         Row(
           children: [
-            const _SproutBadge(icon: Icons.support_agent_outlined, size: 36),
+            const FwSproutBadge(icon: Icons.support_agent_outlined, size: 36),
             const SizedBox(width: FwSpacing.s2 + 2),
             Expanded(
               child: Column(

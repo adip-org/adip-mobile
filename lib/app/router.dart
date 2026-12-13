@@ -10,6 +10,7 @@ import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/auth/presentation/screens/onboarding_screen.dart';
 import '../features/auth/presentation/screens/sign_up_screen.dart';
 import '../features/auth/presentation/screens/startup_screen.dart';
+import '../features/auth/presentation/screens/worker_invite_screen.dart';
 import '../features/auth/presentation/screens/worker_pending_screen.dart';
 import '../features/expert_dashboard/presentation/screens/expert_home_screen.dart';
 import '../features/farmer_dashboard/presentation/screens/farmer_home_screen.dart';
@@ -22,6 +23,7 @@ abstract final class Routes {
   static const register = '/register'; // A02
   static const registerFarmer = '/register/farmer'; // A03
   static const registerWorker = '/register/worker'; // A03-worker
+  static const registerWorkerInvite = '/register/worker/invite'; // A03-invite
   static const registerPending = '/register/pending'; // A05
   static const welcome = '/welcome'; // A04
   static const farmerHome = '/farmer/home';
@@ -93,6 +95,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.registerWorker,
         builder: (_, _) => const SignUpScreen(role: SignUpRole.extensionWorker),
+      ),
+      GoRoute(
+        path: Routes.registerWorkerInvite,
+        builder: (_, _) => const WorkerInviteScreen(),
       ),
       GoRoute(
         path: Routes.registerPending,

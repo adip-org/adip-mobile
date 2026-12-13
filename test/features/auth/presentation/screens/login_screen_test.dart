@@ -31,7 +31,7 @@ void main() {
 
   Future<void> signIn(
     WidgetTester tester, {
-    String phone = '0900000001',
+    String phone = '900000001',
     String pw = 'pw',
   }) async {
     await tester.enterText(find.byKey(LoginScreen.phoneFieldKey), phone);
@@ -81,7 +81,7 @@ void main() {
         find.text('Phone number or password is incorrect.'),
         findsOneWidget,
       );
-      expect(find.text('0900000001'), findsOneWidget);
+      expect(find.text('900 000 001'), findsOneWidget);
       expect(find.text('wrong'), findsNothing);
     },
   );

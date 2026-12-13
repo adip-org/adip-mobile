@@ -466,7 +466,7 @@ abstract class AppLocalizations {
   /// No description provided for @a03PhoneInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Enter an Ethiopian mobile number, like 0911 22 33 44.'**
+  /// **'Enter the 9 digits after +251, starting with 9 or 7.'**
   String get a03PhoneInvalid;
 
   /// No description provided for @a03PhoneTaken.
@@ -655,24 +655,6 @@ abstract class AppLocalizations {
   /// **'No matches. Check the spelling.'**
   String get a03NoMatches;
 
-  /// No description provided for @a03InviteLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite code'**
-  String get a03InviteLabel;
-
-  /// No description provided for @a03InviteHint.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. K7QM-3XPA'**
-  String get a03InviteHint;
-
-  /// No description provided for @a03InviteHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Your office gives each staff member their own code. It works once.'**
-  String get a03InviteHelper;
-
   /// No description provided for @a03InviteRequired.
   ///
   /// In en, this message translates to:
@@ -816,6 +798,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I already have an account'**
   String get o3HaveAccount;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'9XX XXX XXX'**
+  String get phoneHint;
+
+  /// No description provided for @phoneHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Ethiopian mobile number, starting with 9 or 7.'**
+  String get phoneHelper;
+
+  /// No description provided for @phoneIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter all 9 digits after +251.'**
+  String get phoneIncomplete;
+
+  /// No description provided for @a01CardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get a01CardTitle;
+
+  /// No description provided for @a03DetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get a03DetailsTitle;
+
+  /// No description provided for @a03DetailsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We use these to set up your account and connect you to your woreda.'**
+  String get a03DetailsBody;
+
+  /// No description provided for @a03Continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get a03Continue;
+
+  /// No description provided for @a03InviteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your invite code'**
+  String get a03InviteTitle;
+
+  /// No description provided for @a03InviteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your office gives each staff member their own code. It works once.'**
+  String get a03InviteBody;
+
+  /// No description provided for @a03InviteStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 3 of 3'**
+  String get a03InviteStep;
+
+  /// No description provided for @a03InviteIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter all 8 characters of your invite code.'**
+  String get a03InviteIncomplete;
+
+  /// No description provided for @a03InviteSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code, 8 characters'**
+  String get a03InviteSemantic;
+
+  /// No description provided for @a04CardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created'**
+  String get a04CardTitle;
+
+  /// No description provided for @a05CardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get a05CardTitle;
+
+  /// No description provided for @a05CardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your office will check it'**
+  String get a05CardSubtitle;
+
+  /// No description provided for @authFarmerPhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer standing in a bean field, holding fresh green beans'**
+  String get authFarmerPhotoLabel;
+
+  /// No description provided for @authWorkerPhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension worker checking crops in a field with a clipboard'**
+  String get authWorkerPhotoLabel;
 }
 
 class _AppLocalizationsDelegate

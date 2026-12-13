@@ -5,11 +5,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router.dart';
 import '../../../../app/theme/fw_colors.dart';
-import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/network/app_failure.dart';
-import '../../../../core/widgets/fw_brand_header.dart';
+import '../../../../core/widgets/fw_brand_lockup.dart';
+import '../../../../core/widgets/fw_field_video_background.dart';
+import '../../../../core/widgets/fw_hero_layout.dart';
 import '../../../../core/widgets/fw_message_banner.dart';
+import '../../../../core/widgets/fw_phone_field.dart';
 import '../../../../core/widgets/fw_text_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../providers/session_provider.dart';
@@ -52,7 +54,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     TextInput.finishAutofillContext();
     final failure = await ref
         .read(sessionProvider.notifier)
-        .login(phone: _phone.text, password: _password.text);
+        .login(
+          phone: EthiopianMobile.e164(_phone.text)!,
+          password: _password.text,
+        );
     if (!mounted) return;
     setState(() {
       _submitting = false;
@@ -86,138 +91,92 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final banner = _bannerText(l10n, expired);
 
     return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, constraints) => SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: IntrinsicHeight(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+      body: AutofillGroup(
+        child: Form(
+          key: _form,
+          child: FwHeroLayout(
+            heroFraction: 0.4,
+            heroMinHeight: 240,
+            heroMaxHeight: 360,
+            background: FwFieldVideoBackground(semanticLabel: l10n.appTagline),
+            heroOverlay: FwBrandLockup(
+              title: l10n.appName,
+              tagline: l10n.appTagline,
+              markSize: 64,
+            ),
+            title: l10n.a01Title,
+            body: l10n.a01Subtitle,
+            content: [
+              if (banner != null) ...[
+                FwMessageBanner(message: banner),
+                const SizedBox(height: FwSpacing.s4),
+              ],
+              FwPhoneField(
+                fieldKey: LoginScreen.phoneFieldKey,
+                label: l10n.a01PhoneLabel,
+                hint: l10n.phoneHint,
+                controller: _phone,
+                enabled: !_submitting,
+                validator: (v) {
+                  if (v == null || v.trim().isEmpty) {
+                    return l10n.a01PhoneRequired;
+                  }
+                  return EthiopianMobile.isComplete(v)
+                      ? null
+                      : l10n.phoneIncomplete;
+                },
+              ),
+              const SizedBox(height: FwSpacing.s4),
+              FwTextField(
+                fieldKey: LoginScreen.passwordFieldKey,
+                label: l10n.a01PasswordLabel,
+                hint: l10n.a01PasswordHint,
+                controller: _password,
+                enabled: !_submitting,
+                obscurable: true,
+                showLabel: l10n.a01ShowPassword,
+                hideLabel: l10n.a01HidePassword,
+                textInputAction: TextInputAction.done,
+                autofillHints: const [AutofillHints.password],
+                onSubmitted: (_) => _submit(),
+                validator: (v) =>
+                    (v == null || v.isEmpty) ? l10n.a01PasswordRequired : null,
+              ),
+            ],
+            actions: [
+              FilledButton(
+                key: LoginScreen.submitKey,
+                onPressed: _submitting ? null : _submit,
+                child: _submitting
+                    ? Semantics(
+                        label: l10n.a01Submit,
+                        child: const SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: FwColors.surface,
+                          ),
+                        ),
+                      )
+                    : Text(l10n.a01Submit),
+              ),
+              const SizedBox(height: FwSpacing.s2),
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  FwBrandHeader(
-                    title: l10n.appName,
-                    tagline: l10n.appTagline,
-                    photoLabel: l10n.appTagline,
-                  ),
-                  Expanded(
-                    child: Transform.translate(
-                      offset: const Offset(0, -FwSpacing.s6),
-                      child: DecoratedBox(
-                        decoration: const BoxDecoration(
-                          color: FwColors.mist,
-                          borderRadius: FwRadius.sheetTop,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(
-                            FwSpacing.page,
-                            FwSpacing.s5,
-                            FwSpacing.page,
-                            FwSpacing.s6,
-                          ),
-                          child: AutofillGroup(
-                            child: Form(
-                              key: _form,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  Text(
-                                    l10n.a01Title,
-                                    style: text.headlineSmall,
-                                  ),
-                                  const SizedBox(height: FwSpacing.s1),
-                                  Text(
-                                    l10n.a01Subtitle,
-                                    style: text.bodyMedium,
-                                  ),
-                                  if (banner != null) ...[
-                                    const SizedBox(height: FwSpacing.s4),
-                                    FwMessageBanner(message: banner),
-                                  ],
-                                  const SizedBox(height: FwSpacing.s4),
-                                  FwTextField(
-                                    fieldKey: LoginScreen.phoneFieldKey,
-                                    label: l10n.a01PhoneLabel,
-                                    hint: l10n.a01PhoneHint,
-                                    controller: _phone,
-                                    enabled: !_submitting,
-                                    keyboardType: TextInputType.phone,
-                                    textInputAction: TextInputAction.next,
-                                    autofillHints: const [
-                                      AutofillHints.telephoneNumber,
-                                    ],
-                                    validator: (v) =>
-                                        (v == null || v.trim().isEmpty)
-                                        ? l10n.a01PhoneRequired
-                                        : null,
-                                  ),
-                                  const SizedBox(height: FwSpacing.s4),
-                                  FwTextField(
-                                    fieldKey: LoginScreen.passwordFieldKey,
-                                    label: l10n.a01PasswordLabel,
-                                    hint: l10n.a01PasswordHint,
-                                    controller: _password,
-                                    enabled: !_submitting,
-                                    obscurable: true,
-                                    showLabel: l10n.a01ShowPassword,
-                                    hideLabel: l10n.a01HidePassword,
-                                    textInputAction: TextInputAction.done,
-                                    autofillHints: const [
-                                      AutofillHints.password,
-                                    ],
-                                    onSubmitted: (_) => _submit(),
-                                    validator: (v) => (v == null || v.isEmpty)
-                                        ? l10n.a01PasswordRequired
-                                        : null,
-                                  ),
-                                  const Spacer(),
-                                  const SizedBox(height: FwSpacing.s6),
-                                  FilledButton(
-                                    key: LoginScreen.submitKey,
-                                    onPressed: _submitting ? null : _submit,
-                                    child: _submitting
-                                        ? Semantics(
-                                            label: l10n.a01Submit,
-                                            child: const SizedBox(
-                                              width: 22,
-                                              height: 22,
-                                              child: CircularProgressIndicator(
-                                                strokeWidth: 2.5,
-                                                color: FwColors.surface,
-                                              ),
-                                            ),
-                                          )
-                                        : Text(l10n.a01Submit),
-                                  ),
-                                  const SizedBox(height: FwSpacing.s2),
-                                  Wrap(
-                                    alignment: WrapAlignment.center,
-                                    crossAxisAlignment:
-                                        WrapCrossAlignment.center,
-                                    children: [
-                                      Text(
-                                        l10n.a01NewHere,
-                                        style: text.bodySmall,
-                                      ),
-                                      TextButton(
-                                        key: LoginScreen.createAccountKey,
-                                        onPressed: _submitting
-                                            ? null
-                                            : () => context.go(Routes.register),
-                                        child: Text(l10n.a01CreateAccount),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                  Text(l10n.a01NewHere, style: text.bodySmall),
+                  TextButton(
+                    key: LoginScreen.createAccountKey,
+                    onPressed: _submitting
+                        ? null
+                        : () => context.go(Routes.register),
+                    child: Text(l10n.a01CreateAccount),
                   ),
                 ],
               ),
-            ),
+            ],
           ),
         ),
       ),

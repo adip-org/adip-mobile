@@ -13,7 +13,11 @@ class WorkerPendingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return OutcomeLayout(
-      icon: Icons.hourglass_top_rounded,
+      image: 'assets/brand/extension_worker.jpg',
+      imageLabel: l10n.authWorkerPhotoLabel,
+      cardIcon: Icons.hourglass_top_rounded,
+      cardTitle: l10n.a05CardTitle,
+      cardSubtitle: l10n.a05CardSubtitle,
       title: l10n.a05Title,
       subtitle: l10n.a05Subtitle,
       sectionTitle: l10n.a05Next,

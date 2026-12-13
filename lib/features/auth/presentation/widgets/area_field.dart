@@ -20,6 +20,7 @@ class AreaField extends FormField<AdminArea> {
     Key? tapKey,
     super.validator,
     super.enabled,
+    super.initialValue,
     ValueChanged<AdminArea>? onChanged,
   }) : super(
          builder: (state) {
