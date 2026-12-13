@@ -1,0 +1,851 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'FarmWise'**
+  String get appName;
+
+  /// No description provided for @appTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Every crop gets an answer.'**
+  String get appTagline;
+
+  /// No description provided for @a00Checking.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening FarmWise…'**
+  String get a00Checking;
+
+  /// No description provided for @a00CheckingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking session'**
+  String get a00CheckingLabel;
+
+  /// No description provided for @a00RetryMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check your session. Check your connection and try again.'**
+  String get a00RetryMessage;
+
+  /// No description provided for @a00TryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get a00TryAgain;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @a01Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get a01Title;
+
+  /// No description provided for @a01Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your assigned phone number and password.'**
+  String get a01Subtitle;
+
+  /// No description provided for @a01PhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get a01PhoneLabel;
+
+  /// No description provided for @a01PhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter phone number'**
+  String get a01PhoneHint;
+
+  /// No description provided for @a01PasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get a01PasswordLabel;
+
+  /// No description provided for @a01PasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter password'**
+  String get a01PasswordHint;
+
+  /// No description provided for @a01ShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get a01ShowPassword;
+
+  /// No description provided for @a01HidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get a01HidePassword;
+
+  /// No description provided for @a01Submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get a01Submit;
+
+  /// No description provided for @a01PhoneRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number.'**
+  String get a01PhoneRequired;
+
+  /// No description provided for @a01PasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get a01PasswordRequired;
+
+  /// No description provided for @a01ErrorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number or password is incorrect.'**
+  String get a01ErrorInvalid;
+
+  /// No description provided for @a01ErrorExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session expired. Sign in again to continue.'**
+  String get a01ErrorExpired;
+
+  /// No description provided for @a01ErrorRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a minute and try again.'**
+  String get a01ErrorRateLimited;
+
+  /// No description provided for @a01ErrorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach FarmWise. Check your connection and try again.'**
+  String get a01ErrorUnavailable;
+
+  /// No description provided for @a01ErrorUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This account can\'t use the app. Contact your coordinator.'**
+  String get a01ErrorUnsupported;
+
+  /// No description provided for @a01ErrorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get a01ErrorUnknown;
+
+  /// No description provided for @mockModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mock data'**
+  String get mockModeLabel;
+
+  /// No description provided for @signOutDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutDialogTitle;
+
+  /// No description provided for @signOutDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll need your phone number and password to sign in again.'**
+  String get signOutDialogBody;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @homePlaceholderFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer home (F01) is built by the crop reporting owner.'**
+  String get homePlaceholderFarmer;
+
+  /// No description provided for @homePlaceholderExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert home (E01) is built by the expert review owner.'**
+  String get homePlaceholderExpert;
+
+  /// No description provided for @signedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {role}'**
+  String signedInAs(String role);
+
+  /// No description provided for @roleFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'farmer'**
+  String get roleFarmer;
+
+  /// No description provided for @roleExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'extension worker'**
+  String get roleExpert;
+
+  /// No description provided for @a01NewHere.
+  ///
+  /// In en, this message translates to:
+  /// **'New to FarmWise?'**
+  String get a01NewHere;
+
+  /// No description provided for @a01CreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get a01CreateAccount;
+
+  /// No description provided for @a01ErrorPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is waiting for approval. You can sign in once your office approves it.'**
+  String get a01ErrorPending;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @a02Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get a02Title;
+
+  /// No description provided for @a02Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us how you will use FarmWise.'**
+  String get a02Subtitle;
+
+  /// No description provided for @a02Step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 3: account type'**
+  String get a02Step;
+
+  /// No description provided for @a02FarmerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I am a farmer'**
+  String get a02FarmerTitle;
+
+  /// No description provided for @a02FarmerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Report crop problems with a photo and get early answers and expert replies.'**
+  String get a02FarmerBody;
+
+  /// No description provided for @a02WorkerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I am an extension worker'**
+  String get a02WorkerTitle;
+
+  /// No description provided for @a02WorkerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Review cases from your woreda and reply to farmers.'**
+  String get a02WorkerBody;
+
+  /// No description provided for @a02WorkerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs approval before you can sign in'**
+  String get a02WorkerNote;
+
+  /// No description provided for @a02Continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get a02Continue;
+
+  /// No description provided for @a02HaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get a02HaveAccount;
+
+  /// No description provided for @a02SignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get a02SignIn;
+
+  /// No description provided for @a03FarmerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer account'**
+  String get a03FarmerTitle;
+
+  /// No description provided for @a03WorkerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension worker account'**
+  String get a03WorkerTitle;
+
+  /// No description provided for @a03Step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 3'**
+  String get a03Step;
+
+  /// No description provided for @a03NameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get a03NameLabel;
+
+  /// No description provided for @a03NameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get a03NameHint;
+
+  /// No description provided for @a03NameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name.'**
+  String get a03NameRequired;
+
+  /// No description provided for @a03WoredaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Woreda'**
+  String get a03WoredaLabel;
+
+  /// No description provided for @a03WorkerWoredaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned woreda'**
+  String get a03WorkerWoredaLabel;
+
+  /// No description provided for @a03WoredaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your woreda'**
+  String get a03WoredaHint;
+
+  /// No description provided for @a03WoredaRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your woreda.'**
+  String get a03WoredaRequired;
+
+  /// No description provided for @a03WoredaRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get a03WoredaRetry;
+
+  /// No description provided for @a03PasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a password'**
+  String get a03PasswordHint;
+
+  /// No description provided for @a03PasswordHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get a03PasswordHelper;
+
+  /// No description provided for @a03PasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get a03PasswordTooShort;
+
+  /// No description provided for @a03PhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an Ethiopian mobile number, like 0911 22 33 44.'**
+  String get a03PhoneInvalid;
+
+  /// No description provided for @a03PhoneTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this phone number already exists. Sign in instead.'**
+  String get a03PhoneTaken;
+
+  /// No description provided for @a03CreateFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get a03CreateFarmer;
+
+  /// No description provided for @a03SubmitWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for approval'**
+  String get a03SubmitWorker;
+
+  /// No description provided for @a03Terms.
+  ///
+  /// In en, this message translates to:
+  /// **'By creating an account you agree to the FarmWise terms.'**
+  String get a03Terms;
+
+  /// No description provided for @a04Title.
+  ///
+  /// In en, this message translates to:
+  /// **'You are all set'**
+  String get a04Title;
+
+  /// No description provided for @a04Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your farmer account is ready.'**
+  String get a04Subtitle;
+
+  /// No description provided for @a04Next.
+  ///
+  /// In en, this message translates to:
+  /// **'What you can do now'**
+  String get a04Next;
+
+  /// No description provided for @a04Item1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a crop problem'**
+  String get a04Item1Title;
+
+  /// No description provided for @a04Item1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo and describe what you see.'**
+  String get a04Item1Body;
+
+  /// No description provided for @a04Item2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get an early answer'**
+  String get a04Item2Title;
+
+  /// No description provided for @a04Item2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Preliminary feedback from AI, not a diagnosis.'**
+  String get a04Item2Body;
+
+  /// No description provided for @a04Item3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear from an expert'**
+  String get a04Item3Title;
+
+  /// No description provided for @a04Item3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'An extension worker in your woreda can reply.'**
+  String get a04Item3Body;
+
+  /// No description provided for @a04GoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to home'**
+  String get a04GoHome;
+
+  /// No description provided for @a05Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval'**
+  String get a05Title;
+
+  /// No description provided for @a05Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We are checking your details.'**
+  String get a05Subtitle;
+
+  /// No description provided for @a05Next.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens next'**
+  String get a05Next;
+
+  /// No description provided for @a05Step1.
+  ///
+  /// In en, this message translates to:
+  /// **'Details sent'**
+  String get a05Step1;
+
+  /// No description provided for @a05Step2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your office confirms your staff ID and woreda'**
+  String get a05Step2;
+
+  /// No description provided for @a05Step3.
+  ///
+  /// In en, this message translates to:
+  /// **'You can sign in and review cases'**
+  String get a05Step3;
+
+  /// No description provided for @a05Note.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only see cases from the woreda you are approved for.'**
+  String get a05Note;
+
+  /// No description provided for @a05BackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get a05BackToSignIn;
+
+  /// No description provided for @a03RegionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get a03RegionLabel;
+
+  /// No description provided for @a03RegionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your region'**
+  String get a03RegionHint;
+
+  /// No description provided for @a03RegionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your region.'**
+  String get a03RegionRequired;
+
+  /// No description provided for @a03ZoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone'**
+  String get a03ZoneLabel;
+
+  /// No description provided for @a03ZoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your zone'**
+  String get a03ZoneHint;
+
+  /// No description provided for @a03ZoneRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your zone.'**
+  String get a03ZoneRequired;
+
+  /// No description provided for @a03AreasLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the list. Check your connection.'**
+  String get a03AreasLoadFailed;
+
+  /// No description provided for @a03Search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get a03Search;
+
+  /// No description provided for @a03NoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches. Check the spelling.'**
+  String get a03NoMatches;
+
+  /// No description provided for @a03InviteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get a03InviteLabel;
+
+  /// No description provided for @a03InviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. K7QM-3XPA'**
+  String get a03InviteHint;
+
+  /// No description provided for @a03InviteHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Your office gives each staff member their own code. It works once.'**
+  String get a03InviteHelper;
+
+  /// No description provided for @a03InviteRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your invite code.'**
+  String get a03InviteRequired;
+
+  /// No description provided for @a03InviteInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite code is not valid. Check it, or ask your office for a new one.'**
+  String get a03InviteInvalid;
+
+  /// No description provided for @oSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get oSkip;
+
+  /// No description provided for @oNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get oNext;
+
+  /// No description provided for @oProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String oProgress(int current, int total);
+
+  /// No description provided for @o1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Show us what is wrong with your crop'**
+  String get o1Title;
+
+  /// No description provided for @o1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a clear photo of the affected leaf or stem and add a few words about what you see.'**
+  String get o1Body;
+
+  /// No description provided for @o1PhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer working in a green field'**
+  String get o1PhotoLabel;
+
+  /// No description provided for @o1CardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo added'**
+  String get o1CardTitle;
+
+  /// No description provided for @o1CardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Maize, example report'**
+  String get o1CardBody;
+
+  /// No description provided for @o2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get an early answer'**
+  String get o2Title;
+
+  /// No description provided for @o2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Our AI gives a first assessment of the photo. It is a starting point, not a diagnosis.'**
+  String get o2Body;
+
+  /// No description provided for @o2PhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomato leaf with brown spots'**
+  String get o2PhotoLabel;
+
+  /// No description provided for @o2CardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible issue'**
+  String get o2CardLabel;
+
+  /// No description provided for @o2CardResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Example result'**
+  String get o2CardResult;
+
+  /// No description provided for @o2CardConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairly sure'**
+  String get o2CardConfidence;
+
+  /// No description provided for @o3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear from an expert near you'**
+  String get o3Title;
+
+  /// No description provided for @o3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'An extension worker in your woreda can review your case and reply in the app.'**
+  String get o3Body;
+
+  /// No description provided for @o3PhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Maize plants with damaged leaves'**
+  String get o3PhotoLabel;
+
+  /// No description provided for @o3CardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension worker'**
+  String get o3CardTitle;
+
+  /// No description provided for @o3CardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your woreda'**
+  String get o3CardSubtitle;
+
+  /// No description provided for @o3CardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Please arrange a field inspection with your local extension worker.'**
+  String get o3CardBody;
+
+  /// No description provided for @o3CreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get o3CreateAccount;
+
+  /// No description provided for @o3HaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get o3HaveAccount;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
