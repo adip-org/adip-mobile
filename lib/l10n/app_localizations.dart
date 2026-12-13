@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -77,7 +77,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -85,7 +86,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -900,6 +903,636 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Extension worker checking crops in a field with a clipboard'**
   String get authWorkerPhotoLabel;
+
+  /// No description provided for @f01Greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get f01Greeting;
+
+  /// No description provided for @f01Prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'What is happening with your crop?'**
+  String get f01Prompt;
+
+  /// No description provided for @f01HeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From photo to expert in one tap'**
+  String get f01HeroTitle;
+
+  /// No description provided for @f01HeroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a photo of the problem. Get an early answer and a reply from your woreda.'**
+  String get f01HeroBody;
+
+  /// No description provided for @f01NewCropReport.
+  ///
+  /// In en, this message translates to:
+  /// **'New crop report'**
+  String get f01NewCropReport;
+
+  /// No description provided for @f01ExpertReplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert replied'**
+  String get f01ExpertReplied;
+
+  /// No description provided for @f01CaseHasAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {cropName} case {reference} has an answer.'**
+  String f01CaseHasAnswer(String cropName, String reference);
+
+  /// No description provided for @f01RecentCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent cases'**
+  String get f01RecentCases;
+
+  /// No description provided for @f01ViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get f01ViewAll;
+
+  /// No description provided for @f01EmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No crop reports yet'**
+  String get f01EmptyTitle;
+
+  /// No description provided for @f01EmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When something looks wrong with a crop, send a photo from the card above.'**
+  String get f01EmptyBody;
+
+  /// No description provided for @f01LoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your cases. Check your connection.'**
+  String get f01LoadError;
+
+  /// No description provided for @f01Retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get f01Retry;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases'**
+  String get navCases;
+
+  /// No description provided for @navAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get navAlerts;
+
+  /// No description provided for @navAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get navAccount;
+
+  /// No description provided for @navNewReport.
+  ///
+  /// In en, this message translates to:
+  /// **'New report'**
+  String get navNewReport;
+
+  /// No description provided for @f03Title.
+  ///
+  /// In en, this message translates to:
+  /// **'My cases'**
+  String get f03Title;
+
+  /// No description provided for @f03FilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String f03FilterAll(int count);
+
+  /// No description provided for @f03FilterWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get f03FilterWaiting;
+
+  /// No description provided for @f03FilterAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get f03FilterAnswered;
+
+  /// No description provided for @f03EmptyFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'No cases in this filter yet.'**
+  String get f03EmptyFiltered;
+
+  /// No description provided for @f03SubmittedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get f03SubmittedLabel;
+
+  /// No description provided for @f03StatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get f03StatusLabel;
+
+  /// No description provided for @f02Title.
+  ///
+  /// In en, this message translates to:
+  /// **'New crop report'**
+  String get f02Title;
+
+  /// No description provided for @f02Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the affected part'**
+  String get f02Subtitle;
+
+  /// No description provided for @f02StepArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get f02StepArea;
+
+  /// No description provided for @f02StepCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get f02StepCrop;
+
+  /// No description provided for @f02StepPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get f02StepPhoto;
+
+  /// No description provided for @f02StepSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get f02StepSymptoms;
+
+  /// No description provided for @f02WoredaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Woreda'**
+  String get f02WoredaLabel;
+
+  /// No description provided for @f02WoredaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a woreda'**
+  String get f02WoredaHint;
+
+  /// No description provided for @f02CropLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get f02CropLabel;
+
+  /// No description provided for @f02CropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a crop'**
+  String get f02CropHint;
+
+  /// No description provided for @f02PhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get f02PhotoLabel;
+
+  /// No description provided for @f02AddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add crop photo'**
+  String get f02AddPhoto;
+
+  /// No description provided for @f02AddPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo or choose from gallery'**
+  String get f02AddPhotoHint;
+
+  /// No description provided for @f02PhotoGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure the affected area is visible.'**
+  String get f02PhotoGuidance;
+
+  /// No description provided for @f02PhotoPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos stay private to your case.'**
+  String get f02PhotoPrivacy;
+
+  /// No description provided for @f02TakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get f02TakePhoto;
+
+  /// No description provided for @f02ChooseGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get f02ChooseGallery;
+
+  /// No description provided for @f02ReplacePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get f02ReplacePhoto;
+
+  /// No description provided for @f02RemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get f02RemovePhoto;
+
+  /// No description provided for @f02SymptomsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get f02SymptomsLabel;
+
+  /// No description provided for @f02SymptomsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what you see'**
+  String get f02SymptomsHint;
+
+  /// No description provided for @f02SubmitReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit report'**
+  String get f02SubmitReport;
+
+  /// No description provided for @f02SavingReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your report…'**
+  String get f02SavingReport;
+
+  /// No description provided for @f02UploadingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading photo…'**
+  String get f02UploadingPhoto;
+
+  /// No description provided for @f02CheckingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking whether your report was saved…'**
+  String get f02CheckingSaved;
+
+  /// No description provided for @f02PhotoPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report is saved. The photo still needs to upload.'**
+  String get f02PhotoPendingBody;
+
+  /// No description provided for @f02RetryUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry photo upload'**
+  String get f02RetryUpload;
+
+  /// No description provided for @f02ChooseWoredaError.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a woreda'**
+  String get f02ChooseWoredaError;
+
+  /// No description provided for @f02ChooseCropError.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a crop'**
+  String get f02ChooseCropError;
+
+  /// No description provided for @f02AddPhotoError.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a crop photo'**
+  String get f02AddPhotoError;
+
+  /// No description provided for @f02DescribeSymptomsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the symptoms'**
+  String get f02DescribeSymptomsError;
+
+  /// No description provided for @f02InvalidImageType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a JPEG or PNG photo.'**
+  String get f02InvalidImageType;
+
+  /// No description provided for @f02ImageTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo is too large. Try a smaller image.'**
+  String get f02ImageTooLarge;
+
+  /// No description provided for @f02DiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this report?'**
+  String get f02DiscardTitle;
+
+  /// No description provided for @f02DiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unsaved changes will be lost.'**
+  String get f02DiscardBody;
+
+  /// No description provided for @f02DiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get f02DiscardConfirm;
+
+  /// No description provided for @f02KeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get f02KeepEditing;
+
+  /// No description provided for @f04TabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get f04TabOverview;
+
+  /// No description provided for @f04TabAiFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'AI feedback'**
+  String get f04TabAiFeedback;
+
+  /// No description provided for @f04TabExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get f04TabExpert;
+
+  /// No description provided for @f04StatusCheckingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your photo'**
+  String get f04StatusCheckingPhoto;
+
+  /// No description provided for @f04StatusPhotoNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo still needed'**
+  String get f04StatusPhotoNeeded;
+
+  /// No description provided for @f04StatusEarlyAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Early answer ready'**
+  String get f04StatusEarlyAnswer;
+
+  /// No description provided for @f04StatusSentToExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to an expert'**
+  String get f04StatusSentToExpert;
+
+  /// No description provided for @f04StatusArrangingReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Arranging review'**
+  String get f04StatusArrangingReview;
+
+  /// No description provided for @f04StatusExpertReplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert replied'**
+  String get f04StatusExpertReplied;
+
+  /// No description provided for @f04CheckingPhotoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report has been saved. Check back for an update.'**
+  String get f04CheckingPhotoBody;
+
+  /// No description provided for @f04Refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get f04Refresh;
+
+  /// No description provided for @f04PreliminaryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Preliminary AI feedback'**
+  String get f04PreliminaryHeading;
+
+  /// No description provided for @f04EarlierAiHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier AI feedback'**
+  String get f04EarlierAiHeading;
+
+  /// No description provided for @f04EarlyAssessmentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an early assessment, not a confirmed diagnosis.'**
+  String get f04EarlyAssessmentNote;
+
+  /// No description provided for @f04ConfidenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence: {percent}%'**
+  String f04ConfidenceLabel(int percent);
+
+  /// No description provided for @f04AiUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re not sure about this photo.'**
+  String get f04AiUncertain;
+
+  /// No description provided for @f04AiUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This crop or image is not supported yet.'**
+  String get f04AiUnsupported;
+
+  /// No description provided for @f04AiFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t check this photo.'**
+  String get f04AiFailedTitle;
+
+  /// No description provided for @f04AiFailedSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report is saved.'**
+  String get f04AiFailedSaved;
+
+  /// No description provided for @f04ArrangingReview.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re arranging an expert review.'**
+  String get f04ArrangingReview;
+
+  /// No description provided for @f04SentToExpertBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An extension worker in your woreda can review your report. Check back for a reply.'**
+  String get f04SentToExpertBody;
+
+  /// No description provided for @f04YourDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your description'**
+  String get f04YourDescription;
+
+  /// No description provided for @f04RequestExpertReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Request expert review'**
+  String get f04RequestExpertReview;
+
+  /// No description provided for @f04RequestingReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Requesting review…'**
+  String get f04RequestingReview;
+
+  /// No description provided for @f04ExtensionWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension worker'**
+  String get f04ExtensionWorker;
+
+  /// No description provided for @f04ActionAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Advice'**
+  String get f04ActionAdvice;
+
+  /// No description provided for @f04ActionClearerPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a clearer photo'**
+  String get f04ActionClearerPhoto;
+
+  /// No description provided for @f04NoExpertReplyYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No expert reply yet.'**
+  String get f04NoExpertReplyYet;
+
+  /// No description provided for @f04NoAiFeedbackYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No preliminary AI feedback yet.'**
+  String get f04NoAiFeedbackYet;
+
+  /// No description provided for @f04UnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This case is unavailable'**
+  String get f04UnavailableTitle;
+
+  /// No description provided for @f04UnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed or belongs to another account.'**
+  String get f04UnavailableBody;
+
+  /// No description provided for @f04BackToCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to cases'**
+  String get f04BackToCases;
+
+  /// No description provided for @f02PickerUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera or gallery picker is not available on this device.'**
+  String get f02PickerUnavailable;
+
+  /// No description provided for @f04PossibleIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible issue'**
+  String get f04PossibleIssue;
+
+  /// No description provided for @f04HowSure.
+  ///
+  /// In en, this message translates to:
+  /// **'How sure'**
+  String get f04HowSure;
+
+  /// No description provided for @f04ConfidenceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low confidence'**
+  String get f04ConfidenceLow;
+
+  /// No description provided for @f04ConfidenceFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairly sure'**
+  String get f04ConfidenceFair;
+
+  /// No description provided for @f04ConfidenceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very sure'**
+  String get f04ConfidenceHigh;
+
+  /// No description provided for @f04ConfidenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown only when the AI service returns it.'**
+  String get f04ConfidenceHint;
+
+  /// No description provided for @f04NextStepsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What you can do now'**
+  String get f04NextStepsHeading;
+
+  /// No description provided for @f04NextStepNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Check nearby plants for the same signs.'**
+  String get f04NextStepNearby;
+
+  /// No description provided for @f04NextStepExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask an expert in your woreda to confirm.'**
+  String get f04NextStepExpert;
+
+  /// No description provided for @signOutStaySignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get signOutStaySignedIn;
 }
 
 class _AppLocalizationsDelegate

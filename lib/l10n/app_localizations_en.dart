@@ -443,4 +443,335 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authWorkerPhotoLabel =>
       'Extension worker checking crops in a field with a clipboard';
+
+  @override
+  String get f01Greeting => 'Hello';
+
+  @override
+  String get f01Prompt => 'What is happening with your crop?';
+
+  @override
+  String get f01HeroTitle => 'From photo to expert in one tap';
+
+  @override
+  String get f01HeroBody =>
+      'Send a photo of the problem. Get an early answer and a reply from your woreda.';
+
+  @override
+  String get f01NewCropReport => 'New crop report';
+
+  @override
+  String get f01ExpertReplied => 'Expert replied';
+
+  @override
+  String f01CaseHasAnswer(String cropName, String reference) {
+    return 'Your $cropName case $reference has an answer.';
+  }
+
+  @override
+  String get f01RecentCases => 'Recent cases';
+
+  @override
+  String get f01ViewAll => 'View all';
+
+  @override
+  String get f01EmptyTitle => 'No crop reports yet';
+
+  @override
+  String get f01EmptyBody =>
+      'When something looks wrong with a crop, send a photo from the card above.';
+
+  @override
+  String get f01LoadError =>
+      'Couldn\'t load your cases. Check your connection.';
+
+  @override
+  String get f01Retry => 'Retry';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navCases => 'Cases';
+
+  @override
+  String get navAlerts => 'Alerts';
+
+  @override
+  String get navAccount => 'Account';
+
+  @override
+  String get navNewReport => 'New report';
+
+  @override
+  String get f03Title => 'My cases';
+
+  @override
+  String f03FilterAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String get f03FilterWaiting => 'Waiting';
+
+  @override
+  String get f03FilterAnswered => 'Answered';
+
+  @override
+  String get f03EmptyFiltered => 'No cases in this filter yet.';
+
+  @override
+  String get f03SubmittedLabel => 'Submitted';
+
+  @override
+  String get f03StatusLabel => 'Status';
+
+  @override
+  String get f02Title => 'New crop report';
+
+  @override
+  String get f02Subtitle => 'Photo of the affected part';
+
+  @override
+  String get f02StepArea => 'Area';
+
+  @override
+  String get f02StepCrop => 'Crop';
+
+  @override
+  String get f02StepPhoto => 'Photo';
+
+  @override
+  String get f02StepSymptoms => 'Symptoms';
+
+  @override
+  String get f02WoredaLabel => 'Woreda';
+
+  @override
+  String get f02WoredaHint => 'Choose a woreda';
+
+  @override
+  String get f02CropLabel => 'Crop';
+
+  @override
+  String get f02CropHint => 'Choose a crop';
+
+  @override
+  String get f02PhotoLabel => 'Photo';
+
+  @override
+  String get f02AddPhoto => 'Add crop photo';
+
+  @override
+  String get f02AddPhotoHint => 'Take a photo or choose from gallery';
+
+  @override
+  String get f02PhotoGuidance => 'Make sure the affected area is visible.';
+
+  @override
+  String get f02PhotoPrivacy => 'Photos stay private to your case.';
+
+  @override
+  String get f02TakePhoto => 'Take photo';
+
+  @override
+  String get f02ChooseGallery => 'Choose from gallery';
+
+  @override
+  String get f02ReplacePhoto => 'Replace';
+
+  @override
+  String get f02RemovePhoto => 'Remove';
+
+  @override
+  String get f02SymptomsLabel => 'Symptoms';
+
+  @override
+  String get f02SymptomsHint => 'Describe what you see';
+
+  @override
+  String get f02SubmitReport => 'Submit report';
+
+  @override
+  String get f02SavingReport => 'Saving your report…';
+
+  @override
+  String get f02UploadingPhoto => 'Uploading photo…';
+
+  @override
+  String get f02CheckingSaved => 'Checking whether your report was saved…';
+
+  @override
+  String get f02PhotoPendingBody =>
+      'Your report is saved. The photo still needs to upload.';
+
+  @override
+  String get f02RetryUpload => 'Retry photo upload';
+
+  @override
+  String get f02ChooseWoredaError => 'Choose a woreda';
+
+  @override
+  String get f02ChooseCropError => 'Choose a crop';
+
+  @override
+  String get f02AddPhotoError => 'Add a crop photo';
+
+  @override
+  String get f02DescribeSymptomsError => 'Describe the symptoms';
+
+  @override
+  String get f02InvalidImageType => 'Choose a JPEG or PNG photo.';
+
+  @override
+  String get f02ImageTooLarge =>
+      'This photo is too large. Try a smaller image.';
+
+  @override
+  String get f02DiscardTitle => 'Discard this report?';
+
+  @override
+  String get f02DiscardBody => 'Your unsaved changes will be lost.';
+
+  @override
+  String get f02DiscardConfirm => 'Discard';
+
+  @override
+  String get f02KeepEditing => 'Keep editing';
+
+  @override
+  String get f04TabOverview => 'Overview';
+
+  @override
+  String get f04TabAiFeedback => 'AI feedback';
+
+  @override
+  String get f04TabExpert => 'Expert';
+
+  @override
+  String get f04StatusCheckingPhoto => 'Checking your photo';
+
+  @override
+  String get f04StatusPhotoNeeded => 'Photo still needed';
+
+  @override
+  String get f04StatusEarlyAnswer => 'Early answer ready';
+
+  @override
+  String get f04StatusSentToExpert => 'Sent to an expert';
+
+  @override
+  String get f04StatusArrangingReview => 'Arranging review';
+
+  @override
+  String get f04StatusExpertReplied => 'Expert replied';
+
+  @override
+  String get f04CheckingPhotoBody =>
+      'Your report has been saved. Check back for an update.';
+
+  @override
+  String get f04Refresh => 'Refresh';
+
+  @override
+  String get f04PreliminaryHeading => 'Preliminary AI feedback';
+
+  @override
+  String get f04EarlierAiHeading => 'Earlier AI feedback';
+
+  @override
+  String get f04EarlyAssessmentNote =>
+      'This is an early assessment, not a confirmed diagnosis.';
+
+  @override
+  String f04ConfidenceLabel(int percent) {
+    return 'Confidence: $percent%';
+  }
+
+  @override
+  String get f04AiUncertain => 'We\'re not sure about this photo.';
+
+  @override
+  String get f04AiUnsupported => 'This crop or image is not supported yet.';
+
+  @override
+  String get f04AiFailedTitle => 'We couldn\'t check this photo.';
+
+  @override
+  String get f04AiFailedSaved => 'Your report is saved.';
+
+  @override
+  String get f04ArrangingReview => 'We\'re arranging an expert review.';
+
+  @override
+  String get f04SentToExpertBody =>
+      'An extension worker in your woreda can review your report. Check back for a reply.';
+
+  @override
+  String get f04YourDescription => 'Your description';
+
+  @override
+  String get f04RequestExpertReview => 'Request expert review';
+
+  @override
+  String get f04RequestingReview => 'Requesting review…';
+
+  @override
+  String get f04ExtensionWorker => 'Extension worker';
+
+  @override
+  String get f04ActionAdvice => 'Advice';
+
+  @override
+  String get f04ActionClearerPhoto => 'Request a clearer photo';
+
+  @override
+  String get f04NoExpertReplyYet => 'No expert reply yet.';
+
+  @override
+  String get f04NoAiFeedbackYet => 'No preliminary AI feedback yet.';
+
+  @override
+  String get f04UnavailableTitle => 'This case is unavailable';
+
+  @override
+  String get f04UnavailableBody =>
+      'It may have been removed or belongs to another account.';
+
+  @override
+  String get f04BackToCases => 'Back to cases';
+
+  @override
+  String get f02PickerUnavailable =>
+      'Camera or gallery picker is not available on this device.';
+
+  @override
+  String get f04PossibleIssue => 'Possible issue';
+
+  @override
+  String get f04HowSure => 'How sure';
+
+  @override
+  String get f04ConfidenceLow => 'Low confidence';
+
+  @override
+  String get f04ConfidenceFair => 'Fairly sure';
+
+  @override
+  String get f04ConfidenceHigh => 'Very sure';
+
+  @override
+  String get f04ConfidenceHint => 'Shown only when the AI service returns it.';
+
+  @override
+  String get f04NextStepsHeading => 'What you can do now';
+
+  @override
+  String get f04NextStepNearby => 'Check nearby plants for the same signs.';
+
+  @override
+  String get f04NextStepExpert => 'Ask an expert in your woreda to confirm.';
+
+  @override
+  String get signOutStaySignedIn => 'Stay signed in';
 }

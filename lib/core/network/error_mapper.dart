@@ -16,10 +16,12 @@ AppFailure mapDioError(Object error) {
 
   final body = response.data;
   String? code;
+  String? message;
   String? requestId;
   var fieldErrors = const <String, List<String>>{};
   if (body is Map) {
     code = body['code'] as String?;
+    message = body['message'] as String?;
     requestId = body['requestId'] as String?;
     final raw = body['fieldErrors'];
     if (raw is Map) {
@@ -47,6 +49,7 @@ AppFailure mapDioError(Object error) {
   return AppFailure(
     kind,
     code: code,
+    message: message,
     fieldErrors: fieldErrors,
     requestId: requestId,
   );

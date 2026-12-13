@@ -18,6 +18,7 @@ class AppFailure implements Exception {
   const AppFailure(
     this.kind, {
     this.code,
+    this.message,
     this.fieldErrors = const {},
     this.requestId,
   });
@@ -29,6 +30,9 @@ class AppFailure implements Exception {
 
   /// Server error code, e.g. `INVALID_CREDENTIALS`, when the server sent one.
   final String? code;
+
+  /// Human-readable server message, when the server sent one.
+  final String? message;
 
   /// Field name → messages, for 400 responses.
   final Map<String, List<String>> fieldErrors;
