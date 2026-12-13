@@ -11,6 +11,35 @@ class LookupItem {
   final String name;
 }
 
+/// Authenticated user's registered geographical hierarchy: region › zone › woreda.
+class AssignedLocation {
+  const AssignedLocation({
+    this.regionId,
+    this.regionName,
+    this.zoneId,
+    this.zoneName,
+    required this.woredaId,
+    required this.woredaName,
+  });
+
+  factory AssignedLocation.fromJson(Map<String, dynamic> json) =>
+      AssignedLocation(
+        regionId: json['regionId'] as String?,
+        regionName: json['regionName'] as String?,
+        zoneId: json['zoneId'] as String?,
+        zoneName: json['zoneName'] as String?,
+        woredaId: json['woredaId'] as String,
+        woredaName: json['woredaName'] as String,
+      );
+
+  final String? regionId;
+  final String? regionName;
+  final String? zoneId;
+  final String? zoneName;
+  final String woredaId;
+  final String woredaName;
+}
+
 /// OpenAPI `LookupPage`: `{items, nextCursor}`.
 class LookupPage {
   const LookupPage({required this.items, this.nextCursor});

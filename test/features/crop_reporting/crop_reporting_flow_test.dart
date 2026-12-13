@@ -14,13 +14,22 @@ import 'package:adip_mobile/features/crop_reporting/data/models/crop_models.dart
 import 'package:adip_mobile/features/crop_reporting/data/repositories/crop_repository.dart';
 import 'package:adip_mobile/features/crop_reporting/data/repositories/http_crop_repository.dart';
 import 'package:adip_mobile/features/crop_reporting/presentation/providers/crop_providers.dart';
+import 'package:adip_mobile/features/crop_reporting/presentation/screens/new_report_screen.dart';
 import 'package:adip_mobile/features/farmer_dashboard/presentation/screens/farmer_home_screen.dart';
 import 'package:adip_mobile/l10n/app_localizations.dart';
 
 class _TestCropRepository implements CropRepository {
-  _TestCropRepository({this.cases = const []});
+  _TestCropRepository({
+    this.cases = const [],
+    this.assignedLocations = const [],
+    this.crops = const [],
+    this.onCreateCase,
+  });
 
   final List<CropCase> cases;
+  final List<AssignedLocation> assignedLocations;
+  final List<LookupItem> crops;
+  final Future<CropCase> Function(CaseInput input)? onCreateCase;
 
   static final Uint8List _png = base64Decode(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
@@ -38,19 +47,28 @@ class _TestCropRepository implements CropRepository {
       const LookupPage(items: []);
 
   @override
+  Future<List<AssignedLocation>> listAssignedLocations() async =>
+      assignedLocations;
+
+  @override
   Future<CasePage> listCases({String? cursor, int limit = 20}) async =>
       CasePage(items: cases);
 
   @override
   Future<LookupPage> listCrops({String? cursor, int limit = 20}) async =>
-      const LookupPage(items: []);
+      LookupPage(items: crops);
 
   @override
   Future<CropCase> referCase(String caseId, String idempotencyKey) async =>
       cases.firstWhere((c) => c.id == caseId);
 
   @override
-  Future<CropCase> saveCase(String caseId, CaseInput input) async => cases.first;
+  Future<CropCase> createCase(CaseInput input, {String? idempotencyKey}) async =>
+      onCreateCase != null ? onCreateCase!(input) : cases.first;
+
+  @override
+  Future<CropCase> updateCase(String caseId, CaseInput input) async =>
+      cases.first;
 
   @override
   Future<CropCase> uploadPhoto(
@@ -137,6 +155,22 @@ void main() {
     final repo = HttpCropRepository(dio);
 
     adapter.onGet(
+      '/admin-areas/assigned',
+      (server) => server.reply(200, {
+        'items': [
+          {
+            'regionId': '00000000-0000-4000-8000-000000000091',
+            'regionName': 'Oromia',
+            'zoneId': '00000000-0000-4000-8000-000000000092',
+            'zoneName': 'East Shewa',
+            'woredaId': '00000000-0000-4000-8000-000000000012',
+            'woredaName': 'Dugda',
+          },
+        ],
+      }),
+    );
+
+    adapter.onGet(
       '/crops',
       (server) => server.reply(200, {
         'items': [
@@ -147,8 +181,44 @@ void main() {
       queryParameters: {'limit': 20},
     );
 
+    adapter.onPost(
+      '/cases',
+      (server) => server.reply(201, {
+        'id': '00000000-0000-4000-8000-000000000021',
+        'cropName': 'Maize',
+        'symptoms': '',
+        'status': 'submitted',
+        'photoId': null,
+        'referralPending': false,
+        'assessment': null,
+        'workerReply': null,
+        'createdAt': '2026-12-09T09:00:00.000Z',
+        'referredAt': null,
+      }),
+      data: {
+        'cropId': '00000000-0000-4000-8000-000000000101',
+        'symptoms': '',
+        'woredaId': '00000000-0000-4000-8000-000000000011',
+      },
+    );
+
+    final assigned = await repo.listAssignedLocations();
+    expect(assigned.single.regionName, 'Oromia');
+    expect(assigned.single.zoneName, 'East Shewa');
+    expect(assigned.single.woredaName, 'Dugda');
+
     final crops = await repo.listCrops();
     expect(crops.items.single.name, 'Maize');
+
+    final created = await repo.createCase(
+      const CaseInput(
+        cropId: '00000000-0000-4000-8000-000000000101',
+        symptoms: '',
+        woredaId: '00000000-0000-4000-8000-000000000011',
+      ),
+    );
+    expect(created.id, '00000000-0000-4000-8000-000000000021');
+    expect(created.status, CaseStatus.submitted);
   });
 
   testWidgets('F01 FarmerHomeScreen renders recent cases and hero card', (
@@ -222,4 +292,62 @@ void main() {
     expect(find.text('Early blight'), findsOneWidget);
     expect(find.text('Fairly sure'), findsOneWidget);
   });
+
+  testWidgets(
+    'F02 NewReportScreen auto-populates read-only region, zone, and woreda and submits registered woredaId',
+    (tester) async {
+      CaseInput? submittedInput;
+      const dugdaId = '00000000-0000-4000-8000-000000000012';
+      const maizeId = '00000000-0000-4000-8000-000000000101';
+
+      final repo = _TestCropRepository(
+        cases: sampleCases,
+        assignedLocations: const [
+          AssignedLocation(
+            regionId: '00000000-0000-4000-8000-000000000091',
+            regionName: 'Oromia',
+            zoneId: '00000000-0000-4000-8000-000000000092',
+            zoneName: 'East Shewa',
+            woredaId: dugdaId,
+            woredaName: 'Dugda',
+          ),
+        ],
+        crops: const [LookupItem(id: maizeId, name: 'Maize')],
+        onCreateCase: (input) async {
+          submittedInput = input;
+          return sampleCases.first;
+        },
+      );
+
+      await tester.pumpWidget(_wrap(const NewReportScreen(), repo: repo));
+      await tester.pumpAndSettle();
+
+      // Region, Zone, and Woreda appear as read-only fields (not editable dropdowns)
+      expect(find.byKey(const Key('f02-region-readonly')), findsOneWidget);
+      expect(find.byKey(const Key('f02-zone-readonly')), findsOneWidget);
+      expect(find.byKey(const Key('f02-woreda-readonly')), findsOneWidget);
+      expect(find.text('Oromia'), findsOneWidget);
+      expect(find.text('East Shewa'), findsOneWidget);
+      expect(find.text('Dugda'), findsOneWidget);
+
+      // Select crop and attach a photo via controller, then submit
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(NewReportScreen)),
+      );
+      container.read(newReportProvider.notifier).setCrop(maizeId);
+      container.read(newReportProvider.notifier).setPhoto(
+        PhotoSelection(
+          bytes: _TestCropRepository._png,
+          fileName: 'leaf.png',
+          mimeType: 'image/png',
+        ),
+      );
+      await tester.pump();
+
+      final saved = await container.read(newReportProvider.notifier).submit();
+      expect(saved, isNotNull);
+      expect(submittedInput?.woredaId, dugdaId);
+      expect(submittedInput?.cropId, maizeId);
+    },
+  );
 }

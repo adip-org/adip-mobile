@@ -13,6 +13,7 @@ import '../../../auth/presentation/providers/session_provider.dart';
 import '../../data/models/crop_models.dart';
 import '../../data/photo_picker_service.dart';
 import '../providers/crop_providers.dart';
+import '../widgets/crop_camera_capture_dialog.dart';
 
 /// F02 New crop report screen (owner: Henok).
 class NewReportScreen extends ConsumerStatefulWidget {
@@ -31,11 +32,16 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
     super.initState();
     Future.microtask(() {
       ref.read(newReportProvider.notifier).reset();
-      final session = ref.read(sessionProvider);
-      if (session is Authenticated && session.user.woredaIds.isNotEmpty) {
-        ref
-            .read(newReportProvider.notifier)
-            .setWoreda(session.user.woredaIds.first);
+      final locations = ref.read(assignedLocationsProvider).asData?.value;
+      if (locations != null && locations.isNotEmpty) {
+        ref.read(newReportProvider.notifier).syncAssignedLocations(locations);
+      } else {
+        final session = ref.read(sessionProvider);
+        if (session is Authenticated && session.user.woredaIds.isNotEmpty) {
+          ref
+              .read(newReportProvider.notifier)
+              .setWoreda(session.user.woredaIds.first);
+        }
       }
     });
   }
@@ -80,15 +86,24 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
   Future<void> _pickPhoto(PhotoPickSource source) async {
     final l10n = AppLocalizations.of(context);
     PhotoSelection? picked;
-    try {
-      picked = await ref.read(photoPickerServiceProvider).pickPhoto(source);
-    } on PhotoPickerUnavailableException {
-      if (mounted) {
-        ref
-            .read(newReportProvider.notifier)
-            .setPhotoError(l10n.f02PickerUnavailable);
+    if (source == PhotoPickSource.camera) {
+      picked = await Navigator.of(context).push<PhotoSelection>(
+        MaterialPageRoute<PhotoSelection>(
+          fullscreenDialog: true,
+          builder: (_) => const CropCameraCaptureDialog(),
+        ),
+      );
+    } else {
+      try {
+        picked = await ref.read(photoPickerServiceProvider).pickPhoto(source);
+      } on PhotoPickerUnavailableException {
+        if (mounted) {
+          ref
+              .read(newReportProvider.notifier)
+              .setPhotoError(l10n.f02PickerUnavailable);
+        }
+        return;
       }
-      return;
     }
     if (picked == null) return;
     final mime = PhotoSelection.detectMime(picked.bytes);
@@ -172,10 +187,7 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
   Future<void> _submit() async {
     setState(() => _showValidation = true);
     final s = ref.read(newReportProvider);
-    if (s.woredaId == null ||
-        s.cropId == null ||
-        s.photo == null ||
-        s.symptoms.trim().isEmpty) {
+    if (s.woredaId == null || s.cropId == null || s.photo == null) {
       return;
     }
     final saved = await ref.read(newReportProvider.notifier).submit();
@@ -189,8 +201,16 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
+    ref.listen<AsyncValue<List<AssignedLocation>>>(
+      assignedLocationsProvider,
+      (_, next) {
+        if (next case AsyncData(:final value) when value.isNotEmpty) {
+          ref.read(newReportProvider.notifier).syncAssignedLocations(value);
+        }
+      },
+    );
     final state = ref.watch(newReportProvider);
-    final areasAsync = ref.watch(adminAreasProvider);
+    final locationsAsync = ref.watch(assignedLocationsProvider);
     final cropsAsync = ref.watch(cropsProvider);
 
     final woredaError = _showValidation && state.woredaId == null
@@ -201,9 +221,6 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
         : null;
     final photoError = state.photoError ??
         (_showValidation && state.photo == null ? l10n.f02AddPhotoError : null);
-    final symptomsError = _showValidation && state.symptoms.trim().isEmpty
-        ? l10n.f02DescribeSymptomsError
-        : null;
 
     final submitLabel = switch (state.step) {
       NewReportStep.savingCase => l10n.f02SavingReport,
@@ -269,21 +286,18 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
                 ),
                 const SizedBox(height: FwSpacing.s3),
               ],
-              Text(l10n.f02WoredaLabel, style: textTheme.labelMedium),
-              const SizedBox(height: FwSpacing.s1),
-              _LookupDropdown(
-                value: state.woredaId,
-                hint: l10n.f02WoredaHint,
-                icon: Icons.location_on_outlined,
-                itemsAsync: areasAsync,
+              _AssignedLocationSection(
+                locationsAsync: locationsAsync,
+                state: state,
                 enabled: !state.isSubmitting && state.savedCase == null,
-                errorText: woredaError,
-                onRetry: () => ref.invalidate(adminAreasProvider),
-                onChanged: (v) {
-                  if (v != null) {
-                    ref.read(newReportProvider.notifier).setWoreda(v);
-                  }
-                },
+                woredaError: woredaError,
+                onRetry: () => ref.invalidate(assignedLocationsProvider),
+                onRegionChanged: (regionId, locations) => ref
+                    .read(newReportProvider.notifier)
+                    .selectRegion(regionId, locations),
+                onZoneChanged: (zoneId, locations) => ref
+                    .read(newReportProvider.notifier)
+                    .selectZone(zoneId, locations),
               ),
               const SizedBox(height: FwSpacing.s4),
               Text(l10n.f02CropLabel, style: textTheme.labelMedium),
@@ -325,7 +339,6 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
                     ref.read(newReportProvider.notifier).setSymptoms(v),
                 decoration: InputDecoration(
                   hintText: l10n.f02SymptomsHint,
-                  errorText: symptomsError,
                 ),
               ),
               const SizedBox(height: FwSpacing.s5),
@@ -361,6 +374,12 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
       FailureKind.tooLarge => l10n.f02ImageTooLarge,
       FailureKind.unsupportedMedia => l10n.f02InvalidImageType,
       FailureKind.unavailable => l10n.a01ErrorUnavailable,
+      FailureKind.forbidden =>
+        (f.message != null && f.message!.isNotEmpty)
+            ? f.message!
+            : l10n.a01ErrorUnknown,
+      FailureKind.validation =>
+        f.fieldErrors.values.expand((e) => e).firstOrNull ?? l10n.a01ErrorUnknown,
       _ => l10n.a01ErrorUnknown,
     };
   }
@@ -415,6 +434,243 @@ class _StepBar extends StatelessWidget {
           if (i < steps.length - 1) const SizedBox(width: FwSpacing.s2),
         ],
       ],
+    );
+  }
+}
+
+class _AssignedLocationSection extends StatelessWidget {
+  const _AssignedLocationSection({
+    required this.locationsAsync,
+    required this.state,
+    required this.enabled,
+    required this.onRetry,
+    required this.onRegionChanged,
+    required this.onZoneChanged,
+    this.woredaError,
+  });
+
+  final AsyncValue<List<AssignedLocation>> locationsAsync;
+  final NewReportState state;
+  final bool enabled;
+  final VoidCallback onRetry;
+  final void Function(String regionId, List<AssignedLocation> locations)
+  onRegionChanged;
+  final void Function(String zoneId, List<AssignedLocation> locations)
+  onZoneChanged;
+  final String? woredaError;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+
+    return locationsAsync.when(
+      loading: () => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.f02WoredaLabel, style: textTheme.labelMedium),
+          const SizedBox(height: FwSpacing.s1),
+          const InputDecorator(
+            decoration: InputDecoration(
+              prefixIcon: Icon(Icons.location_on_outlined, color: FwColors.field),
+            ),
+            child: SizedBox(
+              height: 20,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+      error: (_, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.f02WoredaLabel, style: textTheme.labelMedium),
+          const SizedBox(height: FwSpacing.s1),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  l10n.a03AreasLoadFailed,
+                  style: textTheme.bodySmall?.copyWith(color: FwColors.danger),
+                ),
+              ),
+              TextButton(onPressed: onRetry, child: Text(l10n.f01Retry)),
+            ],
+          ),
+        ],
+      ),
+      data: (locations) {
+        if (locations.isEmpty) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l10n.f02WoredaLabel, style: textTheme.labelMedium),
+              const SizedBox(height: FwSpacing.s1),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      woredaError ?? l10n.a03AreasLoadFailed,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: FwColors.danger,
+                      ),
+                    ),
+                  ),
+                  TextButton(onPressed: onRetry, child: Text(l10n.f01Retry)),
+                ],
+              ),
+            ],
+          );
+        }
+
+        final selected = locations.firstWhere(
+          (loc) => loc.woredaId == state.woredaId,
+          orElse: () => locations.first,
+        );
+        final activeRegionId = state.regionId ?? selected.regionId;
+        final activeZoneId = state.zoneId ?? selected.zoneId;
+
+        final regions = <String, String>{};
+        for (final loc in locations) {
+          if (loc.regionId != null && loc.regionName != null) {
+            regions[loc.regionId!] = loc.regionName!;
+          }
+        }
+
+        final zones = <String, String>{};
+        for (final loc in locations) {
+          if (loc.regionId == activeRegionId &&
+              loc.zoneId != null &&
+              loc.zoneName != null) {
+            zones[loc.zoneId!] = loc.zoneName!;
+          }
+        }
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (regions.isNotEmpty) ...[
+              Text(l10n.a03RegionLabel, style: textTheme.labelMedium),
+              const SizedBox(height: FwSpacing.s1),
+              if (regions.length == 1)
+                _ReadOnlyLocationField(
+                  fieldKey: const Key('f02-region-readonly'),
+                  value: regions.values.first,
+                  icon: Icons.public_outlined,
+                )
+              else
+                DropdownButtonFormField<String>(
+                  key: const Key('f02-region-dropdown'),
+                  initialValue: regions.containsKey(activeRegionId)
+                      ? activeRegionId
+                      : null,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    prefixIcon: Icon(Icons.public_outlined, color: FwColors.field),
+                  ),
+                  items: [
+                    for (final entry in regions.entries)
+                      DropdownMenuItem(
+                        value: entry.key,
+                        child: Text(entry.value),
+                      ),
+                  ],
+                  onChanged: enabled
+                      ? (v) {
+                          if (v != null) onRegionChanged(v, locations);
+                        }
+                      : null,
+                ),
+              const SizedBox(height: FwSpacing.s4),
+            ],
+            if (zones.isNotEmpty) ...[
+              Text(l10n.a03ZoneLabel, style: textTheme.labelMedium),
+              const SizedBox(height: FwSpacing.s1),
+              if (zones.length == 1)
+                _ReadOnlyLocationField(
+                  fieldKey: const Key('f02-zone-readonly'),
+                  value: zones.values.first,
+                  icon: Icons.map_outlined,
+                )
+              else
+                DropdownButtonFormField<String>(
+                  key: const Key('f02-zone-dropdown'),
+                  initialValue:
+                      zones.containsKey(activeZoneId) ? activeZoneId : null,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    prefixIcon: Icon(Icons.map_outlined, color: FwColors.field),
+                  ),
+                  items: [
+                    for (final entry in zones.entries)
+                      DropdownMenuItem(
+                        value: entry.key,
+                        child: Text(entry.value),
+                      ),
+                  ],
+                  onChanged: enabled
+                      ? (v) {
+                          if (v != null) onZoneChanged(v, locations);
+                        }
+                      : null,
+                ),
+              const SizedBox(height: FwSpacing.s4),
+            ],
+            Text(l10n.f02WoredaLabel, style: textTheme.labelMedium),
+            const SizedBox(height: FwSpacing.s1),
+            _ReadOnlyLocationField(
+              fieldKey: const Key('f02-woreda-readonly'),
+              value: selected.woredaName,
+              icon: Icons.location_on_outlined,
+              errorText: woredaError,
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _ReadOnlyLocationField extends StatelessWidget {
+  const _ReadOnlyLocationField({
+    required this.fieldKey,
+    required this.value,
+    required this.icon,
+    this.errorText,
+  });
+
+  final Key fieldKey;
+  final String value;
+  final IconData icon;
+  final String? errorText;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return InputDecorator(
+      key: fieldKey,
+      decoration: InputDecoration(
+        filled: true,
+        fillColor: FwColors.surface,
+        prefixIcon: Icon(icon, color: FwColors.field),
+        suffixIcon: const Icon(
+          Icons.lock_outline,
+          size: 18,
+          color: FwColors.inkSoft,
+        ),
+        errorText: errorText,
+      ),
+      child: Text(
+        value,
+        style: textTheme.bodyLarge?.copyWith(color: FwColors.forest),
+      ),
     );
   }
 }

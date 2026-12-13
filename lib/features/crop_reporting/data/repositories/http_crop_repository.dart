@@ -26,6 +26,20 @@ class HttpCropRepository implements CropRepository {
   }
 
   @override
+  Future<List<AssignedLocation>> listAssignedLocations() async {
+    try {
+      final res = await _dio.get<Map<String, dynamic>>('/admin-areas/assigned');
+      final items = res.data?['items'] as List? ?? const [];
+      return [
+        for (final item in items)
+          AssignedLocation.fromJson(item as Map<String, dynamic>),
+      ];
+    } on Object catch (e) {
+      throw mapDioError(e);
+    }
+  }
+
+  @override
   Future<LookupPage> listCrops({String? cursor, int limit = 20}) async {
     try {
       final res = await _dio.get<Map<String, dynamic>>(
@@ -39,7 +53,26 @@ class HttpCropRepository implements CropRepository {
   }
 
   @override
-  Future<CropCase> saveCase(String caseId, CaseInput input) async {
+  Future<CropCase> createCase(
+    CaseInput input, {
+    String? idempotencyKey,
+  }) async {
+    try {
+      final res = await _dio.post<Map<String, dynamic>>(
+        '/cases',
+        data: input.toJson(),
+        options: idempotencyKey != null
+            ? Options(headers: {'Idempotency-Key': idempotencyKey})
+            : null,
+      );
+      return CropCase.fromJson(res.data!);
+    } on Object catch (e) {
+      throw mapDioError(e);
+    }
+  }
+
+  @override
+  Future<CropCase> updateCase(String caseId, CaseInput input) async {
     try {
       final res = await _dio.put<Map<String, dynamic>>(
         '/cases/$caseId',

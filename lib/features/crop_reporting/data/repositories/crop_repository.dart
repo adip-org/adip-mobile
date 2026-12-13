@@ -6,9 +6,13 @@ import '../models/crop_models.dart';
 abstract class CropRepository {
   Future<LookupPage> listAdminAreas({String? cursor, int limit = 20});
 
+  Future<List<AssignedLocation>> listAssignedLocations();
+
   Future<LookupPage> listCrops({String? cursor, int limit = 20});
 
-  Future<CropCase> saveCase(String caseId, CaseInput input);
+  Future<CropCase> createCase(CaseInput input, {String? idempotencyKey});
+
+  Future<CropCase> updateCase(String caseId, CaseInput input);
 
   Future<CropCase> uploadPhoto(
     String caseId,

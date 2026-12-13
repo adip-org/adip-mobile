@@ -23,6 +23,12 @@ final adminAreasProvider = FutureProvider<List<LookupItem>>((ref) async {
   return page.items;
 });
 
+final assignedLocationsProvider = FutureProvider<List<AssignedLocation>>((
+  ref,
+) async {
+  return ref.watch(cropRepositoryProvider).listAssignedLocations();
+});
+
 final cropsProvider = FutureProvider<List<LookupItem>>((ref) async {
   final page = await ref.watch(cropRepositoryProvider).listCrops(limit: 100);
   return page.items;
@@ -84,6 +90,8 @@ class NewReportState {
   const NewReportState({
     required this.caseId,
     required this.photoKey,
+    this.regionId,
+    this.zoneId,
     this.woredaId,
     this.cropId,
     this.photo,
@@ -96,6 +104,8 @@ class NewReportState {
 
   final String caseId;
   final String photoKey;
+  final String? regionId;
+  final String? zoneId;
   final String? woredaId;
   final String? cropId;
   final PhotoSelection? photo;
@@ -119,7 +129,12 @@ class NewReportState {
   NewReportState copyWith({
     String? caseId,
     String? photoKey,
+    String? regionId,
+    bool clearRegion = false,
+    String? zoneId,
+    bool clearZone = false,
     String? woredaId,
+    bool clearWoreda = false,
     String? cropId,
     PhotoSelection? photo,
     bool clearPhoto = false,
@@ -133,7 +148,9 @@ class NewReportState {
   }) => NewReportState(
     caseId: caseId ?? this.caseId,
     photoKey: photoKey ?? this.photoKey,
-    woredaId: woredaId ?? this.woredaId,
+    regionId: clearRegion ? null : (regionId ?? this.regionId),
+    zoneId: clearZone ? null : (zoneId ?? this.zoneId),
+    woredaId: clearWoreda ? null : (woredaId ?? this.woredaId),
     cropId: cropId ?? this.cropId,
     photo: clearPhoto ? null : (photo ?? this.photo),
     symptoms: symptoms ?? this.symptoms,
@@ -161,6 +178,50 @@ class NewReportController extends Notifier<NewReportState> {
 
   void reset() {
     state = NewReportState(caseId: _uuid.v4(), photoKey: _uuid.v4());
+  }
+
+  void syncAssignedLocations(List<AssignedLocation> locations) {
+    if (locations.isEmpty) return;
+    final current = locations.cast<AssignedLocation?>().firstWhere(
+      (loc) => loc!.woredaId == state.woredaId,
+      orElse: () => null,
+    );
+    final selected = current ?? locations.first;
+    if (state.regionId == selected.regionId &&
+        state.zoneId == selected.zoneId &&
+        state.woredaId == selected.woredaId) {
+      return;
+    }
+    state = state.copyWith(
+      regionId: selected.regionId,
+      zoneId: selected.zoneId,
+      woredaId: selected.woredaId,
+      clearFailure: true,
+    );
+  }
+
+  void selectRegion(String regionId, List<AssignedLocation> locations) {
+    final matching = locations.where((l) => l.regionId == regionId).toList();
+    final first = matching.isNotEmpty ? matching.first : null;
+    state = state.copyWith(
+      regionId: regionId,
+      zoneId: first?.zoneId,
+      clearZone: first?.zoneId == null,
+      woredaId: first?.woredaId,
+      clearWoreda: first == null,
+      clearFailure: true,
+    );
+  }
+
+  void selectZone(String zoneId, List<AssignedLocation> locations) {
+    final matching = locations.where((l) => l.zoneId == zoneId).toList();
+    final first = matching.isNotEmpty ? matching.first : null;
+    state = state.copyWith(
+      zoneId: zoneId,
+      woredaId: first?.woredaId,
+      clearWoreda: first == null,
+      clearFailure: true,
+    );
   }
 
   void setWoreda(String id) {
@@ -197,10 +258,7 @@ class NewReportController extends Notifier<NewReportState> {
     final woredaId = state.woredaId;
     final cropId = state.cropId;
     final photo = state.photo;
-    if (woredaId == null ||
-        cropId == null ||
-        photo == null ||
-        state.symptoms.trim().isEmpty) {
+    if (woredaId == null || cropId == null || photo == null) {
       return null;
     }
 
@@ -212,30 +270,19 @@ class NewReportController extends Notifier<NewReportState> {
     CropCase? currentCase = state.savedCase;
     if (currentCase == null) {
       try {
-        currentCase = await _repo.saveCase(
-          state.caseId,
+        currentCase = await _repo.createCase(
           CaseInput(
             cropId: cropId,
             symptoms: state.symptoms.trim(),
             woredaId: woredaId,
           ),
+          idempotencyKey: state.caseId,
         );
         state = state.copyWith(savedCase: currentCase);
         ref.read(farmerCasesProvider.notifier).upsertCase(currentCase);
       } on AppFailure catch (e) {
-        if (e.kind == FailureKind.unavailable || e.kind == FailureKind.conflict) {
-          final reconciled = await _tryReconcileCase(state.caseId);
-          if (reconciled != null) {
-            currentCase = reconciled;
-            state = state.copyWith(savedCase: reconciled);
-          } else {
-            state = state.copyWith(step: NewReportStep.idle, failure: e);
-            return null;
-          }
-        } else {
-          state = state.copyWith(step: NewReportStep.idle, failure: e);
-          return null;
-        }
+        state = state.copyWith(step: NewReportStep.idle, failure: e);
+        return null;
       }
     }
 
