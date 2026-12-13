@@ -40,6 +40,41 @@ class ReferralSummary {
   bool get isAnswered => status == ReferralCaseStatus.answered;
 }
 
+enum ReviewReplyAction {
+  advise('advise'),
+  requestClearerPhoto('request_clearer_photo');
+
+  const ReviewReplyAction(this.wire);
+  final String wire;
+}
+
+class WorkerReply {
+  const WorkerReply({
+    required this.id,
+    required this.action,
+    required this.message,
+    required this.createdAt,
+    required this.caseId,
+  });
+
+  factory WorkerReply.fromJson(Map<String, dynamic> json) => WorkerReply(
+    id: json['id'] as String,
+    action: ReviewReplyAction.values.firstWhere(
+      (action) => action.wire == json['action'],
+      orElse: () => ReviewReplyAction.advise,
+    ),
+    message: json['message'] as String,
+    createdAt: DateTime.parse(json['createdAt'] as String).toUtc(),
+    caseId: json['caseId'] as String,
+  );
+
+  final String id;
+  final ReviewReplyAction action;
+  final String message;
+  final DateTime createdAt;
+  final String caseId;
+}
+
 enum ReferralCaseStatus {
   submitted('submitted'),
   assessed('assessed'),

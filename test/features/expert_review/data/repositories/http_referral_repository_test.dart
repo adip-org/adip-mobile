@@ -1,4 +1,5 @@
 import 'package:adip_mobile/core/network/app_failure.dart';
+import 'package:adip_mobile/features/expert_review/data/models/referral.dart';
 import 'package:adip_mobile/features/expert_review/data/repositories/http_referral_repository.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,4 +77,37 @@ void main() {
       );
     },
   );
+
+  test('sends the same idempotency key the caller provides', () async {
+    String? sentKey;
+    final dio = Dio(BaseOptions(baseUrl: 'http://example.test/v1'));
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          sentKey = options.headers['Idempotency-Key'] as String?;
+          handler.resolve(
+            Response(
+              requestOptions: options,
+              statusCode: 200,
+              data: {
+                'id': '00000000-0000-4000-8000-000000000051',
+                'action': 'advise',
+                'message': 'Check the lower leaves.',
+                'createdAt': '2026-12-13T12:00:00.000Z',
+                'caseId': '00000000-0000-4000-8000-000000000021',
+              },
+            ),
+          );
+        },
+      ),
+    );
+    final repo = HttpReferralRepository(dio);
+    await repo.sendReply(
+      '00000000-0000-4000-8000-000000000031',
+      action: ReviewReplyAction.advise,
+      message: 'Check the lower leaves.',
+      idempotencyKey: 'reply-key-1',
+    );
+    expect(sentKey, 'reply-key-1');
+  });
 }

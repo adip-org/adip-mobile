@@ -1578,6 +1578,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cases from your woreda will show up here.'**
   String get e02EmptyBody;
+
+  /// No description provided for @e03Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get e03Title;
+
+  /// No description provided for @e03Symptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get e03Symptoms;
+
+  /// No description provided for @e03Advice.
+  ///
+  /// In en, this message translates to:
+  /// **'Advice'**
+  String get e03Advice;
+
+  /// No description provided for @e03ClearerPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a clearer photo'**
+  String get e03ClearerPhoto;
+
+  /// No description provided for @e03MessageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get e03MessageLabel;
+
+  /// No description provided for @e03MessageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message before you send.'**
+  String get e03MessageRequired;
+
+  /// No description provided for @e03Send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reply'**
+  String get e03Send;
+
+  /// No description provided for @e03Sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get e03Sending;
+
+  /// No description provided for @e03Sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply sent'**
+  String get e03Sent;
+
+  /// No description provided for @e03UnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This referral is unavailable'**
+  String get e03UnavailableTitle;
 }
 
 class _AppLocalizationsDelegate

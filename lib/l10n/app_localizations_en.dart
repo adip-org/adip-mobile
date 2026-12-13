@@ -798,4 +798,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get e02EmptyBody => 'Cases from your woreda will show up here.';
+
+  @override
+  String get e03Title => 'Reply';
+
+  @override
+  String get e03Symptoms => 'Symptoms';
+
+  @override
+  String get e03Advice => 'Advice';
+
+  @override
+  String get e03ClearerPhoto => 'Request a clearer photo';
+
+  @override
+  String get e03MessageLabel => 'Message';
+
+  @override
+  String get e03MessageRequired => 'Write a message before you send.';
+
+  @override
+  String get e03Send => 'Send reply';
+
+  @override
+  String get e03Sending => 'Sending…';
+
+  @override
+  String get e03Sent => 'Reply sent';
+
+  @override
+  String get e03UnavailableTitle => 'This referral is unavailable';
 }

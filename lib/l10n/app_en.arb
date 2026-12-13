@@ -288,5 +288,15 @@
   "e01LoadError": "Couldn't load your referrals.",
   "e02Title": "Referrals",
   "e02EmptyTitle": "No referrals yet",
-  "e02EmptyBody": "Cases from your woreda will show up here."
+  "e02EmptyBody": "Cases from your woreda will show up here.",
+  "e03Title": "Reply",
+  "e03Symptoms": "Symptoms",
+  "e03Advice": "Advice",
+  "e03ClearerPhoto": "Request a clearer photo",
+  "e03MessageLabel": "Message",
+  "e03MessageRequired": "Write a message before you send.",
+  "e03Send": "Send reply",
+  "e03Sending": "Sending…",
+  "e03Sent": "Reply sent",
+  "e03UnavailableTitle": "This referral is unavailable"
 }

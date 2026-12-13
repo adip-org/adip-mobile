@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/router.dart';
 import '../../../../app/theme/fw_colors.dart';
 import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/widgets/fw_state_card.dart';
@@ -105,6 +107,7 @@ class _ReferralRow extends StatelessWidget {
         title: Text(item.cropName),
         subtitle: Text(status),
         minVerticalPadding: FwSpacing.s3,
+        onTap: () => context.push(Routes.expertReferralPath(item.id)),
       ),
     );
   }

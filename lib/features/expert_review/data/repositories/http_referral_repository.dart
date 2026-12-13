@@ -22,4 +22,35 @@ class HttpReferralRepository implements ReferralRepository {
       throw mapDioError(error);
     }
   }
+
+  @override
+  Future<ReferralSummary> getReferral(String referralId) async {
+    try {
+      final res = await _dio.get<Map<String, dynamic>>(
+        '/worker/referrals/$referralId',
+      );
+      return ReferralSummary.fromJson(res.data!);
+    } on Object catch (error) {
+      throw mapDioError(error);
+    }
+  }
+
+  @override
+  Future<WorkerReply> sendReply(
+    String referralId, {
+    required ReviewReplyAction action,
+    required String message,
+    required String idempotencyKey,
+  }) async {
+    try {
+      final res = await _dio.post<Map<String, dynamic>>(
+        '/worker/referrals/$referralId/reply',
+        data: {'action': action.wire, 'message': message},
+        options: Options(headers: {'Idempotency-Key': idempotencyKey}),
+      );
+      return WorkerReply.fromJson(res.data!);
+    } on Object catch (error) {
+      throw mapDioError(error);
+    }
+  }
 }
