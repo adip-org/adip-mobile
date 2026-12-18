@@ -1533,6 +1533,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stay signed in'**
   String get signOutStaySignedIn;
+
+  /// No description provided for @navReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get navReports;
+
+  /// No description provided for @e01OpenReports.
+  ///
+  /// In en, this message translates to:
+  /// **'View reports'**
+  String get e01OpenReports;
+
+  /// No description provided for @e01SummaryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Case summary (last 30 days)'**
+  String get e01SummaryHeading;
+
+  /// No description provided for @e04Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get e04Title;
+
+  /// No description provided for @e04FilterButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get e04FilterButton;
+
+  /// No description provided for @e04AssignedWoreda.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned woreda cases'**
+  String get e04AssignedWoreda;
+
+  /// No description provided for @e04KpiPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get e04KpiPending;
+
+  /// No description provided for @e04KpiAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get e04KpiAnswered;
+
+  /// No description provided for @e04KpiAvgReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg. reply'**
+  String get e04KpiAvgReply;
+
+  /// No description provided for @e04CropsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases by crop'**
+  String get e04CropsHeading;
+
+  /// No description provided for @e04MatchingCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching cases ({count})'**
+  String e04MatchingCases(int count);
+
+  /// No description provided for @e04OneCase.
+  ///
+  /// In en, this message translates to:
+  /// **'1 case'**
+  String get e04OneCase;
+
+  /// No description provided for @e04ManyCases.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} cases'**
+  String e04ManyCases(int count);
+
+  /// No description provided for @e04LoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get e04LoadMore;
+
+  /// No description provided for @e04ExportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Excel'**
+  String get e04ExportExcel;
+
+  /// No description provided for @e04Exporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing spreadsheet…'**
+  String get e04Exporting;
+
+  /// No description provided for @e04StatusAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get e04StatusAll;
+
+  /// No description provided for @e04StatusReferred.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get e04StatusReferred;
+
+  /// No description provided for @e04StatusAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get e04StatusAnswered;
+
+  /// No description provided for @e04StatusSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get e04StatusSubmitted;
+
+  /// No description provided for @e04StatusAssessed.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessed'**
+  String get e04StatusAssessed;
+
+  /// No description provided for @e04ReplyDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply: {duration}'**
+  String e04ReplyDuration(String duration);
+
+  /// No description provided for @e04FilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter reports'**
+  String get e04FilterTitle;
+
+  /// No description provided for @e04FromDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From date'**
+  String get e04FromDateLabel;
+
+  /// No description provided for @e04ToDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To date'**
+  String get e04ToDateLabel;
+
+  /// No description provided for @e04StatusFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Case status'**
+  String get e04StatusFilterLabel;
+
+  /// No description provided for @e04InvalidDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'End date cannot be earlier than start date.'**
+  String get e04InvalidDateRange;
+
+  /// No description provided for @e04ApplyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply filters'**
+  String get e04ApplyFilters;
+
+  /// No description provided for @e04ResetFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get e04ResetFilters;
+
+  /// No description provided for @e04EmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching cases'**
+  String get e04EmptyTitle;
+
+  /// No description provided for @e04EmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No cases in your woreda match the selected dates and status.'**
+  String get e04EmptyBody;
+
+  /// No description provided for @e04LoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load reports'**
+  String get e04LoadErrorTitle;
+
+  /// No description provided for @e04LoadErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get e04LoadErrorBody;
+
+  /// No description provided for @e04AccessDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only assigned extension workers can view woreda reports.'**
+  String get e04AccessDeniedBody;
+
+  /// No description provided for @e04ExportReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spreadsheet ready'**
+  String get e04ExportReadyTitle;
+
+  /// No description provided for @e04ExportReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your filtered case report ({count} cases) has been saved to app cache.'**
+  String e04ExportReadyBody(int count);
+
+  /// No description provided for @e04ShareFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Share file'**
+  String get e04ShareFile;
+
+  /// No description provided for @e04Done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get e04Done;
+
+  /// No description provided for @e04ExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t export spreadsheet. Check your connection and try again.'**
+  String get e04ExportFailed;
+
+  /// No description provided for @e04ShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the share sheet on this device.'**
+  String get e04ShareFailed;
+
+  /// No description provided for @e04FileSavedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}'**
+  String e04FileSavedBanner(String path);
 }
 
 class _AppLocalizationsDelegate

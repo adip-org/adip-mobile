@@ -17,6 +17,7 @@ import '../features/case_history/presentation/screens/my_cases_screen.dart';
 import '../features/crop_reporting/presentation/screens/new_report_screen.dart';
 import '../features/expert_dashboard/presentation/screens/expert_home_screen.dart';
 import '../features/farmer_dashboard/presentation/screens/farmer_home_screen.dart';
+import '../features/report_management/presentation/screens/reports_screen.dart';
 
 /// Route names (docs/design/ui-standards.md §2). Add feature routes here.
 abstract final class Routes {
@@ -34,6 +35,7 @@ abstract final class Routes {
   static const newCase = '/cases/new';
   static const caseDetail = '/cases/:id';
   static const expertHome = '/expert/home';
+  static const expertReports = '/expert/reports';
 
   static String caseDetailPath(String id) => '/cases/$id';
 
@@ -136,6 +138,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.expertHome,
         builder: (_, _) => const ExpertHomeScreen(),
+      ),
+      GoRoute(
+        path: Routes.expertReports,
+        builder: (_, _) => const ReportsScreen(),
       ),
     ],
   );

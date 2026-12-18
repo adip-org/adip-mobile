@@ -774,4 +774,141 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOutStaySignedIn => 'Stay signed in';
+
+  @override
+  String get navReports => 'Reports';
+
+  @override
+  String get e01OpenReports => 'View reports';
+
+  @override
+  String get e01SummaryHeading => 'Case summary (last 30 days)';
+
+  @override
+  String get e04Title => 'Reports';
+
+  @override
+  String get e04FilterButton => 'Filter';
+
+  @override
+  String get e04AssignedWoreda => 'Assigned woreda cases';
+
+  @override
+  String get e04KpiPending => 'Pending';
+
+  @override
+  String get e04KpiAnswered => 'Answered';
+
+  @override
+  String get e04KpiAvgReply => 'Avg. reply';
+
+  @override
+  String get e04CropsHeading => 'Cases by crop';
+
+  @override
+  String e04MatchingCases(int count) {
+    return 'Matching cases ($count)';
+  }
+
+  @override
+  String get e04OneCase => '1 case';
+
+  @override
+  String e04ManyCases(int count) {
+    return '$count cases';
+  }
+
+  @override
+  String get e04LoadMore => 'Load more';
+
+  @override
+  String get e04ExportExcel => 'Export Excel';
+
+  @override
+  String get e04Exporting => 'Preparing spreadsheet…';
+
+  @override
+  String get e04StatusAll => 'All';
+
+  @override
+  String get e04StatusReferred => 'Pending';
+
+  @override
+  String get e04StatusAnswered => 'Answered';
+
+  @override
+  String get e04StatusSubmitted => 'Submitted';
+
+  @override
+  String get e04StatusAssessed => 'Assessed';
+
+  @override
+  String e04ReplyDuration(String duration) {
+    return 'Reply: $duration';
+  }
+
+  @override
+  String get e04FilterTitle => 'Filter reports';
+
+  @override
+  String get e04FromDateLabel => 'From date';
+
+  @override
+  String get e04ToDateLabel => 'To date';
+
+  @override
+  String get e04StatusFilterLabel => 'Case status';
+
+  @override
+  String get e04InvalidDateRange =>
+      'End date cannot be earlier than start date.';
+
+  @override
+  String get e04ApplyFilters => 'Apply filters';
+
+  @override
+  String get e04ResetFilters => 'Reset filters';
+
+  @override
+  String get e04EmptyTitle => 'No matching cases';
+
+  @override
+  String get e04EmptyBody =>
+      'No cases in your woreda match the selected dates and status.';
+
+  @override
+  String get e04LoadErrorTitle => 'Couldn\'t load reports';
+
+  @override
+  String get e04LoadErrorBody => 'Check your connection and try again.';
+
+  @override
+  String get e04AccessDeniedBody =>
+      'Only assigned extension workers can view woreda reports.';
+
+  @override
+  String get e04ExportReadyTitle => 'Spreadsheet ready';
+
+  @override
+  String e04ExportReadyBody(int count) {
+    return 'Your filtered case report ($count cases) has been saved to app cache.';
+  }
+
+  @override
+  String get e04ShareFile => 'Share file';
+
+  @override
+  String get e04Done => 'Done';
+
+  @override
+  String get e04ExportFailed =>
+      'Couldn\'t export spreadsheet. Check your connection and try again.';
+
+  @override
+  String get e04ShareFailed => 'Couldn\'t open the share sheet on this device.';
+
+  @override
+  String e04FileSavedBanner(String path) {
+    return 'Saved to $path';
+  }
 }
