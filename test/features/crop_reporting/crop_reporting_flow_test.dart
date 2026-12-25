@@ -24,12 +24,14 @@ class _TestCropRepository implements CropRepository {
     this.assignedLocations = const [],
     this.crops = const [],
     this.onCreateCase,
+    this.onGetCase,
   });
 
   final List<CropCase> cases;
   final List<AssignedLocation> assignedLocations;
   final List<LookupItem> crops;
   final Future<CropCase> Function(CaseInput input)? onCreateCase;
+  final Future<CropCase> Function(String caseId)? onGetCase;
 
   static final Uint8List _png = base64Decode(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
@@ -39,8 +41,9 @@ class _TestCropRepository implements CropRepository {
   Future<Uint8List> fetchPhotoBytes(String caseId, String photoId) async => _png;
 
   @override
-  Future<CropCase> getCase(String caseId) async =>
-      cases.firstWhere((c) => c.id == caseId);
+  Future<CropCase> getCase(String caseId) async => onGetCase != null
+      ? onGetCase!(caseId)
+      : cases.firstWhere((c) => c.id == caseId);
 
   @override
   Future<LookupPage> listAdminAreas({String? cursor, int limit = 20}) async =>
@@ -348,6 +351,64 @@ void main() {
       expect(saved, isNotNull);
       expect(submittedInput?.woredaId, dugdaId);
       expect(submittedInput?.cropId, maizeId);
+    },
+  );
+
+  testWidgets(
+    'F04 CaseDetailScreen auto-polls submitted case until AI assessment completes',
+    (tester) async {
+      const targetId = '00000000-0000-4000-8000-000000000023';
+      var calls = 0;
+      final repo = _TestCropRepository(
+        onGetCase: (id) async {
+          calls++;
+          if (calls == 1) {
+            return CropCase(
+              id: targetId,
+              cropName: 'Tomato',
+              symptoms: 'Dark brown blotches',
+              status: CaseStatus.submitted,
+              photoId: '00000000-0000-4000-8000-000000000203',
+              referralPending: false,
+              createdAt: DateTime.utc(2026, 12, 25, 10, 26),
+              woredaName: 'Ayehu Guwagusa',
+            );
+          }
+          return CropCase(
+            id: targetId,
+            cropName: 'Tomato',
+            symptoms: 'Dark brown blotches',
+            status: CaseStatus.assessed,
+            photoId: '00000000-0000-4000-8000-000000000203',
+            referralPending: false,
+            assessment: const AssessmentSnapshot(
+              outcome: AssessmentOutcome.successful,
+              label: 'Tomato late blight',
+              confidence: 0.95,
+              reason: 'Lesions indicate late blight infection.',
+            ),
+            createdAt: DateTime.utc(2026, 12, 25, 10, 26),
+            woredaName: 'Ayehu Guwagusa',
+          );
+        },
+      );
+
+      await tester.pumpWidget(
+        _wrap(const CaseDetailScreen(caseId: targetId), repo: repo),
+      );
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.text('Checking your photo'), findsWidgets);
+      expect(calls, 1);
+
+      // Advance past the 3-second auto-poll interval
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+
+      expect(calls, 2);
+      expect(find.text('Early answer ready'), findsWidgets);
+      expect(find.text('Tomato late blight'), findsOneWidget);
     },
   );
 }
