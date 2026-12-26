@@ -49,6 +49,14 @@ void main() {
           Routes.farmerHome,
         );
         expect(
+          redirectFor(const Authenticated(farmerA), Routes.expertReports),
+          Routes.farmerHome,
+        );
+        expect(
+          redirectFor(const Authenticated(expertA), Routes.expertReports),
+          isNull,
+        );
+        expect(
           redirectFor(const Authenticated(expertA), '/cases/abc'),
           Routes.expertHome,
         );

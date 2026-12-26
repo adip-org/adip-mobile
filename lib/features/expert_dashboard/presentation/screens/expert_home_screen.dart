@@ -10,9 +10,11 @@ import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/widgets/sign_out_button.dart';
 import '../../../expert_review/presentation/providers/referral_queue_provider.dart';
+import '../../../report_management/presentation/providers/report_providers.dart';
+import '../../../report_management/presentation/widgets/report_summary_tiles.dart';
 
-/// E01 expert home. Counts come from the referral queue. Average reply time
-/// stays off until report-management has an API.
+/// E01 expert home. Counts come from the referral queue, with the 30-day
+/// report summary and Reports link from report-management.
 class ExpertHomeScreen extends ConsumerWidget {
   const ExpertHomeScreen({super.key});
 
@@ -22,6 +24,7 @@ class ExpertHomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final queue = ref.watch(referralQueueProvider);
+    final summaryAsync = ref.watch(expertHomeSummaryProvider);
     return Scaffold(
       backgroundColor: FwColors.mist,
       appBar: AppBar(
@@ -57,6 +60,38 @@ class ExpertHomeScreen extends ConsumerWidget {
                 key: queueButtonKey,
                 onPressed: () => context.push(Routes.expertReferrals),
                 child: Text(l10n.e01OpenQueue),
+              ),
+              const SizedBox(height: FwSpacing.s5),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: FwColors.forest,
+                  borderRadius: FwRadius.cardAll,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(FwSpacing.s4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        l10n.e01SummaryHeading,
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleSmall?.copyWith(color: FwColors.mist),
+                      ),
+                      const SizedBox(height: FwSpacing.s3),
+                      ReportSummaryTiles(
+                        summary: summaryAsync.asData?.value,
+                        onDark: true,
+                      ),
+                      const SizedBox(height: FwSpacing.s3),
+                      FilledButton.icon(
+                        onPressed: () => context.push(Routes.expertReports),
+                        icon: const Icon(Icons.bar_chart_outlined),
+                        label: Text(l10n.e01OpenReports),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ],
           );

@@ -19,6 +19,7 @@ import '../features/expert_dashboard/presentation/screens/expert_home_screen.dar
 import '../features/expert_review/presentation/screens/referral_queue_screen.dart';
 import '../features/expert_review/presentation/screens/referral_reply_screen.dart';
 import '../features/farmer_dashboard/presentation/screens/farmer_home_screen.dart';
+import '../features/report_management/presentation/screens/reports_screen.dart';
 
 /// Route names (docs/design/ui-standards.md §2). Add feature routes here.
 abstract final class Routes {
@@ -38,6 +39,7 @@ abstract final class Routes {
   static const expertHome = '/expert/home';
   static const expertReferrals = '/expert/referrals';
   static const expertReferral = '/expert/referrals/:id';
+  static const expertReports = '/expert/reports';
 
   static String expertReferralPath(String id) => '/expert/referrals/$id';
 
@@ -145,6 +147,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.expertReferral,
         builder: (_, state) =>
             ReferralReplyScreen(referralId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: Routes.expertReports,
+        builder: (_, _) => const ReportsScreen(),
       ),
     ],
   );

@@ -298,5 +298,71 @@
   "e03Send": "Send reply",
   "e03Sending": "Sending…",
   "e03Sent": "Reply sent",
-  "e03UnavailableTitle": "This referral is unavailable"
+  "e03UnavailableTitle": "This referral is unavailable",
+  "navReports": "Reports",
+  "e01OpenReports": "View reports",
+  "e01SummaryHeading": "Case summary (last 30 days)",
+  "e04Title": "Reports",
+  "e04FilterButton": "Filter",
+  "e04AssignedWoreda": "Assigned woreda cases",
+  "e04KpiPending": "Pending",
+  "e04KpiAnswered": "Answered",
+  "e04KpiAvgReply": "Avg. reply",
+  "e04CropsHeading": "Cases by crop",
+  "e04MatchingCases": "Matching cases ({count})",
+  "@e04MatchingCases": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "e04OneCase": "1 case",
+  "e04ManyCases": "{count} cases",
+  "@e04ManyCases": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "e04LoadMore": "Load more",
+  "e04ExportExcel": "Export Excel",
+  "e04Exporting": "Preparing spreadsheet…",
+  "e04StatusAll": "All",
+  "e04StatusReferred": "Pending",
+  "e04StatusAnswered": "Answered",
+  "e04StatusSubmitted": "Submitted",
+  "e04StatusAssessed": "Assessed",
+  "e04ReplyDuration": "Reply: {duration}",
+  "@e04ReplyDuration": {
+    "placeholders": {
+      "duration": { "type": "String" }
+    }
+  },
+  "e04FilterTitle": "Filter reports",
+  "e04FromDateLabel": "From date",
+  "e04ToDateLabel": "To date",
+  "e04StatusFilterLabel": "Case status",
+  "e04InvalidDateRange": "End date cannot be earlier than start date.",
+  "e04ApplyFilters": "Apply filters",
+  "e04ResetFilters": "Reset filters",
+  "e04EmptyTitle": "No matching cases",
+  "e04EmptyBody": "No cases in your woreda match the selected dates and status.",
+  "e04LoadErrorTitle": "Couldn't load reports",
+  "e04LoadErrorBody": "Check your connection and try again.",
+  "e04AccessDeniedBody": "Only assigned extension workers can view woreda reports.",
+  "e04ExportReadyTitle": "Spreadsheet ready",
+  "e04ExportReadyBody": "Your filtered case report ({count} cases) has been saved to app cache.",
+  "@e04ExportReadyBody": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "e04ShareFile": "Share file",
+  "e04Done": "Done",
+  "e04ExportFailed": "Couldn't export spreadsheet. Check your connection and try again.",
+  "e04ShareFailed": "Couldn't open the share sheet on this device.",
+  "e04FileSavedBanner": "Saved to {path}",
+  "@e04FileSavedBanner": {
+    "placeholders": {
+      "path": { "type": "String" }
+    }
+  }
 }
