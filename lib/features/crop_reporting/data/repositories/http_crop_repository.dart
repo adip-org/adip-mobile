@@ -11,6 +11,8 @@ class HttpCropRepository implements CropRepository {
   HttpCropRepository(this._dio);
 
   final Dio _dio;
+  static const int _maxPhotoCacheEntries = 40;
+  final Map<String, Uint8List> _photoCache = {};
 
   @override
   Future<LookupPage> listAdminAreas({String? cursor, int limit = 20}) async {
@@ -151,12 +153,24 @@ class HttpCropRepository implements CropRepository {
 
   @override
   Future<Uint8List> fetchPhotoBytes(String caseId, String photoId) async {
+    final cacheKey = '$caseId:$photoId';
+    final cached = _photoCache.remove(cacheKey);
+    if (cached != null) {
+      // Refresh LRU order.
+      _photoCache[cacheKey] = cached;
+      return cached;
+    }
     try {
       final res = await _dio.get<List<int>>(
         '/cases/$caseId/photos/$photoId',
         options: Options(responseType: ResponseType.bytes),
       );
-      return Uint8List.fromList(res.data!);
+      final bytes = Uint8List.fromList(res.data!);
+      if (_photoCache.length >= _maxPhotoCacheEntries) {
+        _photoCache.remove(_photoCache.keys.first);
+      }
+      _photoCache[cacheKey] = bytes;
+      return bytes;
     } on Object catch (e) {
       throw mapDioError(e);
     }

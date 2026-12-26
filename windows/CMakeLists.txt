@@ -57,6 +57,12 @@ add_subdirectory("runner")
 # them to the application.
 include(flutter/generated_plugins.cmake)
 
+# Native C++ FFI image kernel (bilinear RGBA downscaler).
+add_library(adip_image_ops SHARED
+  "${CMAKE_CURRENT_SOURCE_DIR}/../native/adip_image_ops.cpp"
+)
+apply_standard_settings(adip_image_ops)
+
 
 # === Installation ===
 # Support files are copied into place next to the executable, so that it can
@@ -73,6 +79,9 @@ set(INSTALL_BUNDLE_DATA_DIR "${CMAKE_INSTALL_PREFIX}/data")
 set(INSTALL_BUNDLE_LIB_DIR "${CMAKE_INSTALL_PREFIX}")
 
 install(TARGETS ${BINARY_NAME} RUNTIME DESTINATION "${CMAKE_INSTALL_PREFIX}"
+  COMPONENT Runtime)
+
+install(TARGETS adip_image_ops RUNTIME DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
   COMPONENT Runtime)
 
 install(FILES "${FLUTTER_ICU_DATA_FILE}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"
