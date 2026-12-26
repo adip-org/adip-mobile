@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
@@ -77,8 +77,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,9 +85,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1533,6 +1530,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stay signed in'**
   String get signOutStaySignedIn;
+
+  /// No description provided for @e01Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert dashboard'**
+  String get e01Title;
+
+  /// No description provided for @e01Pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get e01Pending;
+
+  /// No description provided for @e01Answered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get e01Answered;
+
+  /// No description provided for @e01OpenQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Open queue'**
+  String get e01OpenQueue;
+
+  /// No description provided for @e01LoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your referrals.'**
+  String get e01LoadError;
+
+  /// No description provided for @e02Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Referrals'**
+  String get e02Title;
+
+  /// No description provided for @e02EmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No referrals yet'**
+  String get e02EmptyTitle;
+
+  /// No description provided for @e02EmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases from your woreda will show up here.'**
+  String get e02EmptyBody;
+
+  /// No description provided for @e03Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get e03Title;
+
+  /// No description provided for @e03Symptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get e03Symptoms;
+
+  /// No description provided for @e03Advice.
+  ///
+  /// In en, this message translates to:
+  /// **'Advice'**
+  String get e03Advice;
+
+  /// No description provided for @e03ClearerPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a clearer photo'**
+  String get e03ClearerPhoto;
+
+  /// No description provided for @e03MessageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get e03MessageLabel;
+
+  /// No description provided for @e03MessageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message before you send.'**
+  String get e03MessageRequired;
+
+  /// No description provided for @e03Send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reply'**
+  String get e03Send;
+
+  /// No description provided for @e03Sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get e03Sending;
+
+  /// No description provided for @e03Sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply sent'**
+  String get e03Sent;
+
+  /// No description provided for @e03UnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This referral is unavailable'**
+  String get e03UnavailableTitle;
 }
 
 class _AppLocalizationsDelegate

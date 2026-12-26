@@ -774,4 +774,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOutStaySignedIn => 'Stay signed in';
+
+  @override
+  String get e01Title => 'Expert dashboard';
+
+  @override
+  String get e01Pending => 'Pending';
+
+  @override
+  String get e01Answered => 'Answered';
+
+  @override
+  String get e01OpenQueue => 'Open queue';
+
+  @override
+  String get e01LoadError => 'Couldn\'t load your referrals.';
+
+  @override
+  String get e02Title => 'Referrals';
+
+  @override
+  String get e02EmptyTitle => 'No referrals yet';
+
+  @override
+  String get e02EmptyBody => 'Cases from your woreda will show up here.';
+
+  @override
+  String get e03Title => 'Reply';
+
+  @override
+  String get e03Symptoms => 'Symptoms';
+
+  @override
+  String get e03Advice => 'Advice';
+
+  @override
+  String get e03ClearerPhoto => 'Request a clearer photo';
+
+  @override
+  String get e03MessageLabel => 'Message';
+
+  @override
+  String get e03MessageRequired => 'Write a message before you send.';
+
+  @override
+  String get e03Send => 'Send reply';
+
+  @override
+  String get e03Sending => 'Sending…';
+
+  @override
+  String get e03Sent => 'Reply sent';
+
+  @override
+  String get e03UnavailableTitle => 'This referral is unavailable';
 }
