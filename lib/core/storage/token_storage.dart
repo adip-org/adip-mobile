@@ -9,7 +9,8 @@ abstract interface class TokenStorage {
   Future<void> clear();
 }
 
-/// Android Keystore-backed storage (flutter_secure_storage).
+/// Android Keystore / Windows Credential storage with in-memory read caching
+/// to avoid platform-channel IPC on every HTTP request.
 class SecureTokenStorage implements TokenStorage {
   SecureTokenStorage([FlutterSecureStorage? storage])
     : _storage = storage ?? const FlutterSecureStorage();
@@ -18,13 +19,26 @@ class SecureTokenStorage implements TokenStorage {
   static const _tokenKey = 'fw.accessToken';
   static const _expiryKey = 'fw.accessTokenExpiresAt';
 
+  String? _cachedToken;
+  bool _tokenLoaded = false;
+  DateTime? _cachedExpiry;
+  bool _expiryLoaded = false;
+
   @override
-  Future<String?> readToken() => _storage.read(key: _tokenKey);
+  Future<String?> readToken() async {
+    if (_tokenLoaded) return _cachedToken;
+    _cachedToken = await _storage.read(key: _tokenKey);
+    _tokenLoaded = true;
+    return _cachedToken;
+  }
 
   @override
   Future<DateTime?> readExpiry() async {
+    if (_expiryLoaded) return _cachedExpiry;
     final raw = await _storage.read(key: _expiryKey);
-    return raw == null ? null : DateTime.tryParse(raw);
+    _cachedExpiry = raw == null ? null : DateTime.tryParse(raw);
+    _expiryLoaded = true;
+    return _cachedExpiry;
   }
 
   @override
@@ -32,6 +46,10 @@ class SecureTokenStorage implements TokenStorage {
     required String token,
     required DateTime expiresAt,
   }) async {
+    _cachedToken = token;
+    _tokenLoaded = true;
+    _cachedExpiry = expiresAt;
+    _expiryLoaded = true;
     await _storage.write(key: _tokenKey, value: token);
     await _storage.write(
       key: _expiryKey,
@@ -41,6 +59,10 @@ class SecureTokenStorage implements TokenStorage {
 
   @override
   Future<void> clear() async {
+    _cachedToken = null;
+    _tokenLoaded = true;
+    _cachedExpiry = null;
+    _expiryLoaded = true;
     await _storage.delete(key: _tokenKey);
     await _storage.delete(key: _expiryKey);
   }

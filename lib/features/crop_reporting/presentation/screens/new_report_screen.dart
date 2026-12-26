@@ -6,6 +6,7 @@ import '../../../../app/router.dart';
 import '../../../../app/theme/fw_colors.dart';
 import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
+import '../../../../core/image_processing/crop_image_optimizer.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/widgets/fw_message_banner.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -26,6 +27,7 @@ class NewReportScreen extends ConsumerStatefulWidget {
 class _NewReportScreenState extends ConsumerState<NewReportScreen> {
   final _symptomsController = TextEditingController();
   bool _showValidation = false;
+  bool _hadSymptoms = false;
 
   @override
   void initState() {
@@ -106,19 +108,20 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
       }
     }
     if (picked == null) return;
-    final mime = PhotoSelection.detectMime(picked.bytes);
+    final optimized = await CropImageOptimizer.optimize(picked);
+    final mime = PhotoSelection.detectMime(optimized.bytes);
     if (mime == null) {
       ref.read(newReportProvider.notifier).setPhotoError(l10n.f02InvalidImageType);
       return;
     }
-    if (picked.bytes.length > PhotoSelection.maxBytes) {
+    if (optimized.bytes.length > PhotoSelection.maxBytes) {
       ref.read(newReportProvider.notifier).setPhotoError(l10n.f02ImageTooLarge);
       return;
     }
     ref.read(newReportProvider.notifier).setPhoto(
       PhotoSelection(
-        bytes: picked.bytes,
-        fileName: picked.fileName,
+        bytes: optimized.bytes,
+        fileName: optimized.fileName,
         mimeType: mime,
       ),
     );
@@ -186,6 +189,9 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
 
   Future<void> _submit() async {
     setState(() => _showValidation = true);
+    ref
+        .read(newReportProvider.notifier)
+        .setSymptoms(_symptomsController.text);
     final s = ref.read(newReportProvider);
     if (s.woredaId == null || s.cropId == null || s.photo == null) {
       return;
@@ -335,8 +341,13 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
                 enabled: !state.isSubmitting && state.savedCase == null,
                 maxLines: 4,
                 maxLength: 2000,
-                onChanged: (v) =>
-                    ref.read(newReportProvider.notifier).setSymptoms(v),
+                onChanged: (v) {
+                  final hasText = v.trim().isNotEmpty;
+                  if (hasText != _hadSymptoms) {
+                    _hadSymptoms = hasText;
+                    ref.read(newReportProvider.notifier).setSymptoms(v);
+                  }
+                },
                 decoration: InputDecoration(
                   hintText: l10n.f02SymptomsHint,
                 ),
@@ -829,7 +840,11 @@ class _PhotoPanel extends StatelessWidget {
               children: [
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxHeight: 220),
-                  child: Image.memory(photo!.bytes, fit: BoxFit.contain),
+                  child: Image.memory(
+                    photo!.bytes,
+                    fit: BoxFit.contain,
+                    cacheWidth: 1024,
+                  ),
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(

@@ -91,6 +91,16 @@ final cropDioProvider = Provider<Dio>((ref) {
   );
 });
 
+/// Dio for the expert-review service (3004).
+final reviewDioProvider = Provider<Dio>((ref) {
+  final config = ref.watch(appConfigProvider);
+  return createServiceDio(
+    baseUrl: config.reviewBaseUrl,
+    tokens: ref.watch(tokenStorageProvider),
+    onUnauthorized: ref.watch(unauthorizedRelayProvider).notify,
+  );
+});
+
 /// Dio for the report management service (3006).
 final reportDioProvider = Provider<Dio>((ref) {
   final config = ref.watch(appConfigProvider);

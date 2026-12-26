@@ -6,6 +6,8 @@ import 'package:adip_mobile/features/auth/presentation/providers/session_provide
 import 'package:adip_mobile/features/crop_reporting/data/models/crop_models.dart';
 import 'package:adip_mobile/features/crop_reporting/presentation/providers/crop_providers.dart';
 import 'package:adip_mobile/features/expert_dashboard/presentation/screens/expert_home_screen.dart';
+import 'package:adip_mobile/features/expert_review/data/repositories/fake_referral_repository.dart';
+import 'package:adip_mobile/features/expert_review/presentation/providers/referral_queue_provider.dart';
 import 'package:adip_mobile/features/report_management/data/models/report_models.dart';
 import 'package:adip_mobile/features/report_management/data/repositories/fake_report_repository.dart';
 import 'package:adip_mobile/features/report_management/data/repositories/report_repository.dart';
@@ -226,6 +228,9 @@ void main() {
           appConfigProvider.overrideWithValue(testConfig),
           clockProvider.overrideWithValue(() => fixedNow),
           assignedLocationsProvider.overrideWithValue(const AsyncData([])),
+          referralRepositoryProvider.overrideWithValue(
+            FakeReferralRepository.withReferrals(),
+          ),
           reportRepositoryProvider.overrideWithValue(repo),
           reportFileSharerProvider.overrideWithValue(_ScriptedSharer()),
         ],

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,6 +38,39 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
   bool _requestingReview = false;
   String? _referKey;
   AppFailure? _referFailure;
+  Timer? _pollTimer;
+
+  int _pollAttempt = 0;
+
+  @override
+  void dispose() {
+    _pollTimer?.cancel();
+    super.dispose();
+  }
+
+  void _syncPolling(CropCase? c, {required bool isRefreshing}) {
+    final shouldPoll =
+        c != null &&
+        c.status == CaseStatus.submitted &&
+        c.photoId != null &&
+        !c.referralPending;
+    if (!shouldPoll) {
+      _pollTimer?.cancel();
+      _pollTimer = null;
+      _pollAttempt = 0;
+      return;
+    }
+    if (isRefreshing || (_pollTimer?.isActive ?? false)) return;
+    const delays = [2, 3, 5];
+    final delaySecs = delays[_pollAttempt.clamp(0, delays.length - 1)];
+    _pollAttempt++;
+    _pollTimer = Timer(Duration(seconds: delaySecs), () {
+      _pollTimer = null;
+      if (mounted) {
+        ref.invalidate(caseDetailProvider(widget.caseId));
+      }
+    });
+  }
 
   Future<void> _requestReview(CropCase c) async {
     setState(() {
@@ -62,7 +97,19 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    ref.listen<AsyncValue<CropCase>>(caseDetailProvider(widget.caseId), (
+      _,
+      next,
+    ) {
+      if (next case AsyncData(:final value)) {
+        ref.read(farmerCasesProvider.notifier).upsertCase(value);
+      }
+    });
     final caseAsync = ref.watch(caseDetailProvider(widget.caseId));
+    _syncPolling(
+      caseAsync.asData?.value,
+      isRefreshing: caseAsync.isRefreshing,
+    );
 
     return caseAsync.when(
       loading: () => Scaffold(
@@ -134,7 +181,7 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  CasePhotoImage(cropCase: c),
+                  CasePhotoImage(cropCase: c, cacheWidth: 1024),
                   const DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(

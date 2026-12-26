@@ -12,10 +12,12 @@ class CasePhotoImage extends ConsumerWidget {
     super.key,
     required this.cropCase,
     this.fit = BoxFit.cover,
+    this.cacheWidth = 480,
   });
 
   final CropCase cropCase;
   final BoxFit fit;
+  final int? cacheWidth;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -43,6 +45,7 @@ class CasePhotoImage extends ConsumerWidget {
         return Image.memory(
           bytes,
           fit: fit,
+          cacheWidth: cacheWidth,
           errorBuilder: (_, _, _) => _Placeholder(),
         );
       },

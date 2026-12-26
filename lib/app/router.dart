@@ -16,6 +16,8 @@ import '../features/case_history/presentation/screens/case_detail_screen.dart';
 import '../features/case_history/presentation/screens/my_cases_screen.dart';
 import '../features/crop_reporting/presentation/screens/new_report_screen.dart';
 import '../features/expert_dashboard/presentation/screens/expert_home_screen.dart';
+import '../features/expert_review/presentation/screens/referral_queue_screen.dart';
+import '../features/expert_review/presentation/screens/referral_reply_screen.dart';
 import '../features/farmer_dashboard/presentation/screens/farmer_home_screen.dart';
 import '../features/report_management/presentation/screens/reports_screen.dart';
 
@@ -35,7 +37,11 @@ abstract final class Routes {
   static const newCase = '/cases/new';
   static const caseDetail = '/cases/:id';
   static const expertHome = '/expert/home';
+  static const expertReferrals = '/expert/referrals';
+  static const expertReferral = '/expert/referrals/:id';
   static const expertReports = '/expert/reports';
+
+  static String expertReferralPath(String id) => '/expert/referrals/$id';
 
   static String caseDetailPath(String id) => '/cases/$id';
 
@@ -122,14 +128,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.farmerHome,
         builder: (_, _) => const FarmerHomeScreen(),
       ),
-      GoRoute(
-        path: Routes.cases,
-        builder: (_, _) => const MyCasesScreen(),
-      ),
-      GoRoute(
-        path: Routes.newCase,
-        builder: (_, _) => const NewReportScreen(),
-      ),
+      GoRoute(path: Routes.cases, builder: (_, _) => const MyCasesScreen()),
+      GoRoute(path: Routes.newCase, builder: (_, _) => const NewReportScreen()),
       GoRoute(
         path: Routes.caseDetail,
         builder: (_, state) =>
@@ -138,6 +138,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.expertHome,
         builder: (_, _) => const ExpertHomeScreen(),
+      ),
+      GoRoute(
+        path: Routes.expertReferrals,
+        builder: (_, _) => const ReferralQueueScreen(),
+      ),
+      GoRoute(
+        path: Routes.expertReferral,
+        builder: (_, state) =>
+            ReferralReplyScreen(referralId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: Routes.expertReports,

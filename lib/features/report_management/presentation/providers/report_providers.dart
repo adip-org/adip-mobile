@@ -128,10 +128,12 @@ class ReportDashboardController extends AsyncNotifier<ReportDashboardData> {
         },
       );
     }
-    final summaryFuture = repo.getSummary(filter);
-    final pageFuture = repo.listCases(filter, limit: 50);
-    final summary = await summaryFuture;
-    final page = await pageFuture;
+    final results = await Future.wait<Object>([
+      repo.getSummary(filter),
+      repo.listCases(filter, limit: 50),
+    ]);
+    final summary = results[0] as ReportSummary;
+    final page = results[1] as ReportRowPage;
     if (gen != _generation) {
       final latestFilter = ref.read(reportFilterProvider);
       return ReportDashboardData(
