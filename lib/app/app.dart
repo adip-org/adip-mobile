@@ -3,16 +3,43 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/config/app_config.dart';
 import '../core/widgets/fw_mock_banner.dart';
+import '../features/notifications/presentation/providers/unread_badge_provider.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
 import 'theme/fw_theme.dart';
 
-class FarmWiseApp extends ConsumerWidget {
+class FarmWiseApp extends ConsumerStatefulWidget {
   const FarmWiseApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FarmWiseApp> createState() => _FarmWiseAppState();
+}
+
+class _FarmWiseAppState extends ConsumerState<FarmWiseApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      ref.read(unreadBadgeProvider.notifier).refresh();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final useMocks = ref.watch(appConfigProvider).useMocks;
+    ref.watch(unreadBadgeProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: FwTheme.light(),

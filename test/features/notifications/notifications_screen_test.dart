@@ -61,9 +61,10 @@ void main() {
     await tester.pumpWidget(_wrap(repo));
     await tester.pumpAndSettle();
     expect(find.text('Retry'), findsOneWidget);
+    final callsBeforeRetry = repo.listCalls;
     await tester.tap(find.text('Retry'));
     await tester.pumpAndSettle();
-    expect(repo.listCalls, 2);
+    expect(repo.listCalls, callsBeforeRetry + 1);
   });
 
   testWidgets('F05 opens the linked case after a tap', (tester) async {

@@ -6,22 +6,22 @@ class FakeNotificationRepository implements NotificationRepository {
   FakeNotificationRepository({
     List<FarmerNotification>? items,
     this.failure,
-    this.delay = const Duration(milliseconds: 300),
+    this.delay = Duration.zero,
   }) : _items = List<FarmerNotification>.from(items ?? _seed());
 
   FakeNotificationRepository.empty()
     : _items = <FarmerNotification>[],
       failure = null,
-      delay = const Duration(milliseconds: 300);
+      delay = Duration.zero;
 
   FakeNotificationRepository.failing(this.failure)
     : _items = <FarmerNotification>[],
-      delay = const Duration(milliseconds: 300);
+      delay = Duration.zero;
 
   FakeNotificationRepository.withUnread()
     : _items = List<FarmerNotification>.from(_seed()),
       failure = null,
-      delay = const Duration(milliseconds: 300);
+      delay = Duration.zero;
 
   final List<FarmerNotification> _items;
   final AppFailure? failure;

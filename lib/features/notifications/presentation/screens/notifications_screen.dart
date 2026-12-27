@@ -13,6 +13,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/session_provider.dart';
 import '../../data/models/notification_models.dart';
 import '../providers/inbox_provider.dart';
+import '../providers/unread_badge_provider.dart';
 
 enum _InboxFilter { all, unread }
 
@@ -29,10 +30,20 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   _InboxFilter _filter = _InboxFilter.all;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(unreadBadgeProvider.notifier).refresh();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final inbox = ref.watch(inboxProvider);
     final unreadCount = inbox.asData?.value.unreadCount ?? 0;
+    ref.watch(unreadBadgeProvider);
 
     return Scaffold(
       backgroundColor: FwColors.mist,
@@ -70,7 +81,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           ),
         ),
         data: (page) => RefreshIndicator(
-          onRefresh: () => ref.read(inboxProvider.notifier).refresh(),
+          onRefresh: () async {
+            await Future.wait([
+              ref.read(inboxProvider.notifier).refresh(),
+              ref.read(unreadBadgeProvider.notifier).refresh(force: true),
+            ]);
+          },
           child: page.items.isEmpty
               ? ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
