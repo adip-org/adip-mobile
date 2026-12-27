@@ -79,7 +79,8 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
                 title: l10n.f01LoadError,
                 body: l10n.a01ErrorUnavailable,
                 actionLabel: l10n.f01Retry,
-                onAction: () => ref.read(farmerCasesProvider.notifier).refresh(),
+                onAction: () =>
+                    ref.read(farmerCasesProvider.notifier).refresh(),
                 icon: Icons.cloud_off_outlined,
                 isDanger: true,
               ),
@@ -161,14 +162,7 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
         onHomeTap: () => context.go(Routes.farmerHome),
         onCasesTap: () {},
         onNewReportTap: () => context.push(Routes.newCase),
-        onAlertsTap: () {
-          final answered = allCases
-              .where((c) => c.status == CaseStatus.answered)
-              .firstOrNull;
-          if (answered != null) {
-            context.push(Routes.caseDetailPath(answered.id));
-          }
-        },
+        onAlertsTap: () => context.go(Routes.notifications),
         onAccountTap: () async {
           final confirmed = await showDialog<bool>(
             context: context,

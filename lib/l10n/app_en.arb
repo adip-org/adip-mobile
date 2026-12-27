@@ -364,5 +364,29 @@
     "placeholders": {
       "path": { "type": "String" }
     }
-  }
+  },
+  "f05Title": "Notifications",
+  "f05UnreadCount": "{count} unread",
+  "@f05UnreadCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "f05FilterAll": "All",
+  "f05FilterUnread": "Unread ({count})",
+  "@f05FilterUnread": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "f05Today": "Today",
+  "f05ExpertReplied": "Expert replied",
+  "f05New": "New",
+  "f05Footer": "Only expert replies appear here.",
+  "f05EmptyTitle": "No notifications yet",
+  "f05EmptyBody": "Expert replies will appear here.",
+  "f05ViewCases": "View my cases",
+  "f05LoadError": "Couldn't load notifications. Check your connection.",
+  "f05Retry": "Retry",
+  "f05Unread": "Unread"
 }

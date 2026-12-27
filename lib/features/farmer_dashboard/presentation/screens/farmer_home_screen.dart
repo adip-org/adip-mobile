@@ -40,11 +40,7 @@ class FarmerHomeScreen extends ConsumerWidget {
               child: _ForestHeroHeader(
                 hasUnread: hasUnread,
                 onNewReport: () => context.push(Routes.newCase),
-                onAlertsTap: () {
-                  if (answeredCase != null) {
-                    context.push(Routes.caseDetailPath(answeredCase.id));
-                  }
-                },
+                onAlertsTap: () => context.go(Routes.notifications),
               ),
             ),
             SliverToBoxAdapter(
@@ -125,13 +121,7 @@ class FarmerHomeScreen extends ConsumerWidget {
         onHomeTap: () {},
         onCasesTap: () => context.go(Routes.cases),
         onNewReportTap: () => context.push(Routes.newCase),
-        onAlertsTap: () {
-          if (answeredCase != null) {
-            context.push(Routes.caseDetailPath(answeredCase.id));
-          } else {
-            context.go(Routes.cases);
-          }
-        },
+        onAlertsTap: () => context.go(Routes.notifications),
         onAccountTap: () => _confirmSignOut(context, ref),
       ),
     );

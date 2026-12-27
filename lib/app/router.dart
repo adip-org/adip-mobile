@@ -19,6 +19,7 @@ import '../features/expert_dashboard/presentation/screens/expert_home_screen.dar
 import '../features/expert_review/presentation/screens/referral_queue_screen.dart';
 import '../features/expert_review/presentation/screens/referral_reply_screen.dart';
 import '../features/farmer_dashboard/presentation/screens/farmer_home_screen.dart';
+import '../features/notifications/presentation/screens/notifications_screen.dart';
 import '../features/report_management/presentation/screens/reports_screen.dart';
 
 /// Route names (docs/design/ui-standards.md §2). Add feature routes here.
@@ -33,6 +34,7 @@ abstract final class Routes {
   static const registerPending = '/register/pending'; // A05
   static const welcome = '/welcome'; // A04
   static const farmerHome = '/farmer/home';
+  static const notifications = '/notifications';
   static const cases = '/cases';
   static const newCase = '/cases/new';
   static const caseDetail = '/cases/:id';
@@ -127,6 +129,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.farmerHome,
         builder: (_, _) => const FarmerHomeScreen(),
+      ),
+      GoRoute(
+        path: Routes.notifications,
+        builder: (_, _) => const NotificationsScreen(),
       ),
       GoRoute(path: Routes.cases, builder: (_, _) => const MyCasesScreen()),
       GoRoute(path: Routes.newCase, builder: (_, _) => const NewReportScreen()),

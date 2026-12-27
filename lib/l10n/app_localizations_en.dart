@@ -965,4 +965,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String e04FileSavedBanner(String path) {
     return 'Saved to $path';
   }
+
+  @override
+  String get f05Title => 'Notifications';
+
+  @override
+  String f05UnreadCount(int count) {
+    return '$count unread';
+  }
+
+  @override
+  String get f05FilterAll => 'All';
+
+  @override
+  String f05FilterUnread(int count) {
+    return 'Unread ($count)';
+  }
+
+  @override
+  String get f05Today => 'Today';
+
+  @override
+  String get f05ExpertReplied => 'Expert replied';
+
+  @override
+  String get f05New => 'New';
+
+  @override
+  String get f05Footer => 'Only expert replies appear here.';
+
+  @override
+  String get f05EmptyTitle => 'No notifications yet';
+
+  @override
+  String get f05EmptyBody => 'Expert replies will appear here.';
+
+  @override
+  String get f05ViewCases => 'View my cases';
+
+  @override
+  String get f05LoadError =>
+      'Couldn\'t load notifications. Check your connection.';
+
+  @override
+  String get f05Retry => 'Retry';
+
+  @override
+  String get f05Unread => 'Unread';
 }
