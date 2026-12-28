@@ -19,7 +19,9 @@ final photoPickerServiceProvider = Provider<PhotoPickerService>(
 );
 
 final adminAreasProvider = FutureProvider<List<LookupItem>>((ref) async {
-  final page = await ref.watch(cropRepositoryProvider).listAdminAreas(limit: 100);
+  final page = await ref
+      .watch(cropRepositoryProvider)
+      .listAdminAreas(limit: 100);
   return page.items;
 });
 
@@ -30,8 +32,15 @@ final assignedLocationsProvider = FutureProvider<List<AssignedLocation>>((
 });
 
 final cropsProvider = FutureProvider<List<LookupItem>>((ref) async {
-  final page = await ref.watch(cropRepositoryProvider).listCrops(limit: 100);
-  return page.items;
+  final repo = ref.watch(cropRepositoryProvider);
+  final items = <LookupItem>[];
+  String? cursor;
+  do {
+    final page = await repo.listCrops(cursor: cursor, limit: 100);
+    items.addAll(page.items);
+    cursor = page.nextCursor;
+  } while (cursor != null && cursor.isNotEmpty);
+  return items;
 });
 
 final farmerCasesProvider =
@@ -70,19 +79,22 @@ class FarmerCasesController extends AsyncNotifier<List<CropCase>> {
   }
 }
 
-final caseDetailProvider =
-    FutureProvider.family<CropCase, String>((ref, caseId) async {
-      return ref.watch(cropRepositoryProvider).getCase(caseId);
-    });
-
-final casePhotoProvider = FutureProvider.family<
-  Uint8List?,
-  ({String caseId, String photoId})
->((ref, args) async {
-  return ref
-      .watch(cropRepositoryProvider)
-      .fetchPhotoBytes(args.caseId, args.photoId);
+final caseDetailProvider = FutureProvider.family<CropCase, String>((
+  ref,
+  caseId,
+) async {
+  return ref.watch(cropRepositoryProvider).getCase(caseId);
 });
+
+final casePhotoProvider =
+    FutureProvider.family<Uint8List?, ({String caseId, String photoId})>((
+      ref,
+      args,
+    ) async {
+      return ref
+          .watch(cropRepositoryProvider)
+          .fetchPhotoBytes(args.caseId, args.photoId);
+    });
 
 enum NewReportStep { idle, savingCase, uploadingPhoto, checkingSaved, saved }
 
@@ -124,7 +136,9 @@ class NewReportState {
       cropId != null || photo != null || symptoms.trim().isNotEmpty;
 
   bool get photoStillPending =>
-      savedCase != null && savedCase!.photoId == null && step == NewReportStep.idle;
+      savedCase != null &&
+      savedCase!.photoId == null &&
+      step == NewReportStep.idle;
 
   NewReportState copyWith({
     String? caseId,
@@ -161,10 +175,9 @@ class NewReportState {
   );
 }
 
-final newReportProvider =
-    NotifierProvider<NewReportController, NewReportState>(
-      NewReportController.new,
-    );
+final newReportProvider = NotifierProvider<NewReportController, NewReportState>(
+  NewReportController.new,
+);
 
 class NewReportController extends Notifier<NewReportState> {
   static const _uuid = Uuid();
@@ -262,10 +275,7 @@ class NewReportController extends Notifier<NewReportState> {
       return null;
     }
 
-    state = state.copyWith(
-      step: NewReportStep.savingCase,
-      clearFailure: true,
-    );
+    state = state.copyWith(step: NewReportStep.savingCase, clearFailure: true);
 
     CropCase? currentCase = state.savedCase;
     if (currentCase == null) {
@@ -300,7 +310,10 @@ class NewReportController extends Notifier<NewReportState> {
       if (e.kind == FailureKind.unavailable || e.kind == FailureKind.conflict) {
         final reconciled = await _tryReconcileCase(currentCase.id);
         if (reconciled != null && reconciled.photoId != null) {
-          state = state.copyWith(step: NewReportStep.saved, savedCase: reconciled);
+          state = state.copyWith(
+            step: NewReportStep.saved,
+            savedCase: reconciled,
+          );
           ref.read(farmerCasesProvider.notifier).upsertCase(reconciled);
           return reconciled;
         }

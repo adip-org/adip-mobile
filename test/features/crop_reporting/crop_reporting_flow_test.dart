@@ -38,7 +38,8 @@ class _TestCropRepository implements CropRepository {
   );
 
   @override
-  Future<Uint8List> fetchPhotoBytes(String caseId, String photoId) async => _png;
+  Future<Uint8List> fetchPhotoBytes(String caseId, String photoId) async =>
+      _png;
 
   @override
   Future<CropCase> getCase(String caseId) async => onGetCase != null
@@ -66,8 +67,10 @@ class _TestCropRepository implements CropRepository {
       cases.firstWhere((c) => c.id == caseId);
 
   @override
-  Future<CropCase> createCase(CaseInput input, {String? idempotencyKey}) async =>
-      onCreateCase != null ? onCreateCase!(input) : cases.first;
+  Future<CropCase> createCase(
+    CaseInput input, {
+    String? idempotencyKey,
+  }) async => onCreateCase != null ? onCreateCase!(input) : cases.first;
 
   @override
   Future<CropCase> updateCase(String caseId, CaseInput input) async =>
@@ -338,13 +341,15 @@ void main() {
         tester.element(find.byType(NewReportScreen)),
       );
       container.read(newReportProvider.notifier).setCrop(maizeId);
-      container.read(newReportProvider.notifier).setPhoto(
-        PhotoSelection(
-          bytes: _TestCropRepository._png,
-          fileName: 'leaf.png',
-          mimeType: 'image/png',
-        ),
-      );
+      container
+          .read(newReportProvider.notifier)
+          .setPhoto(
+            PhotoSelection(
+              bytes: _TestCropRepository._png,
+              fileName: 'leaf.png',
+              mimeType: 'image/png',
+            ),
+          );
       await tester.pump();
 
       final saved = await container.read(newReportProvider.notifier).submit();
@@ -353,6 +358,60 @@ void main() {
       expect(submittedInput?.cropId, maizeId);
     },
   );
+
+  testWidgets('F02 NewReportScreen crop select opens searchable bottom sheet', (
+    tester,
+  ) async {
+    const crops = [
+      LookupItem(id: 'c1', name: 'Barley'),
+      LookupItem(id: 'c2', name: 'Chickpea'),
+      LookupItem(id: 'c3', name: 'Coffee'),
+      LookupItem(id: 'c4', name: 'Enset'),
+      LookupItem(id: 'c5', name: 'Faba bean'),
+      LookupItem(id: 'c6', name: 'Maize'),
+      LookupItem(id: 'c7', name: 'Sorghum'),
+      LookupItem(id: 'c8', name: 'Teff'),
+      LookupItem(id: 'c9', name: 'Tomato'),
+      LookupItem(id: 'c10', name: 'Wheat'),
+    ];
+    final repo = _TestCropRepository(
+      cases: sampleCases,
+      assignedLocations: const [
+        AssignedLocation(
+          regionId: 'r1',
+          regionName: 'Oromia',
+          zoneId: 'z1',
+          zoneName: 'East Shewa',
+          woredaId: 'w1',
+          woredaName: 'Dugda',
+        ),
+      ],
+      crops: crops,
+    );
+
+    await tester.pumpWidget(_wrap(const NewReportScreen(), repo: repo));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('f02-crop-select')));
+    await tester.pumpAndSettle();
+
+    // More than 8 crops enables search inside the bottom sheet
+    expect(find.byType(BottomSheet), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextField, 'Search'), 'tef');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Teff'), findsOneWidget);
+    expect(find.text('Maize'), findsNothing);
+
+    await tester.tap(find.text('Teff'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Teff'), findsOneWidget);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(NewReportScreen)),
+    );
+    expect(container.read(newReportProvider).cropId, 'c8');
+  });
 
   testWidgets(
     'F04 CaseDetailScreen auto-polls submitted case until AI assessment completes',
