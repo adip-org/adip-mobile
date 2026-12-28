@@ -9,7 +9,7 @@ Read [parallel development](../development/parallel-development.md), [UI standar
 
 ## Implementation sequence
 
-Own farmer inbox, badge and deep link. Do not add FCM, SMS, email or client-side event publishing. Backend consumes WorkerReplied and deduplicates notifications.
+Own farmer inbox, badge and deep link. OS push through FCM was added by CR-004 (see "OS push" below). Do not add SMS, email or client-side event publishing. Backend consumes WorkerReplied and deduplicates notifications.
 
 Route: `/notifications`; navigation target `/cases/:id`. Dependencies: Habib's session, Henok's case route and farmer shell; Eyobed's real reply event flow.
 
@@ -20,6 +20,17 @@ Route: `/notifications`; navigation target `/cases/:id`. Dependencies: Habib's s
 5. Verify real worker reply arrives after refresh, repeated backend event does not create duplicate (server test), correct farmer only, mark-read persists and navigation uses same case. Test farmer B denial and stale session response.
 
 Done: real inbox and badge work, backend deduplication verified, safe same-case navigation, independent PR merged.
+
+## OS push (CR-004)
+
+Expert replies also arrive as system notifications, even when the app is closed.
+
+- Code: `data/push/` (`PushMessaging` → FCM, `LocalBanner` → flutter_local_notifications, no-op versions of both) and `presentation/providers/push_notification_service.dart`.
+- Off by default. Push starts only when `USE_MOCKS=false` and the four Firebase values are in `config/dev.json` (`FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_PROJECT_ID`, `FIREBASE_MESSAGING_SENDER_ID`). No `google-services.json` is needed; if a teammate adds one, keep it out of Git (`android/app/google-services.json` is ignored).
+- Where the values come from: Firebase console → Project settings → General → your Android app (package `com.example.adip_mobile`): "App ID", "Web API key" (API key), "Project ID", and Cloud Messaging → "Sender ID". The backend needs the matching service account (`FCM_SERVICE_ACCOUNT_FILE` in its `.env`).
+- Lifecycle: after a farmer signs in the app asks for notification permission (Android 13+; nothing breaks if denied) and sends the FCM token with `PUT /notifications/device-tokens`, again on token refresh. Sign-out first calls `DELETE /notifications/device-tokens/{token}`, then deletes the token at FCM, then clears the session. A 401 expiry or account switch deletes the token at FCM. Extension workers never register.
+- States: foreground → a localized banner on the `expert_replies` channel and an inbox/badge refresh; background or terminated → the system notification; a tap → `/cases/:caseId` (opened after sign-in if the session is still restoring).
+- Payload: only generic text and `{caseId, notificationId}`; the app shows its own ARB text and accepts only UUID ids.
 
 ## Send for review
 

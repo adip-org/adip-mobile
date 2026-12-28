@@ -114,7 +114,9 @@ Feature folder names: `auth`, `farmer_dashboard`, `crop_reporting`, `case_histor
 - Never retry a POST/PUT blindly. Use the same idempotency key, and GET the current state first.
 - Never decide the user's role in the app. The role comes from `GET /me`.
 - Never add a package to `pubspec.yaml` without Henok's OK.
-- Never build out-of-scope features: OTP, push/SMS, offline sync, payments, chat.
+- Never build out-of-scope features: OTP, SMS, offline sync, payments, chat.
+  OS push for expert replies is in scope through CR-004 (`docs/features/notifications.md`);
+  the backend also texts farmers without a push device (CR-005). The app sends no SMS itself.
   Self-registration (A02–A05) is built by the auth owner (Habib); do not change it without him.
   `docs/design/screens/README.md` lists designs that are out of scope.
 - Never invent test results, approvals, CR numbers or evidence.
