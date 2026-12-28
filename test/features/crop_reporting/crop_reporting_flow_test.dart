@@ -1,3 +1,5 @@
+import 'package:adip_mobile/features/auth/presentation/providers/session_provider.dart';
+import '../../helpers/fake_auth.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -86,7 +88,10 @@ class _TestCropRepository implements CropRepository {
 
 Widget _wrap(Widget child, {required CropRepository repo}) {
   return ProviderScope(
-    overrides: [cropRepositoryProvider.overrideWithValue(repo)],
+    overrides: [
+      activeUserProvider.overrideWithValue(farmerA),
+      cropRepositoryProvider.overrideWithValue(repo),
+    ],
     child: MaterialApp(
       theme: FwTheme.light(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,

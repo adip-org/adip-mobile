@@ -191,10 +191,9 @@ class _PageScaffold extends StatelessWidget {
   }
 }
 
-TextStyle? _cardTitle(BuildContext context) => Theme.of(context)
-    .textTheme
-    .titleMedium
-    ?.copyWith(fontSize: 17, height: 1.3, color: FwColors.mist);
+TextStyle? _cardTitle(BuildContext context) => Theme.of(
+  context,
+).textTheme.titleMedium?.copyWith(height: 1.3, color: FwColors.mist);
 
 TextStyle? _cardMeta(
   BuildContext context, [
@@ -305,11 +304,9 @@ class _ExpertCard extends StatelessWidget {
         const SizedBox(height: FwSpacing.s2),
         Text(
           body,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            fontSize: 14,
-            height: 1.43,
-            color: FwColors.mist,
-          ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(height: 1.43, color: FwColors.mist),
         ),
       ],
     );

@@ -1,3 +1,5 @@
+import '../../../crop_reporting/data/models/crop_models.dart';
+
 /// OpenAPI `Referral` plus the case fields the queue needs.
 class ReferralSummary {
   const ReferralSummary({
@@ -9,6 +11,9 @@ class ReferralSummary {
     required this.symptoms,
     required this.status,
     required this.photoId,
+    this.reason,
+    this.assessment,
+    this.workerReply,
   });
 
   factory ReferralSummary.fromJson(Map<String, dynamic> json) {
@@ -25,6 +30,15 @@ class ReferralSummary {
       symptoms: cropCase['symptoms'] as String,
       status: ReferralCaseStatus.fromWire(cropCase['status']),
       photoId: cropCase['photoId'] as String?,
+      reason: json['reason'] as String?,
+      assessment: switch (cropCase['assessment']) {
+        final Map<String, dynamic> value => AssessmentSnapshot.fromJson(value),
+        _ => null,
+      },
+      workerReply: switch (cropCase['workerReply']) {
+        final Map<String, dynamic> value => WorkerReplySnapshot.fromJson(value),
+        _ => null,
+      },
     );
   }
 
@@ -36,6 +50,9 @@ class ReferralSummary {
   final String symptoms;
   final ReferralCaseStatus status;
   final String? photoId;
+  final String? reason;
+  final AssessmentSnapshot? assessment;
+  final WorkerReplySnapshot? workerReply;
 
   bool get isAnswered => status == ReferralCaseStatus.answered;
 }

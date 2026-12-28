@@ -5,7 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_am.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_om.dart';
 
 // ignore_for_file: type=lint
 
@@ -89,7 +91,11 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('am'),
+    Locale('en'),
+    Locale('om'),
+  ];
 
   /// No description provided for @appName.
   ///
@@ -1579,6 +1585,48 @@ abstract class AppLocalizations {
   /// **'Cases from your woreda will show up here.'**
   String get e02EmptyBody;
 
+  /// No description provided for @e03Preliminary.
+  ///
+  /// In en, this message translates to:
+  /// **'Preliminary AI feedback'**
+  String get e03Preliminary;
+
+  /// No description provided for @e03NoAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'No preliminary assessment is available.'**
+  String get e03NoAssessment;
+
+  /// No description provided for @e03ReferralReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for referral'**
+  String get e03ReferralReason;
+
+  /// No description provided for @e03FarmerRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer requested expert review.'**
+  String get e03FarmerRequested;
+
+  /// No description provided for @e03ReasonUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Referred for expert review.'**
+  String get e03ReasonUnknown;
+
+  /// No description provided for @e03SendError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send your reply. Please try again.'**
+  String get e03SendError;
+
+  /// No description provided for @e03SendConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This referral already has a reply.'**
+  String get e03SendConflict;
+
   /// No description provided for @e03Title.
   ///
   /// In en, this message translates to:
@@ -1968,6 +2016,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unread'**
   String get f05Unread;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageAmharic.
+  ///
+  /// In en, this message translates to:
+  /// **'አማርኛ'**
+  String get languageAmharic;
+
+  /// No description provided for @languageAfaanOromo.
+  ///
+  /// In en, this message translates to:
+  /// **'Afaan Oromoo'**
+  String get languageAfaanOromo;
+
+  /// No description provided for @langScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get langScreenTitle;
+
+  /// No description provided for @langScreenSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later in the app.'**
+  String get langScreenSubtitle;
+
+  /// No description provided for @langContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get langContinue;
+
+  /// No description provided for @langEnglishSub.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get langEnglishSub;
+
+  /// No description provided for @langAmharicSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Amharic'**
+  String get langAmharicSub;
+
+  /// No description provided for @langOromoSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Afan Oromo'**
+  String get langOromoSub;
 }
 
 class _AppLocalizationsDelegate
@@ -1981,7 +2089,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+      <String>['am', 'en', 'om'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -1990,8 +2098,12 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'am':
+      return AppLocalizationsAm();
     case 'en':
       return AppLocalizationsEn();
+    case 'om':
+      return AppLocalizationsOm();
   }
 
   throw FlutterError(

@@ -800,6 +800,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get e02EmptyBody => 'Cases from your woreda will show up here.';
 
   @override
+  String get e03Preliminary => 'Preliminary AI feedback';
+
+  @override
+  String get e03NoAssessment => 'No preliminary assessment is available.';
+
+  @override
+  String get e03ReferralReason => 'Reason for referral';
+
+  @override
+  String get e03FarmerRequested => 'The farmer requested expert review.';
+
+  @override
+  String get e03ReasonUnknown => 'Referred for expert review.';
+
+  @override
+  String get e03SendError => 'Couldn\'t send your reply. Please try again.';
+
+  @override
+  String get e03SendConflict => 'This referral already has a reply.';
+
+  @override
   String get e03Title => 'Reply';
 
   @override
@@ -1012,4 +1033,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get f05Unread => 'Unread';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageAmharic => 'አማርኛ';
+
+  @override
+  String get languageAfaanOromo => 'Afaan Oromoo';
+
+  @override
+  String get langScreenTitle => 'Choose your language';
+
+  @override
+  String get langScreenSubtitle => 'You can change this later in the app.';
+
+  @override
+  String get langContinue => 'Continue';
+
+  @override
+  String get langEnglishSub => 'English';
+
+  @override
+  String get langAmharicSub => 'Amharic';
+
+  @override
+  String get langOromoSub => 'Afan Oromo';
 }

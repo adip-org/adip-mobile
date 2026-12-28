@@ -1,3 +1,4 @@
+import '../../../crop_reporting/data/models/crop_models.dart';
 import '../../../../core/network/app_failure.dart';
 import '../models/referral.dart';
 import 'referral_repository.dart';
@@ -30,15 +31,21 @@ class FakeReferralRepository implements ReferralRepository {
     cropName: 'Maize',
     symptoms: 'Leaf spots',
     status: ReferralCaseStatus.referred,
-    photoId: null,
+    photoId: '00000000-0000-4000-8000-000000000201',
+    reason: 'ai_uncertain',
+    assessment: const AssessmentSnapshot(
+      outcome: AssessmentOutcome.uncertain,
+      label: 'Leaf discoloration',
+      confidence: 0.42,
+    ),
   );
 
-  final ReferralPage _page;
+  ReferralPage _page;
   final AppFailure? _failure;
   int listCalls = 0;
   int replyCalls = 0;
-  WorkerReply? _sent;
-  String? _sentKey;
+  final Map<String, WorkerReply> _sentByReferral = {};
+  final Map<String, String> _sentKeys = {};
 
   @override
   Future<ReferralPage> listReferrals({String? cursor, int limit = 20}) async {
@@ -54,10 +61,11 @@ class FakeReferralRepository implements ReferralRepository {
     await Future<void>.delayed(const Duration(milliseconds: 300));
     final failure = _failure;
     if (failure != null) throw failure;
-    if (referralId != referralA.id) {
+    final item = _page.items.where((item) => item.id == referralId).firstOrNull;
+    if (item == null) {
       throw const AppFailure(FailureKind.notFound);
     }
-    return referralA;
+    return item;
   }
 
   @override
@@ -71,18 +79,48 @@ class FakeReferralRepository implements ReferralRepository {
     await Future<void>.delayed(const Duration(milliseconds: 300));
     final failure = _failure;
     if (failure != null) throw failure;
-    final sent = _sent;
-    if (sent != null && _sentKey == idempotencyKey) return sent;
+    final item = _page.items.where((item) => item.id == referralId).firstOrNull;
+    if (item == null) throw const AppFailure(FailureKind.notFound);
+    final sent = _sentByReferral[referralId];
+    if (sent != null && _sentKeys[referralId] == idempotencyKey) return sent;
     if (sent != null) throw const AppFailure(FailureKind.conflict);
     final reply = WorkerReply(
       id: '00000000-0000-4000-8000-000000000051',
       action: action,
       message: message,
       createdAt: DateTime.utc(2026, 12, 13, 12),
-      caseId: referralA.caseId,
+      caseId: item.caseId,
     );
-    _sent = reply;
-    _sentKey = idempotencyKey;
+    _page = ReferralPage(
+      nextCursor: _page.nextCursor,
+      items: [
+        for (final row in _page.items)
+          if (row.id != item.id)
+            row
+          else
+            ReferralSummary(
+              id: item.id,
+              caseId: item.caseId,
+              woredaId: item.woredaId,
+              createdAt: item.createdAt,
+              cropName: item.cropName,
+              symptoms: item.symptoms,
+              status: ReferralCaseStatus.answered,
+              photoId: item.photoId,
+              reason: item.reason,
+              assessment: item.assessment,
+              workerReply: WorkerReplySnapshot(
+                id: reply.id,
+                caseId: reply.caseId,
+                action: ReplyAction.fromWire(reply.action.wire),
+                message: reply.message,
+                createdAt: reply.createdAt,
+              ),
+            ),
+      ],
+    );
+    _sentByReferral[referralId] = reply;
+    _sentKeys[referralId] = idempotencyKey;
     return reply;
   }
 }

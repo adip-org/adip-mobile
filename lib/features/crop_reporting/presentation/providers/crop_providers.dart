@@ -3,16 +3,25 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../../../../core/network/app_failure.dart';
+import '../../../auth/data/models/auth_models.dart';
+import '../../../auth/presentation/providers/session_provider.dart';
 import '../../../../core/network/dio_factory.dart';
 import '../../data/models/crop_models.dart';
 import '../../data/photo_picker_service.dart';
 import '../../data/repositories/crop_repository.dart';
+import '../../data/repositories/fake_crop_repository.dart';
 import '../../data/repositories/http_crop_repository.dart';
 
-final cropRepositoryProvider = Provider<CropRepository>(
-  (ref) => HttpCropRepository(ref.watch(cropDioProvider)),
-);
+final cropRepositoryProvider = Provider<CropRepository>((ref) {
+  // Recreate on session identity changes so _photoCache never crosses accounts.
+  ref.watch(activeUserProvider);
+  final config = ref.watch(appConfigProvider);
+  return config.useMocks
+      ? FakeCropRepository(now: ref.watch(clockProvider))
+      : HttpCropRepository(ref.watch(cropDioProvider));
+});
 
 final photoPickerServiceProvider = Provider<PhotoPickerService>(
   (ref) => PlatformPhotoPickerService(),
@@ -28,6 +37,7 @@ final adminAreasProvider = FutureProvider<List<LookupItem>>((ref) async {
 final assignedLocationsProvider = FutureProvider<List<AssignedLocation>>((
   ref,
 ) async {
+  if (ref.watch(activeUserProvider) == null) return [];
   return ref.watch(cropRepositoryProvider).listAssignedLocations();
 });
 
@@ -49,20 +59,16 @@ final farmerCasesProvider =
     );
 
 class FarmerCasesController extends AsyncNotifier<List<CropCase>> {
-  CropRepository get _repo => ref.read(cropRepositoryProvider);
-
   @override
   Future<List<CropCase>> build() async {
-    final page = await _repo.listCases(limit: 50);
+    if (ref.watch(activeUserProvider)?.role != UserRole.farmer) return [];
+    final page = await ref.watch(cropRepositoryProvider).listCases(limit: 50);
     return page.items;
   }
 
   Future<void> refresh() async {
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(() async {
-      final page = await _repo.listCases(limit: 50);
-      return page.items;
-    });
+    ref.invalidateSelf();
+    await future;
   }
 
   void upsertCase(CropCase updated) {
@@ -83,6 +89,9 @@ final caseDetailProvider = FutureProvider.family<CropCase, String>((
   ref,
   caseId,
 ) async {
+  if (ref.watch(activeUserProvider)?.role != UserRole.farmer) {
+    throw const AppFailure(FailureKind.unauthorized);
+  }
   return ref.watch(cropRepositoryProvider).getCase(caseId);
 });
 
@@ -91,6 +100,7 @@ final casePhotoProvider =
       ref,
       args,
     ) async {
+      if (ref.watch(activeUserProvider) == null) return null;
       return ref
           .watch(cropRepositoryProvider)
           .fetchPhotoBytes(args.caseId, args.photoId);
@@ -186,6 +196,7 @@ class NewReportController extends Notifier<NewReportState> {
 
   @override
   NewReportState build() {
+    ref.watch(activeUserProvider);
     return NewReportState(caseId: _uuid.v4(), photoKey: _uuid.v4());
   }
 
@@ -268,6 +279,7 @@ class NewReportController extends Notifier<NewReportState> {
   /// Saves case first (PUT), then uploads photo (POST with Idempotency-Key).
   /// Returns the resulting [CropCase] on success or null on failure.
   Future<CropCase?> submit() async {
+    final submission = ref;
     final woredaId = state.woredaId;
     final cropId = state.cropId;
     final photo = state.photo;
@@ -288,9 +300,11 @@ class NewReportController extends Notifier<NewReportState> {
           ),
           idempotencyKey: state.caseId,
         );
+        if (!submission.mounted) return null;
         state = state.copyWith(savedCase: currentCase);
         ref.read(farmerCasesProvider.notifier).upsertCase(currentCase);
       } on AppFailure catch (e) {
+        if (!submission.mounted) return null;
         state = state.copyWith(step: NewReportStep.idle, failure: e);
         return null;
       }
@@ -303,12 +317,15 @@ class NewReportController extends Notifier<NewReportState> {
         photo,
         state.photoKey,
       );
+      if (!submission.mounted) return null;
       state = state.copyWith(step: NewReportStep.saved, savedCase: uploaded);
       ref.read(farmerCasesProvider.notifier).upsertCase(uploaded);
       return uploaded;
     } on AppFailure catch (e) {
+      if (!submission.mounted) return null;
       if (e.kind == FailureKind.unavailable || e.kind == FailureKind.conflict) {
         final reconciled = await _tryReconcileCase(currentCase.id);
+        if (!submission.mounted) return null;
         if (reconciled != null && reconciled.photoId != null) {
           state = state.copyWith(
             step: NewReportStep.saved,

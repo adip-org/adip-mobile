@@ -1,5 +1,6 @@
 import 'package:adip_mobile/core/config/app_config.dart';
 import 'package:adip_mobile/core/network/app_failure.dart';
+import 'package:adip_mobile/core/storage/locale_store.dart';
 import 'package:adip_mobile/core/storage/onboarding_store.dart';
 import 'package:adip_mobile/core/storage/token_storage.dart';
 import 'package:adip_mobile/features/auth/data/models/auth_models.dart';
@@ -102,8 +103,10 @@ List<Override> authOverrides(
   ScriptedAuthRepository repo,
   TokenStorage tokens, {
   OnboardingStore? onboarding,
+  LocaleStore? localeStore,
 }) => [
   appConfigProvider.overrideWithValue(testConfig),
+  localeStoreProvider.overrideWithValue(localeStore ?? MemoryLocaleStore('en')),
   onboardingStoreProvider.overrideWithValue(
     onboarding ?? MemoryOnboardingStore(seen: true),
   ),
