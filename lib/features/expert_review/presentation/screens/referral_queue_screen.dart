@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/router.dart';
 import '../../../../app/theme/fw_colors.dart';
 import '../../../../app/theme/fw_spacing.dart';
+import '../../../../core/widgets/fw_expert_bottom_nav.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/referral.dart';
@@ -21,6 +22,12 @@ class ReferralQueueScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: FwColors.mist,
       appBar: AppBar(title: Text(l10n.e02Title)),
+      bottomNavigationBar: FwExpertBottomNav(
+        activeTab: ExpertNavTab.review,
+        onHomeTap: () => context.go(Routes.expertHome),
+        onReviewTap: () {},
+        onReportsTap: () => context.go(Routes.expertReports),
+      ),
       body: RefreshIndicator(
         onRefresh: () => ref.read(referralQueueProvider.notifier).refresh(),
         child: queue.when(

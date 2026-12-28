@@ -363,7 +363,6 @@ class FwDarkCardHeader extends StatelessWidget {
               Text(
                 title,
                 style: text.titleMedium?.copyWith(
-                  fontSize: 17,
                   height: 1.3,
                   color: FwColors.mist,
                 ),

@@ -2,9 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/config/app_config.dart';
+import '../core/l10n/locale_provider.dart';
 import '../core/widgets/fw_mock_banner.dart';
 import '../features/notifications/presentation/providers/unread_badge_provider.dart';
 import '../l10n/app_localizations.dart';
+import '../l10n/om_fallback_localizations.dart';
 import 'router.dart';
 import 'theme/fw_theme.dart';
 
@@ -41,11 +43,12 @@ class _FarmWiseAppState extends ConsumerState<FarmWiseApp>
     final useMocks = ref.watch(appConfigProvider).useMocks;
     ref.watch(unreadBadgeProvider);
     return MaterialApp.router(
+      locale: ref.watch(localeProvider),
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: FwTheme.light(),
       routerConfig: ref.watch(routerProvider),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: fwLocalizationsDelegates,
+      supportedLocales: fwSupportedLocales,
       debugShowCheckedModeBanner: false,
       builder: (context, child) => FwMockBanner(
         enabled: useMocks,

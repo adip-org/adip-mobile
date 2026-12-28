@@ -22,38 +22,45 @@ class InboxController extends AsyncNotifier<NotificationPage> {
 
   @override
   Future<NotificationPage> build() async {
-    ref.listen<SessionState>(sessionProvider, (previous, next) {
-      if (next is SignedOut) {
-        _generation++;
-        state = const AsyncData(_empty);
-      } else if (previous is SignedOut &&
-          next is Authenticated &&
-          next.user.role == UserRole.farmer) {
-        ref.invalidateSelf();
-      }
-    });
-    return _load();
+    final user = ref.watch(activeUserProvider);
+    final generation = ++_generation;
+    if (user?.role != UserRole.farmer) {
+      return _empty;
+    }
+    return _load(generation, user!.id);
   }
 
   Future<void> refresh() async {
+    final user = ref.read(activeUserProvider);
+    if (user?.role != UserRole.farmer) {
+      state = const AsyncData(_empty);
+      return;
+    }
+    final generation = ++_generation;
     state = const AsyncLoading();
-    state = await AsyncValue.guard(_load);
+    state = await AsyncValue.guard(() => _load(generation, user!.id));
   }
 
   Future<void> markRead(String notificationId) async {
     final current = state.asData?.value;
-    if (current == null) return;
+    final userId = ref.read(activeUserProvider)?.id;
+    if (current == null || userId == null) return;
     final generation = _generation;
+    final wasUnread = current.items.any(
+      (item) => item.id == notificationId && item.isUnread,
+    );
     final updated = await ref
         .read(notificationRepositoryProvider)
         .markRead(notificationId);
     if (generation != _generation) return;
-    if (ref.read(sessionProvider) is SignedOut) return;
+    if (ref.read(activeUserProvider)?.id != userId) return;
     final items = [
       for (final item in current.items)
         if (item.id == updated.id) updated else item,
     ];
-    final unread = items.where((item) => item.isUnread).length;
+    final unread = wasUnread
+        ? (current.unreadCount - 1).clamp(0, 1 << 30)
+        : current.unreadCount;
     state = AsyncData(
       NotificationPage(
         items: items,
@@ -64,10 +71,10 @@ class InboxController extends AsyncNotifier<NotificationPage> {
     ref.read(unreadBadgeProvider.notifier).applyCount(unread);
   }
 
-  Future<NotificationPage> _load() async {
-    final generation = _generation;
+  Future<NotificationPage> _load(int generation, String userId) async {
     final page = await ref.read(notificationRepositoryProvider).list();
-    if (generation != _generation || ref.read(sessionProvider) is SignedOut) {
+    if (generation != _generation ||
+        ref.read(activeUserProvider)?.id != userId) {
       return _empty;
     }
     ref.read(unreadBadgeProvider.notifier).applyCount(page.unreadCount);

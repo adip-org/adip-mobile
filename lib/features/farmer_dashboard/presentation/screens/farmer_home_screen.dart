@@ -8,6 +8,7 @@ import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/widgets/fw_case_card.dart';
 import '../../../../core/widgets/fw_farmer_bottom_nav.dart';
+import '../../../../core/widgets/fw_language_button.dart';
 import '../../../../core/widgets/fw_logo_mark.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -211,6 +212,8 @@ class _ForestHeroHeader extends StatelessWidget {
                           ],
                         ),
                       ),
+                      const FwLanguageButton(onDark: true),
+                      const SizedBox(width: FwSpacing.s1),
                       Semantics(
                         button: true,
                         label: l10n.navAlerts,

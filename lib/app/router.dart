@@ -6,6 +6,7 @@ import '../features/auth/data/models/auth_models.dart';
 import '../features/auth/presentation/providers/session_provider.dart';
 import '../features/auth/presentation/screens/account_type_screen.dart';
 import '../features/auth/presentation/screens/farmer_ready_screen.dart';
+import '../features/auth/presentation/screens/language_screen.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/auth/presentation/screens/onboarding_screen.dart';
 import '../features/auth/presentation/screens/sign_up_screen.dart';
@@ -25,6 +26,7 @@ import '../features/report_management/presentation/screens/reports_screen.dart';
 /// Route names (docs/design/ui-standards.md §2). Add feature routes here.
 abstract final class Routes {
   static const startup = '/';
+  static const language = '/language'; // L00, first launch before onboarding
   static const onboarding = '/onboarding'; // O1–O3, first launch only
   static const login = '/login';
   static const register = '/register'; // A02
@@ -63,6 +65,8 @@ String? redirectFor(SessionState session, String location) {
   return switch (session) {
     SessionInitializing() ||
     SessionCheckFailed() => location == Routes.startup ? null : Routes.startup,
+    SignedOut(needsLanguage: true) =>
+      location == Routes.language ? null : Routes.language,
     SignedOut(firstRun: true) =>
       location == Routes.onboarding ? null : Routes.onboarding,
     SignedOut() =>
@@ -97,6 +101,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         redirectFor(ref.read(sessionProvider), state.matchedLocation),
     routes: [
       GoRoute(path: Routes.startup, builder: (_, _) => const StartupScreen()),
+      GoRoute(path: Routes.language, builder: (_, _) => const LanguageScreen()),
       GoRoute(
         path: Routes.onboarding,
         builder: (_, _) => const OnboardingScreen(),

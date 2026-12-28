@@ -10,6 +10,7 @@ import '../../../../core/network/app_failure.dart';
 import '../../../../core/widgets/fw_brand_lockup.dart';
 import '../../../../core/widgets/fw_field_video_background.dart';
 import '../../../../core/widgets/fw_hero_layout.dart';
+import '../../../../core/widgets/fw_language_button.dart';
 import '../../../../core/widgets/fw_message_banner.dart';
 import '../../../../core/widgets/fw_phone_field.dart';
 import '../../../../core/widgets/fw_text_field.dart';
@@ -176,6 +177,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                 ],
               ),
+              const Center(child: FwLanguageButton()),
             ],
           ),
         ),
