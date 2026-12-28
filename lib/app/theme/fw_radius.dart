@@ -7,6 +7,9 @@ abstract final class FwRadius {
   static const double chip = 8;
   static const double control = 14;
   static const double card = 12;
+
+  /// Grouped settings cards on the account screens (F06 / E05 artboards).
+  static const double group = 16;
   static const double sheet = 24;
   static const double pill = 999;
 

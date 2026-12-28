@@ -89,6 +89,23 @@ void main() {
       },
     );
 
+    test('each role opens only its own account screen (F06 / E05)', () {
+      expect(redirectFor(const Authenticated(farmerA), Routes.account), isNull);
+      expect(
+        redirectFor(const Authenticated(farmerA), Routes.expertAccount),
+        Routes.farmerHome,
+      );
+      expect(
+        redirectFor(const Authenticated(expertA), Routes.expertAccount),
+        isNull,
+      );
+      expect(
+        redirectFor(const Authenticated(expertA), Routes.account),
+        Routes.expertHome,
+      );
+      expect(redirectFor(const SignedOut(), Routes.account), Routes.login);
+    });
+
     test('signed out users may use sign-up; signed in users are sent home', () {
       expect(redirectFor(const SignedOut(), Routes.register), isNull);
       expect(redirectFor(const SignedOut(), Routes.registerWorker), isNull);

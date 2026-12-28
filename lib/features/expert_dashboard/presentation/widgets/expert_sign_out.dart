@@ -5,7 +5,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/session_provider.dart';
 import '../../../report_management/presentation/providers/report_providers.dart';
 
-/// Shared sign-out confirmation for extension worker screens (E01, E02, E04).
+/// Sign-out confirmation for extension workers (E05-signout). Also clears
+/// cached report exports from the device.
 Future<void> confirmExpertSignOut(BuildContext context, WidgetRef ref) async {
   final l10n = AppLocalizations.of(context);
   final confirmed = await showDialog<bool>(
@@ -14,7 +15,7 @@ Future<void> confirmExpertSignOut(BuildContext context, WidgetRef ref) async {
       title: Text(l10n.signOutDialogTitle),
       content: Text(l10n.signOutDialogBody),
       actions: [
-        TextButton(
+        OutlinedButton(
           onPressed: () => Navigator.pop(context, false),
           child: Text(l10n.signOutStaySignedIn),
         ),

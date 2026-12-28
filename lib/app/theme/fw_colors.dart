@@ -41,6 +41,9 @@ abstract final class FwColors {
   /// Raised dark card on photos (onboarding O1–O3). Add to DESIGN.md.
   static const forestRaised = Color(0xFF0C3726);
 
+  /// Avatar disc on the Forest account header (F06 / E05). Add to DESIGN.md.
+  static const forestAvatar = Color(0xFF12452F);
+
   /// Border of [forestRaised] cards. Add to DESIGN.md.
   static const forestLine = Color(0xFF1F513B);
 

@@ -17,7 +17,6 @@ import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
 import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
 import '../../../notifications/presentation/providers/unread_badge_provider.dart';
-import '../widgets/farmer_sign_out.dart';
 
 /// F01 Farmer home screen (owner: Henok).
 class FarmerHomeScreen extends ConsumerWidget {
@@ -129,7 +128,7 @@ class FarmerHomeScreen extends ConsumerWidget {
         onCasesTap: () => context.go(Routes.cases),
         onNewReportTap: () => context.push(Routes.newCase),
         onAlertsTap: () => context.go(Routes.notifications),
-        onAccountTap: () => showFarmerSignOutDialog(context, ref),
+        onAccountTap: () => context.go(Routes.account),
       ),
     );
   }

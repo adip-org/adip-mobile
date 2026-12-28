@@ -17,7 +17,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/session_provider.dart';
 import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
-import '../../../expert_dashboard/presentation/widgets/expert_sign_out.dart';
 import '../../../expert_review/data/models/referral.dart';
 import '../../../expert_review/presentation/providers/referral_queue_provider.dart';
 import '../../data/models/report_models.dart';
@@ -89,7 +88,7 @@ class ReportsScreen extends ConsumerWidget {
         onHomeTap: () => context.go(Routes.expertHome),
         onReviewTap: () => context.go(Routes.expertReferrals),
         onReportsTap: () {},
-        onAccountTap: () => confirmExpertSignOut(context, ref),
+        onAccountTap: () => context.go(Routes.expertAccount),
       ),
       body: RefreshIndicator(
         onRefresh: () => Future.wait([

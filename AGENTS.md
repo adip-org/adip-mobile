@@ -79,13 +79,13 @@ test/        mirrors lib/ exactly
 ```
 
 Feature folder names: `auth`, `farmer_dashboard`, `crop_reporting`, `case_history`,
-`ai_assessment`, `expert_dashboard`, `expert_review`, `notifications`, `report_management`.
+`ai_assessment`, `expert_dashboard`, `expert_review`, `notifications`, `report_management`, `account`.
 
 ### Who owns what (ask before editing someone else's folder)
 
 | Owner | Owns |
 |---|---|
-| Habib | `features/auth/`, `core/storage/`, login UI, design |
+| Habib | `features/auth/`, `features/account/`, `core/storage/`, login UI, design |
 | Henok | `app/` (router, theme), `core/` (network, config, widgets), `pubspec.yaml`, farmer features |
 | Daniel | `features/ai_assessment/`, CI, Android build |
 | Eyobed | `features/expert_dashboard/`, `features/expert_review/` |

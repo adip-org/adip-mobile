@@ -16,7 +16,6 @@ import '../../../crop_reporting/data/models/crop_models.dart';
 import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
 import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
-import '../../../farmer_dashboard/presentation/widgets/farmer_sign_out.dart';
 import '../../../notifications/presentation/providers/unread_badge_provider.dart';
 
 enum _CaseFilter { all, waiting, answered }
@@ -182,7 +181,7 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
         onCasesTap: () {},
         onNewReportTap: () => context.push(Routes.newCase),
         onAlertsTap: () => context.go(Routes.notifications),
-        onAccountTap: () => showFarmerSignOutDialog(context, ref),
+        onAccountTap: () => context.go(Routes.account),
       ),
     );
   }

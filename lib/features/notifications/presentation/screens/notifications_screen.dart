@@ -11,7 +11,6 @@ import '../../../../core/widgets/fw_centered_empty_state.dart';
 import '../../../../core/widgets/fw_farmer_bottom_nav.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../farmer_dashboard/presentation/widgets/farmer_sign_out.dart';
 import '../../data/models/notification_models.dart';
 import '../providers/inbox_provider.dart';
 import '../providers/unread_badge_provider.dart';
@@ -126,7 +125,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         onCasesTap: () => context.go(Routes.cases),
         onNewReportTap: () => context.push(Routes.newCase),
         onAlertsTap: () {},
-        onAccountTap: () => showFarmerSignOutDialog(context, ref),
+        onAccountTap: () => context.go(Routes.account),
       ),
     );
   }

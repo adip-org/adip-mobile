@@ -43,21 +43,26 @@ class AreaField extends StatelessWidget {
       initialValue: initialValue,
       onChanged: onChanged,
       sheetBuilder: (_) =>
-          _AreaSheet(title: hint, parentId: parentId, selected: initialValue),
+          AreaSheet(title: hint, parentId: parentId, selected: initialValue),
     );
   }
 }
 
-class _AreaSheet extends ConsumerWidget {
-  const _AreaSheet({
+/// Bottom-sheet list of one area level, with loading and error + retry.
+/// Also used by the account edit-profile sheet (F07) via [onSelected].
+class AreaSheet extends ConsumerWidget {
+  const AreaSheet({
+    super.key,
     required this.title,
     required this.parentId,
     this.selected,
+    this.onSelected,
   });
 
   final String title;
   final String? parentId;
   final AdminArea? selected;
+  final ValueChanged<AdminArea>? onSelected;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -88,6 +93,7 @@ class _AreaSheet extends ConsumerWidget {
         noMatchesText: l10n.a03NoMatches,
         items: items,
         selected: selected,
+        onSelected: onSelected,
       ),
     );
   }

@@ -32,6 +32,10 @@ in a browser; that does not matter for building the Flutter screen.
 | E02 | `/expert/referrals` | extension_worker | `E02` | `E02-empty` |
 | E03 | `/expert/referrals/:id` | extension_worker | `E03` | `E03-filled`, `E03-sent`, ⚠ `E03-correct`, ⚠ `E03-corrected` |
 | E04 | `/expert/reports` | extension_worker | `E04` | `E04-empty`, `E04-filter`, `E04-ready` |
+| F06 | `/account` | farmer | `F06` | `F06-signout` |
+| F07–F09 | sheets on `/account` | farmer | `F07` (edit profile), `F08` (change password), `F09` (language) | – |
+| E05 | `/expert/account` | extension_worker | `E05` | `E05-signout` |
+| E06–E08 | sheets on `/expert/account` | extension_worker | `E06` (edit profile), `E07` (change password), `E08` (language) | – |
 
 ## ⚠ Do not build these without an approved change request
 
@@ -41,6 +45,14 @@ in a browser; that does not matter for building the Flutter screen.
 
 Every screen still needs **all** states from `docs/design/ui-standards.md` §3,
 even when the export has no artboard for a state (for example loading).
+
+## Account and profile (F06–F09, E05–E08)
+
+Exported 2026-12-28 from the FarmWise mobile screens bundle. Backed by the auth service
+`GET/PATCH /me/profile` and `POST /me/password` (backend contract v0.3.0). Farmers may change
+name, phone and woreda; extension workers name and phone only (staff ID and woreda are set by
+the office: `npm run auth:approve -- <phone> <staffId>`). The language sheet lists all three app
+languages (the artboard shows two) and is stored on the device, not the account.
 
 ## Self-registration (A02–A05)
 
