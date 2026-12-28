@@ -1579,6 +1579,48 @@ abstract class AppLocalizations {
   /// **'Cases from your woreda will show up here.'**
   String get e02EmptyBody;
 
+  /// No description provided for @e03Preliminary.
+  ///
+  /// In en, this message translates to:
+  /// **'Preliminary AI feedback'**
+  String get e03Preliminary;
+
+  /// No description provided for @e03NoAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'No preliminary assessment is available.'**
+  String get e03NoAssessment;
+
+  /// No description provided for @e03ReferralReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for referral'**
+  String get e03ReferralReason;
+
+  /// No description provided for @e03FarmerRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer requested expert review.'**
+  String get e03FarmerRequested;
+
+  /// No description provided for @e03ReasonUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Referred for expert review.'**
+  String get e03ReasonUnknown;
+
+  /// No description provided for @e03SendError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send your reply. Please try again.'**
+  String get e03SendError;
+
+  /// No description provided for @e03SendConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This referral already has a reply.'**
+  String get e03SendConflict;
+
   /// No description provided for @e03Title.
   ///
   /// In en, this message translates to:

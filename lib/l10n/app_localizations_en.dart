@@ -800,6 +800,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get e02EmptyBody => 'Cases from your woreda will show up here.';
 
   @override
+  String get e03Preliminary => 'Preliminary AI feedback';
+
+  @override
+  String get e03NoAssessment => 'No preliminary assessment is available.';
+
+  @override
+  String get e03ReferralReason => 'Reason for referral';
+
+  @override
+  String get e03FarmerRequested => 'The farmer requested expert review.';
+
+  @override
+  String get e03ReasonUnknown => 'Referred for expert review.';
+
+  @override
+  String get e03SendError => 'Couldn\'t send your reply. Please try again.';
+
+  @override
+  String get e03SendConflict => 'This referral already has a reply.';
+
+  @override
   String get e03Title => 'Reply';
 
   @override

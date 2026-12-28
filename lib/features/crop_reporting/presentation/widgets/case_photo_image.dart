@@ -8,25 +8,35 @@ import '../providers/crop_providers.dart';
 /// Displays the protected binary photo for a [CropCase] without exposing any
 /// storage URL.
 class CasePhotoImage extends ConsumerWidget {
-  const CasePhotoImage({
+  CasePhotoImage({
     super.key,
-    required this.cropCase,
+    required CropCase cropCase,
     this.fit = BoxFit.cover,
     this.cacheWidth = 480,
+  }) : caseId = cropCase.id,
+       photoId = cropCase.photoId;
+
+  const CasePhotoImage.byId({
+    super.key,
+    required this.caseId,
+    required this.photoId,
+    this.fit = BoxFit.contain,
+    this.cacheWidth = 1024,
   });
 
-  final CropCase cropCase;
+  final String caseId;
+  final String? photoId;
   final BoxFit fit;
   final int? cacheWidth;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final photoId = cropCase.photoId;
+    final photoId = this.photoId;
     if (photoId == null) {
       return _Placeholder();
     }
     final bytesAsync = ref.watch(
-      casePhotoProvider((caseId: cropCase.id, photoId: photoId)),
+      casePhotoProvider((caseId: caseId, photoId: photoId)),
     );
     return bytesAsync.when(
       loading: () => DecoratedBox(
