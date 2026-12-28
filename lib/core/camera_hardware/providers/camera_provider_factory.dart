@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/foundation.dart';
 
 import '../interfaces/camera_provider.dart';
@@ -13,12 +11,13 @@ abstract final class CameraProviderFactory {
     if (kIsWeb) {
       return UnsupportedCameraProvider();
     }
-    if (Platform.isAndroid) {
-      return AndroidCameraProvider();
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        return AndroidCameraProvider();
+      case TargetPlatform.windows:
+        return WindowsCameraProvider();
+      default:
+        return UnsupportedCameraProvider();
     }
-    if (Platform.isWindows) {
-      return WindowsCameraProvider();
-    }
-    return UnsupportedCameraProvider();
   }
 }

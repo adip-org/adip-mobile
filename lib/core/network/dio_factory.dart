@@ -101,6 +101,16 @@ final reviewDioProvider = Provider<Dio>((ref) {
   );
 });
 
+/// Dio for the notifications service (3005).
+final notificationDioProvider = Provider<Dio>((ref) {
+  final config = ref.watch(appConfigProvider);
+  return createServiceDio(
+    baseUrl: config.notificationBaseUrl,
+    tokens: ref.watch(tokenStorageProvider),
+    onUnauthorized: ref.watch(unauthorizedRelayProvider).notify,
+  );
+});
+
 /// Dio for the report management service (3006).
 final reportDioProvider = Provider<Dio>((ref) {
   final config = ref.watch(appConfigProvider);

@@ -16,6 +16,7 @@ import '../../../crop_reporting/data/models/crop_models.dart';
 import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
 import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
+import '../../../notifications/presentation/providers/unread_badge_provider.dart';
 
 /// F01 Farmer home screen (owner: Henok).
 class FarmerHomeScreen extends ConsumerWidget {
@@ -28,23 +29,24 @@ class FarmerHomeScreen extends ConsumerWidget {
     final answeredCase = casesAsync.asData?.value
         .where((c) => c.status == CaseStatus.answered)
         .firstOrNull;
-    final hasUnread = answeredCase != null;
+    final hasUnread = ref.watch(unreadBadgeProvider) > 0;
 
     return Scaffold(
       backgroundColor: FwColors.mist,
       body: RefreshIndicator(
-        onRefresh: () => ref.read(farmerCasesProvider.notifier).refresh(),
+        onRefresh: () async {
+          await Future.wait([
+            ref.read(farmerCasesProvider.notifier).refresh(),
+            ref.read(unreadBadgeProvider.notifier).refresh(force: true),
+          ]);
+        },
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
               child: _ForestHeroHeader(
                 hasUnread: hasUnread,
                 onNewReport: () => context.push(Routes.newCase),
-                onAlertsTap: () {
-                  if (answeredCase != null) {
-                    context.push(Routes.caseDetailPath(answeredCase.id));
-                  }
-                },
+                onAlertsTap: () => context.go(Routes.notifications),
               ),
             ),
             SliverToBoxAdapter(
@@ -125,13 +127,7 @@ class FarmerHomeScreen extends ConsumerWidget {
         onHomeTap: () {},
         onCasesTap: () => context.go(Routes.cases),
         onNewReportTap: () => context.push(Routes.newCase),
-        onAlertsTap: () {
-          if (answeredCase != null) {
-            context.push(Routes.caseDetailPath(answeredCase.id));
-          } else {
-            context.go(Routes.cases);
-          }
-        },
+        onAlertsTap: () => context.go(Routes.notifications),
         onAccountTap: () => _confirmSignOut(context, ref),
       ),
     );

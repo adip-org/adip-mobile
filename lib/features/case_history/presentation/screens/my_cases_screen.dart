@@ -15,6 +15,7 @@ import '../../../crop_reporting/data/models/crop_models.dart';
 import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
 import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
+import '../../../notifications/presentation/providers/unread_badge_provider.dart';
 
 enum _CaseFilter { all, waiting, answered }
 
@@ -33,8 +34,7 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final casesAsync = ref.watch(farmerCasesProvider);
-    final allCases = casesAsync.asData?.value ?? const <CropCase>[];
-    final hasUnread = allCases.any((c) => c.status == CaseStatus.answered);
+    final hasUnread = ref.watch(unreadBadgeProvider) > 0;
 
     return Scaffold(
       backgroundColor: FwColors.mist,
@@ -63,7 +63,12 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
         ],
       ),
       body: RefreshIndicator(
-        onRefresh: () => ref.read(farmerCasesProvider.notifier).refresh(),
+        onRefresh: () async {
+          await Future.wait([
+            ref.read(farmerCasesProvider.notifier).refresh(),
+            ref.read(unreadBadgeProvider.notifier).refresh(force: true),
+          ]);
+        },
         child: casesAsync.when(
           loading: () => ListView(
             padding: const EdgeInsets.all(FwSpacing.page),
@@ -79,7 +84,8 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
                 title: l10n.f01LoadError,
                 body: l10n.a01ErrorUnavailable,
                 actionLabel: l10n.f01Retry,
-                onAction: () => ref.read(farmerCasesProvider.notifier).refresh(),
+                onAction: () =>
+                    ref.read(farmerCasesProvider.notifier).refresh(),
                 icon: Icons.cloud_off_outlined,
                 isDanger: true,
               ),
@@ -161,14 +167,7 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
         onHomeTap: () => context.go(Routes.farmerHome),
         onCasesTap: () {},
         onNewReportTap: () => context.push(Routes.newCase),
-        onAlertsTap: () {
-          final answered = allCases
-              .where((c) => c.status == CaseStatus.answered)
-              .firstOrNull;
-          if (answered != null) {
-            context.push(Routes.caseDetailPath(answered.id));
-          }
-        },
+        onAlertsTap: () => context.go(Routes.notifications),
         onAccountTap: () async {
           final confirmed = await showDialog<bool>(
             context: context,

@@ -1884,6 +1884,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved to {path}'**
   String e04FileSavedBanner(String path);
+
+  /// No description provided for @f05Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get f05Title;
+
+  /// No description provided for @f05UnreadCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unread'**
+  String f05UnreadCount(int count);
+
+  /// No description provided for @f05FilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get f05FilterAll;
+
+  /// No description provided for @f05FilterUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread ({count})'**
+  String f05FilterUnread(int count);
+
+  /// No description provided for @f05Today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get f05Today;
+
+  /// No description provided for @f05ExpertReplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert replied'**
+  String get f05ExpertReplied;
+
+  /// No description provided for @f05New.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get f05New;
+
+  /// No description provided for @f05Footer.
+  ///
+  /// In en, this message translates to:
+  /// **'Only expert replies appear here.'**
+  String get f05Footer;
+
+  /// No description provided for @f05EmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get f05EmptyTitle;
+
+  /// No description provided for @f05EmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert replies will appear here.'**
+  String get f05EmptyBody;
+
+  /// No description provided for @f05ViewCases.
+  ///
+  /// In en, this message translates to:
+  /// **'View my cases'**
+  String get f05ViewCases;
+
+  /// No description provided for @f05LoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load notifications. Check your connection.'**
+  String get f05LoadError;
+
+  /// No description provided for @f05Retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get f05Retry;
+
+  /// No description provided for @f05Unread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get f05Unread;
 }
 
 class _AppLocalizationsDelegate

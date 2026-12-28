@@ -9,6 +9,8 @@ enum FarmerNavTab { home, cases, alerts, account }
 
 /// Farmer bottom navigation bar with centered "New report" action (F01/F03).
 class FwFarmerBottomNav extends StatelessWidget {
+  static const unreadDotKey = Key('unread-alerts-dot');
+
   const FwFarmerBottomNav({
     super.key,
     required this.activeTab,
@@ -161,6 +163,7 @@ class _NavItem extends StatelessWidget {
                     right: -2,
                     top: -2,
                     child: SizedBox(
+                      key: FwFarmerBottomNav.unreadDotKey,
                       width: 8,
                       height: 8,
                       child: DecoratedBox(
