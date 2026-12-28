@@ -56,9 +56,7 @@ class HttpReportRepository implements ReportRepository {
       if (data == null || data.isEmpty) {
         throw const AppFailure.unknown();
       }
-      final filename = _parseFilename(
-        res.headers.value('content-disposition'),
-      );
+      final filename = _parseFilename(res.headers.value('content-disposition'));
       return ReportExportFile(
         filename: filename,
         bytes: Uint8List.fromList(data),

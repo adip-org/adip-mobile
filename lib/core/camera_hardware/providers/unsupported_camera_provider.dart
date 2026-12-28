@@ -58,9 +58,8 @@ class UnsupportedCameraProvider implements CameraProvider {
   }
 
   @override
-  Widget buildPreview(BuildContext context) => const Center(
-    child: Icon(Icons.videocam_off_outlined, size: 48),
-  );
+  Widget buildPreview(BuildContext context) =>
+      const Center(child: Icon(Icons.videocam_off_outlined, size: 48));
 
   @override
   Future<void> dispose() async {

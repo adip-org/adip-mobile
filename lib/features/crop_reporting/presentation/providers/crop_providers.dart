@@ -42,8 +42,15 @@ final assignedLocationsProvider = FutureProvider<List<AssignedLocation>>((
 });
 
 final cropsProvider = FutureProvider<List<LookupItem>>((ref) async {
-  final page = await ref.watch(cropRepositoryProvider).listCrops(limit: 100);
-  return page.items;
+  final repo = ref.watch(cropRepositoryProvider);
+  final items = <LookupItem>[];
+  String? cursor;
+  do {
+    final page = await repo.listCrops(cursor: cursor, limit: 100);
+    items.addAll(page.items);
+    cursor = page.nextCursor;
+  } while (cursor != null && cursor.isNotEmpty);
+  return items;
 });
 
 final farmerCasesProvider =

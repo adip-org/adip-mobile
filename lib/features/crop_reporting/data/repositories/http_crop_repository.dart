@@ -55,10 +55,7 @@ class HttpCropRepository implements CropRepository {
   }
 
   @override
-  Future<CropCase> createCase(
-    CaseInput input, {
-    String? idempotencyKey,
-  }) async {
+  Future<CropCase> createCase(CaseInput input, {String? idempotencyKey}) async {
     try {
       final res = await _dio.post<Map<String, dynamic>>(
         '/cases',

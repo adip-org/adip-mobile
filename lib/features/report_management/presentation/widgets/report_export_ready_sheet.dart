@@ -54,49 +54,40 @@ class ReportExportReadySheet extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: FwSpacing.s4),
-            Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: FwColors.fieldTint,
-                    borderRadius: FwRadius.controlAll,
-                  ),
-                  child: const Icon(
-                    Icons.table_view_outlined,
-                    color: FwColors.field,
-                  ),
+            Center(
+              child: Container(
+                width: 52,
+                height: 52,
+                decoration: const BoxDecoration(
+                  color: FwColors.sprout,
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(width: FwSpacing.s3),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.e04ExportReadyTitle,
-                        style: textTheme.titleLarge?.copyWith(
-                          color: FwColors.forest,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        file.filename,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: FwColors.inkMuted,
-                        ),
-                      ),
-                    ],
-                  ),
+                child: const Icon(
+                  Icons.download_outlined,
+                  color: FwColors.forest,
+                  size: 26,
                 ),
-              ],
+              ),
             ),
             const SizedBox(height: FwSpacing.s3),
             Text(
+              l10n.e04ExportReadyTitle,
+              textAlign: TextAlign.center,
+              style: textTheme.headlineSmall?.copyWith(color: FwColors.forest),
+            ),
+            const SizedBox(height: FwSpacing.s1),
+            Text(
+              file.filename,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: textTheme.titleSmall?.copyWith(color: FwColors.forest),
+            ),
+            const SizedBox(height: FwSpacing.s1),
+            Text(
               l10n.e04ExportReadyBody(totalCount),
-              style: textTheme.bodyMedium?.copyWith(color: FwColors.inkMuted),
+              textAlign: TextAlign.center,
+              style: textTheme.bodySmall?.copyWith(color: FwColors.inkSoft),
             ),
             if (exportState.failure != null) ...[
               const SizedBox(height: FwSpacing.s3),

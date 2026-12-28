@@ -41,6 +41,8 @@ class FwCaseCard extends StatelessWidget {
 
     return Card(
       color: FwColors.surface,
+      elevation: 0,
+      margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: FwRadius.cardAll,
         side: const BorderSide(color: FwColors.line),
@@ -48,104 +50,110 @@ class FwCaseCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                width: 108,
-                child: thumbnail ??
-                    DecoratedBox(
-                      decoration: const BoxDecoration(color: FwColors.fieldTint),
-                      child: const Center(
-                        child: Icon(
-                          Icons.eco_outlined,
-                          color: FwColors.field,
-                          size: 32,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 112),
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  width: 104,
+                  child:
+                      thumbnail ??
+                      DecoratedBox(
+                        decoration: const BoxDecoration(
+                          color: FwColors.fieldTint,
+                        ),
+                        child: const Center(
+                          child: Icon(
+                            Icons.eco_outlined,
+                            color: FwColors.field,
+                            size: 32,
+                          ),
                         ),
                       ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(FwSpacing.s3),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          cropName,
+                          style: textTheme.titleMedium,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle,
+                          style: textTheme.bodySmall?.copyWith(
+                            color: FwColors.inkSoft,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(height: FwSpacing.s3),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    submittedLabel,
+                                    style: textTheme.labelSmall?.copyWith(
+                                      color: FwColors.inkSoft,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    submittedValue,
+                                    style: textTheme.bodySmall?.copyWith(
+                                      color: FwColors.forest,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const VerticalDivider(
+                              width: FwSpacing.s4,
+                              thickness: 1,
+                              color: FwColors.line,
+                            ),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    statusLabel,
+                                    style: textTheme.labelSmall?.copyWith(
+                                      color: FwColors.inkSoft,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    statusValue,
+                                    style: textTheme.bodySmall?.copyWith(
+                                      color: statusColor,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(FwSpacing.s3),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        cropName,
-                        style: textTheme.titleMedium,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        subtitle,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: FwColors.inkSoft,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: FwSpacing.s3),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  submittedLabel,
-                                  style: textTheme.labelSmall?.copyWith(
-                                    color: FwColors.inkSoft,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  submittedValue,
-                                  style: textTheme.bodySmall?.copyWith(
-                                    color: FwColors.forest,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const VerticalDivider(
-                            width: FwSpacing.s4,
-                            thickness: 1,
-                            color: FwColors.line,
-                          ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  statusLabel,
-                                  style: textTheme.labelSmall?.copyWith(
-                                    color: FwColors.inkSoft,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  statusValue,
-                                  style: textTheme.bodySmall?.copyWith(
-                                    color: statusColor,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

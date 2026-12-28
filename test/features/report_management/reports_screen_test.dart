@@ -13,6 +13,7 @@ import 'package:adip_mobile/features/report_management/data/repositories/fake_re
 import 'package:adip_mobile/features/report_management/data/repositories/report_repository.dart';
 import 'package:adip_mobile/features/report_management/presentation/providers/report_providers.dart';
 import 'package:adip_mobile/features/report_management/presentation/screens/reports_screen.dart';
+import 'package:adip_mobile/features/report_management/presentation/widgets/report_summary_tiles.dart';
 import 'package:adip_mobile/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -113,15 +114,22 @@ void main() {
 
     expect(find.text('Reports'), findsAtLeastNWidgets(1));
     expect(find.text('Adaa'), findsOneWidget);
-    expect(find.text('3'), findsNWidgets(2));
+    expect(
+      find.descendant(
+        of: find.byType(ReportSummaryTiles),
+        matching: find.text('3'),
+      ),
+      findsNWidgets(2),
+    );
     expect(find.text('1h 5m'), findsOneWidget);
     expect(find.text('Cases by crop'), findsOneWidget);
     expect(find.text('Maize'), findsOneWidget);
     expect(find.text('Matching cases (6)'), findsOneWidget);
 
-    final exportButton = tester.widget<FilledButton>(
-      _filledButtonWithText('Export Excel'),
-    );
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
+    await tester.pumpAndSettle();
+    final exportButtonFinder = _filledButtonWithText('Export Excel');
+    final exportButton = tester.widget<FilledButton>(exportButtonFinder);
     expect(exportButton.onPressed, isNotNull);
   });
 
@@ -134,7 +142,7 @@ void main() {
     await tester.pumpWidget(_wrapScreen(const ReportsScreen(), repo: repo));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Filter').first);
+    await tester.tap(find.byIcon(Icons.filter_alt_outlined).first);
     await tester.pumpAndSettle();
 
     expect(find.text('Filter reports'), findsOneWidget);
@@ -173,6 +181,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
+    await tester.pumpAndSettle();
     await tester.tap(_filledButtonWithText('Export Excel'));
     await tester.pumpAndSettle();
 
@@ -230,6 +240,7 @@ void main() {
           appConfigProvider.overrideWithValue(testConfig),
           clockProvider.overrideWithValue(() => fixedNow),
           assignedLocationsProvider.overrideWithValue(const AsyncData([])),
+          casePhotoProvider.overrideWith((ref, _) async => null),
           referralRepositoryProvider.overrideWithValue(
             FakeReferralRepository.withReferrals(),
           ),
@@ -246,14 +257,71 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Case summary (last 30 days)'), findsOneWidget);
+    expect(find.text('Expert dashboard'), findsOneWidget);
     expect(find.text('1h 5m'), findsOneWidget);
 
-    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
     await tester.pumpAndSettle();
-    await tester.tap(_filledButtonWithText('View reports'));
+    await tester.tap(find.text('Open reports'));
     await tester.pumpAndSettle();
 
     expect(find.text('Matching cases (6)'), findsOneWidget);
+  });
+
+  testWidgets('E04 taps answered matching case to open referral detail', (
+    tester,
+  ) async {
+    final answeredRow = ReportRow(
+      caseId: FakeReferralRepository.referralA.caseId,
+      cropName: 'Maize',
+      status: 'answered',
+      createdAt: fixedNow.subtract(const Duration(hours: 2)),
+      replySeconds: 120,
+    );
+    final router = GoRouter(
+      initialLocation: Routes.expertReports,
+      routes: [
+        GoRoute(
+          path: Routes.expertReports,
+          builder: (_, _) => const ReportsScreen(),
+        ),
+        GoRoute(
+          path: Routes.expertReferral,
+          builder: (_, state) => Text('referral:${state.pathParameters['id']}'),
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          activeUserProvider.overrideWithValue(expertA),
+          appConfigProvider.overrideWithValue(testConfig),
+          clockProvider.overrideWithValue(() => fixedNow),
+          assignedLocationsProvider.overrideWithValue(const AsyncData([])),
+          casePhotoProvider.overrideWith((ref, _) async => null),
+          referralRepositoryProvider.overrideWithValue(
+            FakeReferralRepository.withReferrals(),
+          ),
+          reportRepositoryProvider.overrideWithValue(
+            FakeReportRepository(now: () => fixedNow, rows: [answeredRow]),
+          ),
+        ],
+        child: MaterialApp.router(
+          theme: FwTheme.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Maize, #000021'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('referral:${FakeReferralRepository.referralA.id}'),
+      findsOneWidget,
+    );
   });
 }

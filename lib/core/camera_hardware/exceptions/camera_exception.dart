@@ -13,11 +13,7 @@ enum CameraErrorCode {
 
 /// Domain exception thrown by [CameraProvider] and [CameraHardwareService].
 class CameraHardwareException implements Exception {
-  const CameraHardwareException(
-    this.code,
-    this.message, {
-    this.cause,
-  });
+  const CameraHardwareException(this.code, this.message, {this.cause});
 
   final CameraErrorCode code;
   final String message;

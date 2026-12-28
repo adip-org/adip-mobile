@@ -1063,4 +1063,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get langOromoSub => 'Afan Oromo';
+
+  @override
+  String get navReview => 'Review';
+
+  @override
+  String e01AssignedArea(String area) {
+    return 'Assigned area: $area';
+  }
+
+  @override
+  String get e01WaitingForYou => 'Waiting for you';
+
+  @override
+  String get e01ThisPeriod => 'This period';
+
+  @override
+  String get e01AnsweredCases => 'Answered cases';
+
+  @override
+  String get e01ReviewCases => 'Review cases';
+
+  @override
+  String get e01LatestPending => 'Latest pending';
+
+  @override
+  String get e01NoPendingCases => 'No cases waiting for review.';
+
+  @override
+  String get e01OpenReportsLink => 'Open reports';
+
+  @override
+  String get e02Heading => 'Review cases';
+
+  @override
+  String get e02PendingReview => 'Pending review';
+
+  @override
+  String get e02ReferredLabel => 'Referred';
+
+  @override
+  String get e02ReasonLabel => 'Reason';
+
+  @override
+  String get e02ReasonAiUncertain => 'AI uncertain';
+
+  @override
+  String get e02ReasonAiUnsupported => 'AI unsupported';
+
+  @override
+  String get e02ReasonAiFailed => 'AI unavailable';
+
+  @override
+  String get e02ReasonFarmerRequested => 'Farmer requested';
+
+  @override
+  String get e02EmptyPendingTitle => 'No cases waiting for review.';
+
+  @override
+  String get e02EmptyPendingBody =>
+      'New referrals from your woreda will show here.';
+
+  @override
+  String get e02EmptyAnsweredTitle => 'No answered cases yet';
+
+  @override
+  String get e02EmptyAnsweredBody =>
+      'Cases you have replied to will show up here.';
+
+  @override
+  String get e03PreliminaryOutcome => 'Preliminary AI outcome';
+
+  @override
+  String get e03ReplyToFarmer => 'Reply to farmer';
+
+  @override
+  String get e03ResponseType => 'Response type';
+
+  @override
+  String get e03ChooseResponseType => 'Choose a response type';
+
+  @override
+  String get e03MessageHint => 'Write your reply';
+
+  @override
+  String get e03MessageHelper => 'Explain the next step in plain language.';
+
+  @override
+  String e03ReferralSummaryLine(String reason, String symptoms) {
+    return 'Referral reason: $reason. Farmer said: $symptoms';
+  }
+
+  @override
+  String get e03SentHeading => 'Reply sent.';
+
+  @override
+  String get e03SentSubtitle => 'The farmer will see it in the app.';
+
+  @override
+  String get e03YourReply => 'Your reply';
+
+  @override
+  String e03SentMeta(String action, String timestamp) {
+    return '$action, sent $timestamp';
+  }
+
+  @override
+  String get e03BackToQueue => 'Back to queue';
+
+  @override
+  String get e03ViewDashboard => 'View dashboard';
+
+  @override
+  String get e03ReviewCaseSubtitle => 'Review case';
+
+  @override
+  String get e04WaitingShort => 'Waiting';
+
+  @override
+  String e04StatusPill(String status) {
+    return 'Status: $status';
+  }
 }

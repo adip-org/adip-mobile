@@ -7,10 +7,11 @@ import '../../../../app/router.dart';
 import '../../../../app/theme/fw_colors.dart';
 import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
+import '../../../../core/widgets/fw_centered_empty_state.dart';
 import '../../../../core/widgets/fw_farmer_bottom_nav.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../auth/presentation/providers/session_provider.dart';
+import '../../../farmer_dashboard/presentation/widgets/farmer_sign_out.dart';
 import '../../data/models/notification_models.dart';
 import '../providers/inbox_provider.dart';
 import '../providers/unread_badge_provider.dart';
@@ -88,19 +89,27 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             ]);
           },
           child: page.items.isEmpty
-              ? ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(FwSpacing.page),
-                  children: [
-                    const SizedBox(height: FwSpacing.s16),
-                    FwStateCard(
-                      title: l10n.f05EmptyTitle,
-                      body: l10n.f05EmptyBody,
-                      actionLabel: l10n.f05ViewCases,
-                      onAction: () => context.go(Routes.cases),
-                      icon: Icons.notifications_none,
+              ? LayoutBuilder(
+                  builder: (context, constraints) => SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.only(bottom: 96),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: (constraints.maxHeight - 96).clamp(
+                          0.0,
+                          double.infinity,
+                        ),
+                      ),
+                      child: FwCenteredEmptyState(
+                        icon: const Icon(Icons.notifications_none),
+                        title: l10n.f05EmptyTitle,
+                        body: l10n.f05EmptyBody,
+                        actionLabel: l10n.f05ViewCases,
+                        secondaryAction: true,
+                        onAction: () => context.go(Routes.cases),
+                      ),
                     ),
-                  ],
+                  ),
                 )
               : _InboxList(
                   page: page,
@@ -117,7 +126,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         onCasesTap: () => context.go(Routes.cases),
         onNewReportTap: () => context.push(Routes.newCase),
         onAlertsTap: () {},
-        onAccountTap: () => _confirmSignOut(context, ref),
+        onAccountTap: () => showFarmerSignOutDialog(context, ref),
       ),
     );
   }
@@ -158,7 +167,7 @@ class _InboxList extends StatelessWidget {
         FwSpacing.page,
         FwSpacing.s3,
         FwSpacing.page,
-        FwSpacing.s16,
+        104,
       ),
       children: [
         Row(
@@ -263,6 +272,7 @@ class _NotificationRow extends StatelessWidget {
           child: Row(
             children: [
               CircleAvatar(
+                radius: 22,
                 backgroundColor: item.isUnread
                     ? FwColors.field
                     : FwColors.fieldTint,
@@ -290,10 +300,23 @@ class _NotificationRow extends StatelessWidget {
                           ),
                         ),
                         if (item.isUnread)
-                          Text(
-                            l10n.f05New,
-                            style: Theme.of(context).textTheme.labelSmall
-                                ?.copyWith(color: FwColors.forest),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: FwSpacing.s2,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: FwColors.sprout,
+                              borderRadius: BorderRadius.circular(
+                                FwRadius.pill,
+                              ),
+                              border: Border.all(color: FwColors.field),
+                            ),
+                            child: Text(
+                              l10n.f05New,
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(color: FwColors.forest),
+                            ),
                           ),
                       ],
                     ),
@@ -328,29 +351,5 @@ class _NotificationRow extends StatelessWidget {
         ),
       ),
     );
-  }
-}
-
-Future<void> _confirmSignOut(BuildContext context, WidgetRef ref) async {
-  final l10n = AppLocalizations.of(context);
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.signOutDialogTitle),
-      content: Text(l10n.signOutDialogBody),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context, false),
-          child: Text(l10n.cancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(context, true),
-          child: Text(l10n.signOut),
-        ),
-      ],
-    ),
-  );
-  if (confirmed == true) {
-    await ref.read(sessionProvider.notifier).signOut();
   }
 }

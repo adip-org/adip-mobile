@@ -419,5 +419,64 @@
   "langContinue": "Itti fufaa",
   "langEnglishSub": "Ingiliffa",
   "langAmharicSub": "Amaariffa",
-  "langOromoSub": "Afaan Oromoo"
+  "langOromoSub": "Afaan Oromoo",
+  "navReview": "Gamaaggama",
+  "e01AssignedArea": "Naannoo ramadame: {area}",
+  "@e01AssignedArea": {
+    "placeholders": {
+      "area": { "type": "String" }
+    }
+  },
+  "e01WaitingForYou": "Isin eegaa jira",
+  "e01ThisPeriod": "Yeroo kana",
+  "e01AnsweredCases": "Dhimmoota deebii argatan",
+  "e01ReviewCases": "Dhimmoota gamaaggami",
+  "e01LatestPending": "Kan dhihoo eegaa jiran",
+  "e01NoPendingCases": "Dhimmi gamaaggama eeggatu hin jiru.",
+  "e01OpenReportsLink": "Gabaasaalee bani",
+  "e02Heading": "Dhimmoota gamaaggami",
+  "e02PendingReview": "Gamaaggama eegaa jira",
+  "e02ReferredLabel": "Ergame",
+  "e02ReasonLabel": "Sababa",
+  "e02ReasonAiUncertain": "AI mirkanaa'aa miti",
+  "e02ReasonAiUnsupported": "AI hin deeggaru",
+  "e02ReasonAiFailed": "AI hin argamu",
+  "e02ReasonFarmerRequested": "Qonnaan bulaan gaafate",
+  "e02EmptyPendingTitle": "Dhimmi gamaaggama eeggatu hin jiru.",
+  "e02EmptyPendingBody": "Dhimmootni haaraan aanaa keessan irraa ergaman asitti mul'atu.",
+  "e02EmptyAnsweredTitle": "Dhimmootni deebii argatan hin jiran",
+  "e02EmptyAnsweredBody": "Dhimmootni isin deebistan asitti mul'atu.",
+  "e03PreliminaryOutcome": "Bu'aa AI duraa",
+  "e03ReplyToFarmer": "Qonnaan bulaaf deebisi",
+  "e03ResponseType": "Gosa deebii",
+  "e03ChooseResponseType": "Gosa deebii filadhu",
+  "e03MessageHint": "Deebii keessan barreessaa",
+  "e03MessageHelper": "Tarkaanfii itti aanu afaan salphaadhaan ibsaa.",
+  "e03ReferralSummaryLine": "Sababa ergameef: {reason}. Qonnaan bulaan jedhe: {symptoms}",
+  "@e03ReferralSummaryLine": {
+    "placeholders": {
+      "reason": { "type": "String" },
+      "symptoms": { "type": "String" }
+    }
+  },
+  "e03SentHeading": "Deebiin ergameera.",
+  "e03SentSubtitle": "Qonnaan bulaan appii keessatti ni arga.",
+  "e03YourReply": "Deebii keessan",
+  "e03SentMeta": "{action}, ergame {timestamp}",
+  "@e03SentMeta": {
+    "placeholders": {
+      "action": { "type": "String" },
+      "timestamp": { "type": "String" }
+    }
+  },
+  "e03BackToQueue": "Gara tarreeffaamaatti deebi'i",
+  "e03ViewDashboard": "Daashboordii ilaali",
+  "e03ReviewCaseSubtitle": "Dhimma gamaaggami",
+  "e04WaitingShort": "Eegaa jira",
+  "e04StatusPill": "Haala: {status}",
+  "@e04StatusPill": {
+    "placeholders": {
+      "status": { "type": "String" }
+    }
+  }
 }

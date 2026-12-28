@@ -144,8 +144,9 @@ class FakeReportRepository implements ReportRepository {
     return ReportSummary(
       pending: pending,
       answered: answered,
-      averageReplySeconds:
-          replyCount > 0 ? (replySum / replyCount).round() : null,
+      averageReplySeconds: replyCount > 0
+          ? (replySum / replyCount).round()
+          : null,
     );
   }
 
@@ -155,7 +156,14 @@ class FakeReportRepository implements ReportRepository {
     final dateTag = DateFormat('yyyy-MM-dd').format(_now().toUtc());
     // Minimal ZIP/XLSX magic header bytes for deterministic offline mock share.
     final bytes = Uint8List.fromList(const [
-      0x50, 0x4B, 0x03, 0x04, 0x14, 0x00, 0x00, 0x00,
+      0x50,
+      0x4B,
+      0x03,
+      0x04,
+      0x14,
+      0x00,
+      0x00,
+      0x00,
     ]);
     return ReportExportFile(
       filename: 'FarmWise-cases-$dateTag.xlsx',

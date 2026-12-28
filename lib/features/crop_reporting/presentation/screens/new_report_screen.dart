@@ -9,6 +9,7 @@ import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/image_processing/crop_image_optimizer.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/widgets/fw_message_banner.dart';
+import '../../../../core/widgets/fw_select_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/session_provider.dart';
 import '../../data/models/crop_models.dart';
@@ -111,20 +112,24 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
     final optimized = await CropImageOptimizer.optimize(picked);
     final mime = PhotoSelection.detectMime(optimized.bytes);
     if (mime == null) {
-      ref.read(newReportProvider.notifier).setPhotoError(l10n.f02InvalidImageType);
+      ref
+          .read(newReportProvider.notifier)
+          .setPhotoError(l10n.f02InvalidImageType);
       return;
     }
     if (optimized.bytes.length > PhotoSelection.maxBytes) {
       ref.read(newReportProvider.notifier).setPhotoError(l10n.f02ImageTooLarge);
       return;
     }
-    ref.read(newReportProvider.notifier).setPhoto(
-      PhotoSelection(
-        bytes: optimized.bytes,
-        fileName: optimized.fileName,
-        mimeType: mime,
-      ),
-    );
+    ref
+        .read(newReportProvider.notifier)
+        .setPhoto(
+          PhotoSelection(
+            bytes: optimized.bytes,
+            fileName: optimized.fileName,
+            mimeType: mime,
+          ),
+        );
   }
 
   Future<void> _showPhotoSheet() async {
@@ -168,7 +173,8 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
               ),
               const SizedBox(height: FwSpacing.s2),
               OutlinedButton.icon(
-                onPressed: () => Navigator.pop(context, PhotoPickSource.gallery),
+                onPressed: () =>
+                    Navigator.pop(context, PhotoPickSource.gallery),
                 icon: const Icon(Icons.photo_library_outlined),
                 label: Text(l10n.f02ChooseGallery),
               ),
@@ -189,9 +195,7 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
 
   Future<void> _submit() async {
     setState(() => _showValidation = true);
-    ref
-        .read(newReportProvider.notifier)
-        .setSymptoms(_symptomsController.text);
+    ref.read(newReportProvider.notifier).setSymptoms(_symptomsController.text);
     final s = ref.read(newReportProvider);
     if (s.woredaId == null || s.cropId == null || s.photo == null) {
       return;
@@ -207,14 +211,14 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    ref.listen<AsyncValue<List<AssignedLocation>>>(
-      assignedLocationsProvider,
-      (_, next) {
-        if (next case AsyncData(:final value) when value.isNotEmpty) {
-          ref.read(newReportProvider.notifier).syncAssignedLocations(value);
-        }
-      },
-    );
+    ref.listen<AsyncValue<List<AssignedLocation>>>(assignedLocationsProvider, (
+      _,
+      next,
+    ) {
+      if (next case AsyncData(:final value) when value.isNotEmpty) {
+        ref.read(newReportProvider.notifier).syncAssignedLocations(value);
+      }
+    });
     final state = ref.watch(newReportProvider);
     final locationsAsync = ref.watch(assignedLocationsProvider);
     final cropsAsync = ref.watch(cropsProvider);
@@ -225,7 +229,8 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
     final cropError = _showValidation && state.cropId == null
         ? l10n.f02ChooseCropError
         : null;
-    final photoError = state.photoError ??
+    final photoError =
+        state.photoError ??
         (_showValidation && state.photo == null ? l10n.f02AddPhotoError : null);
 
     final submitLabel = switch (state.step) {
@@ -287,9 +292,7 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
                 const SizedBox(height: FwSpacing.s3),
               ],
               if (state.failure != null) ...[
-                FwMessageBanner(
-                  message: _failureText(state.failure!, l10n),
-                ),
+                FwMessageBanner(message: _failureText(state.failure!, l10n)),
                 const SizedBox(height: FwSpacing.s3),
               ],
               _AssignedLocationSection(
@@ -306,21 +309,15 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
                     .selectZone(zoneId, locations),
               ),
               const SizedBox(height: FwSpacing.s4),
-              Text(l10n.f02CropLabel, style: textTheme.labelMedium),
-              const SizedBox(height: FwSpacing.s1),
-              _LookupDropdown(
-                value: state.cropId,
+              _CropSelectField(
+                label: l10n.f02CropLabel,
                 hint: l10n.f02CropHint,
-                icon: Icons.eco_outlined,
-                itemsAsync: cropsAsync,
+                cropId: state.cropId,
+                cropsAsync: cropsAsync,
                 enabled: !state.isSubmitting && state.savedCase == null,
                 errorText: cropError,
-                onRetry: () => ref.invalidate(cropsProvider),
-                onChanged: (v) {
-                  if (v != null) {
-                    ref.read(newReportProvider.notifier).setCrop(v);
-                  }
-                },
+                onChanged: (v) =>
+                    ref.read(newReportProvider.notifier).setCrop(v.id),
               ),
               const SizedBox(height: FwSpacing.s4),
               Text(l10n.f02PhotoLabel, style: textTheme.labelMedium),
@@ -348,9 +345,7 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
                     ref.read(newReportProvider.notifier).setSymptoms(v);
                   }
                 },
-                decoration: InputDecoration(
-                  hintText: l10n.f02SymptomsHint,
-                ),
+                decoration: InputDecoration(hintText: l10n.f02SymptomsHint),
               ),
               const SizedBox(height: FwSpacing.s5),
               FilledButton(
@@ -390,7 +385,8 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
             ? f.message!
             : l10n.a01ErrorUnknown,
       FailureKind.validation =>
-        f.fieldErrors.values.expand((e) => e).firstOrNull ?? l10n.a01ErrorUnknown,
+        f.fieldErrors.values.expand((e) => e).firstOrNull ??
+            l10n.a01ErrorUnknown,
       _ => l10n.a01ErrorUnknown,
     };
   }
@@ -426,7 +422,7 @@ class _StepBar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  height: 3,
+                  height: 4,
                   decoration: BoxDecoration(
                     color: steps[i].$2 ? FwColors.sprout : FwColors.line,
                     borderRadius: BorderRadius.circular(FwRadius.pill),
@@ -483,7 +479,10 @@ class _AssignedLocationSection extends StatelessWidget {
           const SizedBox(height: FwSpacing.s1),
           const InputDecorator(
             decoration: InputDecoration(
-              prefixIcon: Icon(Icons.location_on_outlined, color: FwColors.field),
+              prefixIcon: Icon(
+                Icons.location_on_outlined,
+                color: FwColors.field,
+              ),
             ),
             child: SizedBox(
               height: 20,
@@ -568,69 +567,44 @@ class _AssignedLocationSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (regions.isNotEmpty) ...[
-              Text(l10n.a03RegionLabel, style: textTheme.labelMedium),
-              const SizedBox(height: FwSpacing.s1),
-              if (regions.length == 1)
+              if (regions.length == 1) ...[
+                Text(l10n.a03RegionLabel, style: textTheme.labelMedium),
+                const SizedBox(height: FwSpacing.s1),
                 _ReadOnlyLocationField(
                   fieldKey: const Key('f02-region-readonly'),
                   value: regions.values.first,
                   icon: Icons.public_outlined,
-                )
-              else
-                DropdownButtonFormField<String>(
-                  key: const Key('f02-region-dropdown'),
-                  initialValue: regions.containsKey(activeRegionId)
-                      ? activeRegionId
-                      : null,
-                  isExpanded: true,
-                  decoration: const InputDecoration(
-                    prefixIcon: Icon(Icons.public_outlined, color: FwColors.field),
-                  ),
-                  items: [
-                    for (final entry in regions.entries)
-                      DropdownMenuItem(
-                        value: entry.key,
-                        child: Text(entry.value),
-                      ),
-                  ],
-                  onChanged: enabled
-                      ? (v) {
-                          if (v != null) onRegionChanged(v, locations);
-                        }
-                      : null,
+                ),
+              ] else
+                _MapSelectField(
+                  tapKey: const Key('f02-region-dropdown'),
+                  label: l10n.a03RegionLabel,
+                  hint: l10n.a03RegionHint,
+                  entries: regions,
+                  selectedId: activeRegionId,
+                  enabled: enabled,
+                  onChanged: (v) => onRegionChanged(v, locations),
                 ),
               const SizedBox(height: FwSpacing.s4),
             ],
             if (zones.isNotEmpty) ...[
-              Text(l10n.a03ZoneLabel, style: textTheme.labelMedium),
-              const SizedBox(height: FwSpacing.s1),
-              if (zones.length == 1)
+              if (zones.length == 1) ...[
+                Text(l10n.a03ZoneLabel, style: textTheme.labelMedium),
+                const SizedBox(height: FwSpacing.s1),
                 _ReadOnlyLocationField(
                   fieldKey: const Key('f02-zone-readonly'),
                   value: zones.values.first,
                   icon: Icons.map_outlined,
-                )
-              else
-                DropdownButtonFormField<String>(
-                  key: const Key('f02-zone-dropdown'),
-                  initialValue:
-                      zones.containsKey(activeZoneId) ? activeZoneId : null,
-                  isExpanded: true,
-                  decoration: const InputDecoration(
-                    prefixIcon: Icon(Icons.map_outlined, color: FwColors.field),
-                  ),
-                  items: [
-                    for (final entry in zones.entries)
-                      DropdownMenuItem(
-                        value: entry.key,
-                        child: Text(entry.value),
-                      ),
-                  ],
-                  onChanged: enabled
-                      ? (v) {
-                          if (v != null) onZoneChanged(v, locations);
-                        }
-                      : null,
+                ),
+              ] else
+                _MapSelectField(
+                  tapKey: const Key('f02-zone-dropdown'),
+                  label: l10n.a03ZoneLabel,
+                  hint: l10n.a03ZoneHint,
+                  entries: zones,
+                  selectedId: activeZoneId,
+                  enabled: enabled,
+                  onChanged: (v) => onZoneChanged(v, locations),
                 ),
               const SizedBox(height: FwSpacing.s4),
             ],
@@ -686,74 +660,152 @@ class _ReadOnlyLocationField extends StatelessWidget {
   }
 }
 
-class _LookupDropdown extends StatelessWidget {
-  const _LookupDropdown({
-    required this.value,
+class _MapSelectField extends StatelessWidget {
+  const _MapSelectField({
+    required this.tapKey,
+    required this.label,
     required this.hint,
-    required this.icon,
-    required this.itemsAsync,
+    required this.entries,
+    required this.selectedId,
     required this.enabled,
-    required this.onRetry,
     required this.onChanged,
-    this.errorText,
   });
 
-  final String? value;
+  final Key tapKey;
+  final String label;
   final String hint;
-  final IconData icon;
-  final AsyncValue<List<LookupItem>> itemsAsync;
+  final Map<String, String> entries;
+  final String? selectedId;
   final bool enabled;
-  final VoidCallback onRetry;
-  final ValueChanged<String?> onChanged;
-  final String? errorText;
+  final ValueChanged<String> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return itemsAsync.when(
-      loading: () => InputDecorator(
-        decoration: InputDecoration(
-          prefixIcon: Icon(icon, color: FwColors.field),
-        ),
-        child: const SizedBox(
-          height: 20,
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: SizedBox(
-              width: 16,
-              height: 16,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            ),
-          ),
-        ),
+    final items = entries.entries.toList();
+    MapEntry<String, String>? selected;
+    if (selectedId != null) {
+      for (final entry in items) {
+        if (entry.key == selectedId) {
+          selected = entry;
+          break;
+        }
+      }
+    }
+
+    return FwSelectField<MapEntry<String, String>>(
+      tapKey: tapKey,
+      label: label,
+      hint: hint,
+      value: selected,
+      enabled: enabled,
+      itemLabel: (e) => e.value,
+      onChanged: (e) => onChanged(e.key),
+      sheetBuilder: (_) => FwSelectSheet<MapEntry<String, String>>(
+        title: hint,
+        items: items,
+        selected: selected,
+        itemLabel: (e) => e.value,
+        searchHint: l10n.a03Search,
+        noMatchesText: l10n.a03NoMatches,
       ),
-      error: (_, _) => Row(
-        children: [
-          Expanded(
-            child: Text(
-              l10n.a03AreasLoadFailed,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: FwColors.danger),
-            ),
-          ),
-          TextButton(onPressed: onRetry, child: Text(l10n.f01Retry)),
-        ],
+    );
+  }
+}
+
+class _CropSelectField extends StatelessWidget {
+  const _CropSelectField({
+    required this.label,
+    required this.hint,
+    required this.cropId,
+    required this.cropsAsync,
+    required this.enabled,
+    required this.onChanged,
+    this.errorText,
+  });
+
+  final String label;
+  final String hint;
+  final String? cropId;
+  final AsyncValue<List<LookupItem>> cropsAsync;
+  final bool enabled;
+  final ValueChanged<LookupItem> onChanged;
+  final String? errorText;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = cropsAsync.asData?.value;
+    LookupItem? selected;
+    if (cropId != null && items != null) {
+      for (final item in items) {
+        if (item.id == cropId) {
+          selected = item;
+          break;
+        }
+      }
+    }
+
+    return FwSelectField<LookupItem>(
+      tapKey: const Key('f02-crop-select'),
+      label: label,
+      hint: hint,
+      value: selected,
+      enabled: enabled,
+      externalErrorText: errorText,
+      itemLabel: (item) => item.name,
+      onChanged: onChanged,
+      sheetBuilder: (_) => _CropSheet(title: hint, selectedId: cropId),
+    );
+  }
+}
+
+class _CropSheet extends ConsumerWidget {
+  const _CropSheet({required this.title, this.selectedId});
+
+  final String title;
+  final String? selectedId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final cropsAsync = ref.watch(cropsProvider);
+
+    return cropsAsync.when(
+      loading: () => FwSelectSheet<LookupItem>(
+        title: title,
+        itemLabel: (item) => item.name,
+        searchHint: l10n.a03Search,
+        noMatchesText: l10n.a03NoMatches,
+        isLoading: true,
       ),
-      data: (items) => DropdownButtonFormField<String>(
-        initialValue: items.any((i) => i.id == value) ? value : null,
-        isExpanded: true,
-        decoration: InputDecoration(
-          prefixIcon: Icon(icon, color: FwColors.field),
-          errorText: errorText,
-        ),
-        hint: Text(hint),
-        items: [
-          for (final item in items)
-            DropdownMenuItem(value: item.id, child: Text(item.name)),
-        ],
-        onChanged: enabled ? onChanged : null,
+      error: (_, _) => FwSelectSheet<LookupItem>(
+        title: title,
+        itemLabel: (item) => item.name,
+        searchHint: l10n.a03Search,
+        noMatchesText: l10n.a03NoMatches,
+        errorText: l10n.a03AreasLoadFailed,
+        retryLabel: l10n.f01Retry,
+        onRetry: () => ref.invalidate(cropsProvider),
       ),
+      data: (items) {
+        LookupItem? selected;
+        if (selectedId != null) {
+          for (final item in items) {
+            if (item.id == selectedId) {
+              selected = item;
+              break;
+            }
+          }
+        }
+        return FwSelectSheet<LookupItem>(
+          title: title,
+          itemLabel: (item) => item.name,
+          searchHint: l10n.a03Search,
+          noMatchesText: l10n.a03NoMatches,
+          items: items,
+          selected: selected,
+        );
+      },
     );
   }
 }
@@ -777,106 +829,127 @@ class _PhotoPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final borderColor = errorText != null ? FwColors.danger : FwColors.line;
+    final borderColor = errorText != null ? FwColors.danger : FwColors.inkSoft;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (photo == null)
-          Material(
-            color: FwColors.surface,
-            borderRadius: FwRadius.cardAll,
-            child: InkWell(
-              onTap: enabled ? onPick : null,
+          CustomPaint(
+            painter: _DashedBorderPainter(
+              color: borderColor,
+              radius: FwRadius.card,
+            ),
+            child: Material(
+              color: FwColors.surface,
               borderRadius: FwRadius.cardAll,
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  vertical: FwSpacing.s6,
-                  horizontal: FwSpacing.s4,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: FwRadius.cardAll,
-                  border: Border.all(color: borderColor, width: 1.5),
-                ),
-                child: Column(
-                  children: [
-                    Container(
-                      width: 52,
-                      height: 52,
-                      decoration: const BoxDecoration(
-                        color: FwColors.sprout,
-                        shape: BoxShape.circle,
+              child: InkWell(
+                onTap: enabled ? onPick : null,
+                borderRadius: FwRadius.cardAll,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 140),
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: FwSpacing.s5,
+                        horizontal: FwSpacing.s4,
                       ),
-                      child: const Icon(
-                        Icons.photo_camera_outlined,
-                        color: FwColors.forest,
-                        size: 26,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 48,
+                            height: 48,
+                            decoration: const BoxDecoration(
+                              color: FwColors.sprout,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.photo_camera_outlined,
+                              color: FwColors.forest,
+                              size: 24,
+                            ),
+                          ),
+                          const SizedBox(height: FwSpacing.s2),
+                          Text(l10n.f02AddPhoto, style: textTheme.titleMedium),
+                          const SizedBox(height: FwSpacing.s1),
+                          Text(
+                            l10n.f02AddPhotoHint,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: FwColors.inkSoft,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: FwSpacing.s3),
-                    Text(l10n.f02AddPhoto, style: textTheme.titleMedium),
-                    const SizedBox(height: FwSpacing.s1),
-                    Text(
-                      l10n.f02AddPhotoHint,
-                      style: textTheme.bodySmall,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
           )
         else
-          Container(
-            decoration: BoxDecoration(
-              color: FwColors.surface,
-              borderRadius: FwRadius.cardAll,
-              border: Border.all(color: borderColor),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxHeight: 220),
-                  child: Image.memory(
-                    photo!.bytes,
-                    fit: BoxFit.contain,
-                    cacheWidth: 1024,
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    FwSpacing.s3,
-                    FwSpacing.s2,
-                    FwSpacing.s3,
-                    FwSpacing.s2,
-                  ),
-                  child: Row(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ClipRRect(
+                borderRadius: FwRadius.cardAll,
+                child: SizedBox(
+                  height: 168,
+                  child: Stack(
+                    fit: StackFit.expand,
                     children: [
-                      Expanded(
-                        child: Text(
-                          l10n.f02PhotoGuidance,
-                          style: textTheme.bodySmall,
-                        ),
+                      Image.memory(
+                        photo!.bytes,
+                        fit: BoxFit.cover,
+                        cacheWidth: 1024,
                       ),
-                      TextButton(
-                        onPressed: enabled ? onPick : null,
-                        child: Text(l10n.f02ReplacePhoto),
-                      ),
-                      TextButton(
-                        onPressed: enabled ? onRemove : null,
-                        child: Text(
-                          l10n.f02RemovePhoto,
-                          style: const TextStyle(color: FwColors.danger),
+                      Positioned(
+                        right: FwSpacing.s2,
+                        top: FwSpacing.s2,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: l10n.f02ReplacePhoto,
+                              onPressed: enabled ? onPick : null,
+                              style: IconButton.styleFrom(
+                                backgroundColor: FwColors.photoScrim,
+                                foregroundColor: FwColors.surface,
+                                minimumSize: const Size(
+                                  FwSpacing.touchTarget,
+                                  FwSpacing.touchTarget,
+                                ),
+                              ),
+                              icon: const Icon(Icons.refresh),
+                            ),
+                            const SizedBox(width: FwSpacing.s2),
+                            IconButton(
+                              tooltip: l10n.f02RemovePhoto,
+                              onPressed: enabled ? onRemove : null,
+                              style: IconButton.styleFrom(
+                                backgroundColor: FwColors.photoScrim,
+                                foregroundColor: FwColors.surface,
+                                minimumSize: const Size(
+                                  FwSpacing.touchTarget,
+                                  FwSpacing.touchTarget,
+                                ),
+                              ),
+                              icon: const Icon(Icons.close),
+                            ),
+                          ],
                         ),
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(height: FwSpacing.s1),
+              Text(
+                l10n.f02PhotoGuidance,
+                style: textTheme.bodySmall?.copyWith(color: FwColors.inkSoft),
+              ),
+            ],
           ),
         if (errorText != null) ...[
           const SizedBox(height: FwSpacing.s1),
@@ -891,4 +964,38 @@ class _PhotoPanel extends StatelessWidget {
       ],
     );
   }
+}
+
+class _DashedBorderPainter extends CustomPainter {
+  const _DashedBorderPainter({required this.color, required this.radius});
+
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.5
+      ..style = PaintingStyle.stroke;
+    final rrect = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(radius),
+    );
+    final path = Path()..addRRect(rrect);
+    const dash = 6.0;
+    const gap = 5.0;
+    for (final metric in path.computeMetrics()) {
+      var distance = 0.0;
+      while (distance < metric.length) {
+        final next = (distance + dash).clamp(0.0, metric.length);
+        canvas.drawPath(metric.extractPath(distance, next), paint);
+        distance += dash + gap;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.radius != radius;
 }

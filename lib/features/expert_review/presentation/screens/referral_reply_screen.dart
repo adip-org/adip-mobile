@@ -1,28 +1,35 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../app/router.dart';
 import '../../../../app/theme/fw_colors.dart';
+import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/network/app_failure.dart';
-import '../../../auth/data/models/auth_models.dart';
-import '../../../auth/presentation/providers/session_provider.dart';
 import '../../../../core/widgets/fw_message_banner.dart';
 import '../../../../core/widgets/fw_state_card.dart';
+import '../../../../core/widgets/fw_status_pill.dart';
 import '../../../../core/widgets/fw_text_field.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
+import '../../../auth/data/models/auth_models.dart';
+import '../../../auth/presentation/providers/session_provider.dart';
 import '../../../crop_reporting/data/models/crop_models.dart';
+import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
 import '../../data/models/referral.dart';
 import '../providers/referral_queue_provider.dart';
+import '../widgets/referral_card.dart';
 
-/// E03 reply. Actions are advice or a clearer photo. One idempotency key
-/// per submit, and the button stays disabled after it is sent.
+/// E03 reply screen matching E03.dc.html, E03-filled.dc.html, and E03-sent.dc.html.
+/// Out-of-scope "Correct AI feedback" is omitted per docs/design/screens/README.md.
 class ReferralReplyScreen extends ConsumerStatefulWidget {
   const ReferralReplyScreen({super.key, required this.referralId});
 
   final String referralId;
 
+  static const responseTypeKey = Key('e03-response-type');
   static const messageKey = Key('e03-message');
   static const submitKey = Key('e03-submit');
 
@@ -40,10 +47,82 @@ class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
   String? _messageError;
   AppFailure? _submitFailure;
 
+  static final _timeFormat = DateFormat('HH:mm');
+  static final _sentDateFormat = DateFormat('d MMM, HH:mm');
+
   @override
   void dispose() {
     _message.dispose();
     super.dispose();
+  }
+
+  void _goBack(BuildContext context) {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(Routes.expertReferrals);
+    }
+  }
+
+  Future<void> _pickResponseType(AppLocalizations l10n) async {
+    final chosen = await showModalBottomSheet<ReviewReplyAction>(
+      context: context,
+      backgroundColor: FwColors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: FwRadius.sheetTop),
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(FwSpacing.page),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: FwColors.line,
+                    borderRadius: BorderRadius.circular(FwRadius.pill),
+                  ),
+                ),
+              ),
+              const SizedBox(height: FwSpacing.s4),
+              Text(
+                l10n.e03ResponseType,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: FwSpacing.s3),
+              for (final option in ReviewReplyAction.values)
+                ListTile(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: FwRadius.controlAll,
+                  ),
+                  leading: Icon(
+                    option == _action
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_off,
+                    color: option == _action
+                        ? FwColors.field
+                        : FwColors.inkSoft,
+                  ),
+                  title: Text(_actionLabel(option, l10n)),
+                  onTap: () => Navigator.pop(context, option),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (chosen != null && mounted) {
+      setState(() => _action = chosen);
+    }
+  }
+
+  String _actionLabel(ReviewReplyAction action, AppLocalizations l10n) {
+    return switch (action) {
+      ReviewReplyAction.advise => l10n.e03Advice,
+      ReviewReplyAction.requestClearerPhoto => l10n.e03ClearerPhoto,
+    };
   }
 
   Future<void> _submit() async {
@@ -93,12 +172,26 @@ class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final detail = ref.watch(referralDetailProvider(widget.referralId));
-    return Scaffold(
-      backgroundColor: FwColors.mist,
-      appBar: AppBar(title: Text(l10n.e03Title)),
-      body: detail.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => ListView(
+    final woredaName = expertWoredaLabel(ref, l10n);
+
+    return detail.when(
+      loading: () => Scaffold(
+        backgroundColor: FwColors.mist,
+        appBar: AppBar(
+          backgroundColor: FwColors.mist,
+          leading: BackButton(onPressed: () => _goBack(context)),
+          title: Text(l10n.e03Title),
+        ),
+        body: const Center(child: CircularProgressIndicator()),
+      ),
+      error: (_, _) => Scaffold(
+        backgroundColor: FwColors.mist,
+        appBar: AppBar(
+          backgroundColor: FwColors.mist,
+          leading: BackButton(onPressed: () => _goBack(context)),
+          title: Text(l10n.e03Title),
+        ),
+        body: ListView(
           padding: const EdgeInsets.all(FwSpacing.page),
           children: [
             FwStateCard(
@@ -112,113 +205,483 @@ class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
             ),
           ],
         ),
-        data: (item) => ListView(
-          padding: const EdgeInsets.all(FwSpacing.page),
+      ),
+      data: (item) {
+        final sentReply = _sent;
+        final savedReply = item.workerReply;
+        if (sentReply != null || item.isAnswered || savedReply != null) {
+          return _buildSentScreen(
+            context,
+            item: item,
+            replyMessage: sentReply?.message ?? savedReply?.message ?? '',
+            replyAction: sentReply != null
+                ? _actionLabel(sentReply.action, l10n)
+                : (savedReply?.action == ReplyAction.requestClearerPhoto
+                      ? l10n.e03ClearerPhoto
+                      : l10n.e03Advice),
+            sentAt: sentReply?.createdAt ?? savedReply?.createdAt,
+            l10n: l10n,
+          );
+        }
+        return _buildPendingScreen(
+          context,
+          item: item,
+          woredaName: woredaName,
+          l10n: l10n,
+        );
+      },
+    );
+  }
+
+  Widget _buildSentScreen(
+    BuildContext context, {
+    required ReferralSummary item,
+    required String replyMessage,
+    required String replyAction,
+    required DateTime? sentAt,
+    required AppLocalizations l10n,
+  }) {
+    final textTheme = Theme.of(context).textTheme;
+    final sentLabel = sentAt == null
+        ? ''
+        : _sentDateFormat.format(sentAt.toLocal());
+
+    return Scaffold(
+      backgroundColor: FwColors.mist,
+      appBar: AppBar(
+        backgroundColor: FwColors.mist,
+        surfaceTintColor: Colors.transparent,
+        centerTitle: true,
+        leading: IconButton(
+          tooltip: l10n.back,
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => _goBack(context),
+        ),
+        title: Column(
           children: [
-            SizedBox(
-              height: 180,
-              width: double.infinity,
-              child: CasePhotoImage.byId(
-                caseId: item.caseId,
-                photoId: item.photoId,
-                fit: BoxFit.cover,
-              ),
-            ),
-            const SizedBox(height: FwSpacing.s4),
-            Text(item.cropName, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: FwSpacing.s2),
             Text(
-              l10n.e03Symptoms,
-              style: Theme.of(context).textTheme.titleSmall,
+              '${item.cropName}, ${item.shortRef}',
+              style: textTheme.titleMedium,
             ),
-            const SizedBox(height: FwSpacing.s1),
-            Text(item.symptoms),
-            const SizedBox(height: FwSpacing.s4),
             Text(
-              l10n.e03Preliminary,
-              style: Theme.of(context).textTheme.titleSmall,
+              l10n.e03ReviewCaseSubtitle,
+              style: textTheme.bodySmall?.copyWith(color: FwColors.inkSoft),
             ),
-            if (item.assessment case final assessment?) ...[
-              Text(switch (assessment.outcome) {
-                AssessmentOutcome.successful => l10n.f04StatusEarlyAnswer,
-                AssessmentOutcome.uncertain => l10n.f04AiUncertain,
-                AssessmentOutcome.unsupported => l10n.f04AiUnsupported,
-                AssessmentOutcome.failed => l10n.f04AiFailedTitle,
-                AssessmentOutcome.pending => l10n.f04StatusCheckingPhoto,
-                AssessmentOutcome.unknown => l10n.e03NoAssessment,
-              }),
-              if (assessment.label case final label?) Text(label),
-              if (assessment.confidence case final value?)
-                Text(l10n.f04ConfidenceLabel((value * 100).round())),
-            ] else
-              Text(l10n.e03NoAssessment),
-            if (item.reason case final reason?) ...[
-              Text(
-                l10n.e03ReferralReason,
-                style: Theme.of(context).textTheme.titleSmall,
+          ],
+        ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(FwSpacing.page),
+        children: [
+          const SizedBox(height: FwSpacing.s4),
+          Center(
+            child: Container(
+              width: 56,
+              height: 56,
+              decoration: const BoxDecoration(
+                color: FwColors.sprout,
+                shape: BoxShape.circle,
               ),
-              Text(switch (reason) {
-                'farmer_requested' => l10n.e03FarmerRequested,
-                'ai_uncertain' => l10n.f04AiUncertain,
-                'ai_unsupported' => l10n.f04AiUnsupported,
-                'ai_failed' => l10n.f04AiFailedTitle,
-                _ => l10n.e03ReasonUnknown,
-              }),
-            ],
-            const SizedBox(height: FwSpacing.s4),
-            if (_sent == null &&
-                !item.isAnswered &&
-                item.workerReply == null) ...[
-              if (_submitFailure case final failure?) ...[
-                FwMessageBanner(
-                  message: failure.kind == FailureKind.conflict
-                      ? l10n.e03SendConflict
-                      : l10n.e03SendError,
-                ),
-                const SizedBox(height: FwSpacing.s3),
-              ],
-              RadioGroup<ReviewReplyAction>(
-                groupValue: _action,
-                onChanged: _submitting
-                    ? (_) {}
-                    : (value) {
-                        if (value != null) setState(() => _action = value);
-                      },
-                child: Column(
-                  children: [
-                    RadioListTile<ReviewReplyAction>(
-                      value: ReviewReplyAction.advise,
-                      title: Text(l10n.e03Advice),
+              child: const Icon(Icons.check, color: FwColors.surface, size: 28),
+            ),
+          ),
+          const SizedBox(height: FwSpacing.s2),
+          Text(
+            l10n.e03SentHeading,
+            textAlign: TextAlign.center,
+            style: textTheme.titleLarge,
+          ),
+          const SizedBox(height: FwSpacing.s1),
+          Text(
+            l10n.e03SentSubtitle,
+            textAlign: TextAlign.center,
+            style: textTheme.bodySmall?.copyWith(color: FwColors.inkMuted),
+          ),
+          const SizedBox(height: FwSpacing.s5),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: FwColors.surface,
+              borderRadius: FwRadius.cardAll,
+              border: Border.all(color: FwColors.line),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(FwSpacing.page),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(l10n.e03YourReply, style: textTheme.titleMedium),
+                      FwStatusPill(
+                        label: l10n.e01Answered,
+                        tone: FwStatusTone.attention,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: FwSpacing.s2),
+                  Text(replyMessage, style: textTheme.bodyLarge),
+                  if (sentLabel.isNotEmpty) ...[
+                    const SizedBox(height: FwSpacing.s2),
+                    Text(
+                      l10n.e03SentMeta(replyAction, sentLabel),
+                      style: textTheme.bodySmall?.copyWith(
+                        color: FwColors.inkSoft,
+                      ),
                     ),
-                    RadioListTile<ReviewReplyAction>(
-                      value: ReviewReplyAction.requestClearerPhoto,
-                      title: Text(l10n.e03ClearerPhoto),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: FwSpacing.s4),
+          FilledButton(
+            onPressed: () => _goBack(context),
+            child: Text(l10n.e03BackToQueue),
+          ),
+          const SizedBox(height: FwSpacing.s2),
+          OutlinedButton(
+            onPressed: () => context.go(Routes.expertHome),
+            child: Text(l10n.e03ViewDashboard),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPendingScreen(
+    BuildContext context, {
+    required ReferralSummary item,
+    required String woredaName,
+    required AppLocalizations l10n,
+  }) {
+    final topInset = MediaQuery.viewPaddingOf(context).top;
+    final textTheme = Theme.of(context).textTheme;
+    final referredTime = _timeFormat.format(item.createdAt.toLocal());
+    final assessment = item.assessment;
+
+    final (pillLabel, pillTone) = switch (assessment?.outcome) {
+      AssessmentOutcome.successful => (
+        l10n.f04StatusEarlyAnswer,
+        FwStatusTone.done,
+      ),
+      AssessmentOutcome.uncertain => (
+        l10n.e02ReasonAiUncertain,
+        FwStatusTone.done,
+      ),
+      AssessmentOutcome.unsupported => (
+        l10n.e02ReasonAiUnsupported,
+        FwStatusTone.neutral,
+      ),
+      AssessmentOutcome.failed => (l10n.e02ReasonAiFailed, FwStatusTone.danger),
+      AssessmentOutcome.pending ||
+      AssessmentOutcome.unknown ||
+      null => (l10n.f04StatusCheckingPhoto, FwStatusTone.pending),
+    };
+
+    final reasonText = switch (item.reason) {
+      'farmer_requested' => l10n.e03FarmerRequested,
+      'ai_uncertain' => l10n.e02ReasonAiUncertain,
+      'ai_unsupported' => l10n.e02ReasonAiUnsupported,
+      'ai_failed' => l10n.e02ReasonAiFailed,
+      _ => l10n.e03ReasonUnknown,
+    };
+
+    final aiHeadline = switch (assessment?.outcome) {
+      AssessmentOutcome.successful ||
+      AssessmentOutcome.uncertain => assessment?.label ?? pillLabel,
+      AssessmentOutcome.unsupported => l10n.f04AiUnsupported,
+      AssessmentOutcome.failed => l10n.f04AiFailedTitle,
+      AssessmentOutcome.pending => l10n.f04StatusCheckingPhoto,
+      AssessmentOutcome.unknown || null => l10n.e03NoAssessment,
+    };
+
+    return Scaffold(
+      backgroundColor: FwColors.mist,
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 204 + topInset,
+              child: ClipRect(
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CasePhotoImage.byId(
+                      caseId: item.caseId,
+                      photoId: item.photoId,
+                      fit: BoxFit.cover,
+                      cacheWidth: 1024,
+                    ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      top: 0,
+                      height: topInset + 84,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              FwColors.forest.withValues(alpha: 0.72),
+                              FwColors.forest.withValues(alpha: 0.42),
+                              Colors.transparent,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        FwSpacing.s3,
+                        topInset + FwSpacing.s3,
+                        FwSpacing.s3,
+                        FwSpacing.s8,
+                      ),
+                      child: Align(
+                        alignment: Alignment.topCenter,
+                        child: Row(
+                          children: [
+                            IconButton(
+                              tooltip: l10n.back,
+                              onPressed: () => _goBack(context),
+                              style: IconButton.styleFrom(
+                                backgroundColor: FwColors.forest.withValues(
+                                  alpha: 0.65,
+                                ),
+                                foregroundColor: FwColors.surface,
+                              ),
+                              icon: const Icon(Icons.arrow_back),
+                            ),
+                            Expanded(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    '${item.cropName} ${item.shortRef}',
+                                    style: textTheme.titleMedium?.copyWith(
+                                      color: FwColors.surface,
+                                      shadows: const [
+                                        Shadow(
+                                          blurRadius: 6,
+                                          color: FwColors.photoScrim,
+                                          offset: Offset(0, 1),
+                                        ),
+                                      ],
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  Text(
+                                    '${l10n.e02ReferredLabel} $referredTime, $woredaName',
+                                    style: textTheme.bodySmall?.copyWith(
+                                      color: FwColors.mist,
+                                      shadows: const [
+                                        Shadow(
+                                          blurRadius: 6,
+                                          color: FwColors.photoScrim,
+                                          offset: Offset(0, 1),
+                                        ),
+                                      ],
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: FwSpacing.touchTarget),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      height: 24,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: FwColors.mist,
+                          borderRadius: FwRadius.sheetTop,
+                        ),
+                      ),
                     ),
                   ],
                 ),
               ),
-              FwTextField(
-                fieldKey: ReferralReplyScreen.messageKey,
-                label: l10n.e03MessageLabel,
-                controller: _message,
-                enabled: !_submitting,
-                helper: _messageError == null ? null : l10n.e03MessageRequired,
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                FwSpacing.page,
+                FwSpacing.s1,
+                FwSpacing.page,
+                FwSpacing.s8,
               ),
-              const SizedBox(height: FwSpacing.s4),
-              FilledButton(
-                key: ReferralReplyScreen.submitKey,
-                onPressed: _submitting ? null : _submit,
-                child: Text(_submitting ? l10n.e03Sending : l10n.e03Send),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: FwColors.surface,
+                      borderRadius: FwRadius.cardAll,
+                      border: Border.all(color: FwColors.line),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(FwSpacing.page),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  l10n.e03PreliminaryOutcome,
+                                  style: textTheme.labelSmall?.copyWith(
+                                    color: FwColors.inkSoft,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: FwSpacing.s2),
+                              FwStatusPill(label: pillLabel, tone: pillTone),
+                            ],
+                          ),
+                          const SizedBox(height: FwSpacing.s2),
+                          Text(aiHeadline, style: textTheme.titleMedium),
+                          if (assessment?.confidence case final conf?) ...[
+                            const SizedBox(height: FwSpacing.s1),
+                            Text(
+                              l10n.f04ConfidenceLabel((conf * 100).round()),
+                              style: textTheme.bodySmall,
+                            ),
+                          ],
+                          const SizedBox(height: FwSpacing.s2),
+                          Text(
+                            l10n.e03ReferralSummaryLine(
+                              reasonText,
+                              item.symptoms,
+                            ),
+                            style: textTheme.bodySmall?.copyWith(
+                              color: FwColors.inkMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: FwSpacing.s3),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: FwColors.surface,
+                      borderRadius: FwRadius.cardAll,
+                      border: Border.all(color: FwColors.line),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(FwSpacing.page),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            l10n.e03ReplyToFarmer,
+                            style: textTheme.titleMedium,
+                          ),
+                          if (_submitFailure case final failure?) ...[
+                            const SizedBox(height: FwSpacing.s3),
+                            FwMessageBanner(
+                              message: failure.kind == FailureKind.conflict
+                                  ? l10n.e03SendConflict
+                                  : l10n.e03SendError,
+                            ),
+                          ],
+                          const SizedBox(height: FwSpacing.s3),
+                          Text(
+                            l10n.e03ResponseType,
+                            style: textTheme.labelMedium,
+                          ),
+                          const SizedBox(height: FwSpacing.s2 - 2),
+                          Material(
+                            color: FwColors.surface,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: FwRadius.controlAll,
+                              side: BorderSide(color: FwColors.line),
+                            ),
+                            clipBehavior: Clip.antiAlias,
+                            child: InkWell(
+                              key: ReferralReplyScreen.responseTypeKey,
+                              onTap: _submitting
+                                  ? null
+                                  : () => _pickResponseType(l10n),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: FwSpacing.s3,
+                                ),
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    minHeight: 52,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          _actionLabel(_action, l10n),
+                                          style: textTheme.bodyMedium?.copyWith(
+                                            color: FwColors.forest,
+                                          ),
+                                        ),
+                                      ),
+                                      const Icon(
+                                        Icons.keyboard_arrow_down,
+                                        color: FwColors.inkSoft,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: FwSpacing.s3),
+                          FwTextField(
+                            fieldKey: ReferralReplyScreen.messageKey,
+                            label: l10n.e03MessageLabel,
+                            hint: l10n.e03MessageHint,
+                            controller: _message,
+                            enabled: !_submitting,
+                            minLines: 3,
+                            maxLines: 5,
+                            keyboardType: TextInputType.multiline,
+                            helper: _messageError == null
+                                ? l10n.e03MessageHelper
+                                : null,
+                            errorText: _messageError == null
+                                ? null
+                                : l10n.e03MessageRequired,
+                            onChanged: (_) {
+                              if (_messageError != null) {
+                                setState(() => _messageError = null);
+                              }
+                            },
+                          ),
+                          const SizedBox(height: FwSpacing.s4),
+                          FilledButton(
+                            key: ReferralReplyScreen.submitKey,
+                            onPressed: _submitting ? null : _submit,
+                            child: Text(
+                              _submitting ? l10n.e03Sending : l10n.e03Send,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ] else ...[
-              Text(l10n.e03Sent, style: Theme.of(context).textTheme.titleSmall),
-              const SizedBox(height: FwSpacing.s2),
-              if ((_sent?.message ?? item.workerReply?.message)
-                  case final message?)
-                Text(message),
-            ],
-          ],
-        ),
+            ),
+          ),
+        ],
       ),
     );
   }

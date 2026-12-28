@@ -12,6 +12,7 @@ class FwTextField extends StatefulWidget {
     required this.controller,
     this.hint,
     this.helper,
+    this.errorText,
     this.onChanged,
     this.keyboardType,
     this.textInputAction,
@@ -20,6 +21,8 @@ class FwTextField extends StatefulWidget {
     this.onSubmitted,
     this.enabled = true,
     this.obscurable = false,
+    this.minLines,
+    this.maxLines = 1,
     this.showLabel,
     this.hideLabel,
     this.fieldKey,
@@ -30,6 +33,7 @@ class FwTextField extends StatefulWidget {
 
   /// Helper text under the field (replaced by the error when there is one).
   final String? helper;
+  final String? errorText;
   final ValueChanged<String>? onChanged;
   final TextEditingController controller;
   final TextInputType? keyboardType;
@@ -39,6 +43,8 @@ class FwTextField extends StatefulWidget {
   final ValueChanged<String>? onSubmitted;
   final bool enabled;
   final bool obscurable;
+  final int? minLines;
+  final int? maxLines;
   final String? showLabel;
   final String? hideLabel;
   final Key? fieldKey;
@@ -66,6 +72,8 @@ class _FwTextFieldState extends State<FwTextField> {
           textInputAction: widget.textInputAction,
           autofillHints: widget.autofillHints,
           obscureText: _obscured,
+          minLines: widget.obscurable ? 1 : widget.minLines,
+          maxLines: widget.obscurable ? 1 : widget.maxLines,
           enableSuggestions: !widget.obscurable,
           autocorrect: !widget.obscurable,
           validator: widget.validator,
@@ -75,6 +83,7 @@ class _FwTextFieldState extends State<FwTextField> {
           decoration: InputDecoration(
             hintText: widget.hint,
             helperText: widget.helper,
+            errorText: widget.errorText,
             helperMaxLines: 2,
             errorMaxLines: 3,
             semanticCounterText: widget.label,

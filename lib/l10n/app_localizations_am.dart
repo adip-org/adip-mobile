@@ -1033,4 +1033,123 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get langOromoSub => 'አፋን ኦሮሞ';
+
+  @override
+  String get navReview => 'ግምገማ';
+
+  @override
+  String e01AssignedArea(String area) {
+    return 'የተመደበ አካባቢ፦ $area';
+  }
+
+  @override
+  String get e01WaitingForYou => 'እርስዎን በመጠባበቅ ላይ';
+
+  @override
+  String get e01ThisPeriod => 'በዚህ ጊዜ';
+
+  @override
+  String get e01AnsweredCases => 'የተመለሱ ጉዳዮች';
+
+  @override
+  String get e01ReviewCases => 'ጉዳዮችን ገምግም';
+
+  @override
+  String get e01LatestPending => 'የቅርብ ጊዜ በመጠባበቅ ላይ';
+
+  @override
+  String get e01NoPendingCases => 'ግምገማ የሚጠብቅ ጉዳይ የለም።';
+
+  @override
+  String get e01OpenReportsLink => 'ሪፖርቶችን ክፈት';
+
+  @override
+  String get e02Heading => 'ጉዳዮችን ገምግም';
+
+  @override
+  String get e02PendingReview => 'ግምገማ በመጠባበቅ ላይ';
+
+  @override
+  String get e02ReferredLabel => 'የተመራ';
+
+  @override
+  String get e02ReasonLabel => 'ምክንያት';
+
+  @override
+  String get e02ReasonAiUncertain => 'AI እርግጠኛ አይደለም';
+
+  @override
+  String get e02ReasonAiUnsupported => 'AI አይደግፍም';
+
+  @override
+  String get e02ReasonAiFailed => 'AI አይገኝም';
+
+  @override
+  String get e02ReasonFarmerRequested => 'ገበሬው ጠይቋል';
+
+  @override
+  String get e02EmptyPendingTitle => 'ግምገማ የሚጠብቅ ጉዳይ የለም።';
+
+  @override
+  String get e02EmptyPendingBody => 'ከወረዳዎ የሚመጡ አዳዲስ የተመሩ ጉዳዮች እዚህ ይታያሉ።';
+
+  @override
+  String get e02EmptyAnsweredTitle => 'እስካሁን የተመለሰ ጉዳይ የለም';
+
+  @override
+  String get e02EmptyAnsweredBody => 'መልስ የሰጡባቸው ጉዳዮች እዚህ ይታያሉ።';
+
+  @override
+  String get e03PreliminaryOutcome => 'ቀዳሚ የAI ውጤት';
+
+  @override
+  String get e03ReplyToFarmer => 'ለገበሬው መልስ ይስጡ';
+
+  @override
+  String get e03ResponseType => 'የመልስ አይነት';
+
+  @override
+  String get e03ChooseResponseType => 'የመልስ አይነት ይምረጡ';
+
+  @override
+  String get e03MessageHint => 'መልስዎን ይጻፉ';
+
+  @override
+  String get e03MessageHelper => 'ቀጣዩን እርምጃ በግልጽ ቋንቋ ያብራሩ።';
+
+  @override
+  String e03ReferralSummaryLine(String reason, String symptoms) {
+    return 'የተመራበት ምክንያት፦ $reason። ገበሬው ያለው፦ $symptoms';
+  }
+
+  @override
+  String get e03SentHeading => 'መልስ ተልኳል።';
+
+  @override
+  String get e03SentSubtitle => 'ገበሬው በመተግበሪያው ውስጥ ያየዋል።';
+
+  @override
+  String get e03YourReply => 'የእርስዎ መልስ';
+
+  @override
+  String e03SentMeta(String action, String timestamp) {
+    return '$action፣ ተልኳል $timestamp';
+  }
+
+  @override
+  String get e03BackToQueue => 'ወደ ወረፋው ተመለስ';
+
+  @override
+  String get e03ViewDashboard => 'ዳሽቦርድ ይመልከቱ';
+
+  @override
+  String get e03ReviewCaseSubtitle => 'ጉዳዩን ገምግም';
+
+  @override
+  String get e04WaitingShort => 'በመጠባበቅ ላይ';
+
+  @override
+  String e04StatusPill(String status) {
+    return 'ሁኔታ፦ $status';
+  }
 }

@@ -1081,4 +1081,126 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get langOromoSub => 'Afaan Oromoo';
+
+  @override
+  String get navReview => 'Gamaaggama';
+
+  @override
+  String e01AssignedArea(String area) {
+    return 'Naannoo ramadame: $area';
+  }
+
+  @override
+  String get e01WaitingForYou => 'Isin eegaa jira';
+
+  @override
+  String get e01ThisPeriod => 'Yeroo kana';
+
+  @override
+  String get e01AnsweredCases => 'Dhimmoota deebii argatan';
+
+  @override
+  String get e01ReviewCases => 'Dhimmoota gamaaggami';
+
+  @override
+  String get e01LatestPending => 'Kan dhihoo eegaa jiran';
+
+  @override
+  String get e01NoPendingCases => 'Dhimmi gamaaggama eeggatu hin jiru.';
+
+  @override
+  String get e01OpenReportsLink => 'Gabaasaalee bani';
+
+  @override
+  String get e02Heading => 'Dhimmoota gamaaggami';
+
+  @override
+  String get e02PendingReview => 'Gamaaggama eegaa jira';
+
+  @override
+  String get e02ReferredLabel => 'Ergame';
+
+  @override
+  String get e02ReasonLabel => 'Sababa';
+
+  @override
+  String get e02ReasonAiUncertain => 'AI mirkanaa\'aa miti';
+
+  @override
+  String get e02ReasonAiUnsupported => 'AI hin deeggaru';
+
+  @override
+  String get e02ReasonAiFailed => 'AI hin argamu';
+
+  @override
+  String get e02ReasonFarmerRequested => 'Qonnaan bulaan gaafate';
+
+  @override
+  String get e02EmptyPendingTitle => 'Dhimmi gamaaggama eeggatu hin jiru.';
+
+  @override
+  String get e02EmptyPendingBody =>
+      'Dhimmootni haaraan aanaa keessan irraa ergaman asitti mul\'atu.';
+
+  @override
+  String get e02EmptyAnsweredTitle => 'Dhimmootni deebii argatan hin jiran';
+
+  @override
+  String get e02EmptyAnsweredBody =>
+      'Dhimmootni isin deebistan asitti mul\'atu.';
+
+  @override
+  String get e03PreliminaryOutcome => 'Bu\'aa AI duraa';
+
+  @override
+  String get e03ReplyToFarmer => 'Qonnaan bulaaf deebisi';
+
+  @override
+  String get e03ResponseType => 'Gosa deebii';
+
+  @override
+  String get e03ChooseResponseType => 'Gosa deebii filadhu';
+
+  @override
+  String get e03MessageHint => 'Deebii keessan barreessaa';
+
+  @override
+  String get e03MessageHelper =>
+      'Tarkaanfii itti aanu afaan salphaadhaan ibsaa.';
+
+  @override
+  String e03ReferralSummaryLine(String reason, String symptoms) {
+    return 'Sababa ergameef: $reason. Qonnaan bulaan jedhe: $symptoms';
+  }
+
+  @override
+  String get e03SentHeading => 'Deebiin ergameera.';
+
+  @override
+  String get e03SentSubtitle => 'Qonnaan bulaan appii keessatti ni arga.';
+
+  @override
+  String get e03YourReply => 'Deebii keessan';
+
+  @override
+  String e03SentMeta(String action, String timestamp) {
+    return '$action, ergame $timestamp';
+  }
+
+  @override
+  String get e03BackToQueue => 'Gara tarreeffaamaatti deebi\'i';
+
+  @override
+  String get e03ViewDashboard => 'Daashboordii ilaali';
+
+  @override
+  String get e03ReviewCaseSubtitle => 'Dhimma gamaaggami';
+
+  @override
+  String get e04WaitingShort => 'Eegaa jira';
+
+  @override
+  String e04StatusPill(String status) {
+    return 'Haala: $status';
+  }
 }

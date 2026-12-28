@@ -15,22 +15,25 @@ void main() {
       expect(filter.isValid, isTrue);
     });
 
-    test('converts inclusive EAT calendar dates to UTC half-open [from, to)', () {
-      final filter = ReportFilter(
-        fromDay: DateTime.utc(2026, 12, 9),
-        toDay: DateTime.utc(2026, 12, 9),
-        status: ReportStatusFilter.referred,
-      );
+    test(
+      'converts inclusive EAT calendar dates to UTC half-open [from, to)',
+      () {
+        final filter = ReportFilter(
+          fromDay: DateTime.utc(2026, 12, 9),
+          toDay: DateTime.utc(2026, 12, 9),
+          status: ReportStatusFilter.referred,
+        );
 
-      expect(filter.fromUtcStart, DateTime.utc(2026, 12, 8, 21));
-      expect(filter.toUtcExclusiveEnd, DateTime.utc(2026, 12, 9, 21));
-      expect(filter.toQueryParameters(limit: 20), {
-        'from': '2026-12-08T21:00:00.000Z',
-        'to': '2026-12-09T21:00:00.000Z',
-        'status': 'referred',
-        'limit': 20,
-      });
-    });
+        expect(filter.fromUtcStart, DateTime.utc(2026, 12, 8, 21));
+        expect(filter.toUtcExclusiveEnd, DateTime.utc(2026, 12, 9, 21));
+        expect(filter.toQueryParameters(limit: 20), {
+          'from': '2026-12-08T21:00:00.000Z',
+          'to': '2026-12-09T21:00:00.000Z',
+          'status': 'referred',
+          'limit': 20,
+        });
+      },
+    );
 
     test('flags inverted date range as invalid', () {
       final invalid = ReportFilter(
@@ -76,10 +79,11 @@ void main() {
       ];
 
       final breakdown = buildCropBreakdown(rows);
-      expect(
-        breakdown.map((b) => '${b.cropName}:${b.count}').toList(),
-        ['Maize:2', 'Bean:1', 'Wheat:1'],
-      );
+      expect(breakdown.map((b) => '${b.cropName}:${b.count}').toList(), [
+        'Maize:2',
+        'Bean:1',
+        'Wheat:1',
+      ]);
     });
   });
 

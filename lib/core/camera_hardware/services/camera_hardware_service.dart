@@ -12,7 +12,7 @@ import '../providers/camera_provider_factory.dart';
 /// Consumes an injected [CameraProvider] without knowing platform specifics.
 class CameraHardwareService {
   CameraHardwareService({CameraProvider? provider})
-      : _provider = provider ?? CameraProviderFactory.create();
+    : _provider = provider ?? CameraProviderFactory.create();
 
   final CameraProvider _provider;
   List<CameraDevice> _cameras = const [];
@@ -58,8 +58,9 @@ class CameraHardwareService {
   Future<void> switchToNextCamera() async {
     if (_cameras.length <= 1) return;
     final current = _provider.activeCamera;
-    final currentIndex =
-        current == null ? -1 : _cameras.indexWhere((c) => c.id == current.id);
+    final currentIndex = current == null
+        ? -1
+        : _cameras.indexWhere((c) => c.id == current.id);
     final nextIndex = (currentIndex + 1) % _cameras.length;
     await _provider.switchCamera(_cameras[nextIndex]);
   }

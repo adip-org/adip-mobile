@@ -70,10 +70,7 @@ class CropImageOptimizer {
             input.bytes.length <= PhotoSelection.maxBytes) {
           return input;
         }
-        final baseName = input.fileName.replaceFirst(
-          RegExp(r'\.[^.]+$'),
-          '',
-        );
+        final baseName = input.fileName.replaceFirst(RegExp(r'\.[^.]+$'), '');
         return PhotoSelection(
           bytes: encoded,
           fileName: '${baseName.isEmpty ? 'crop_photo' : baseName}.png',

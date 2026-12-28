@@ -16,7 +16,7 @@ import '../models/captured_image.dart';
 /// through [CameraPlatform.instance].
 class WindowsCameraProvider implements CameraProvider {
   WindowsCameraProvider({CameraPlatform? plugin})
-      : _plugin = plugin ?? CameraPlatform.instance;
+    : _plugin = plugin ?? CameraPlatform.instance;
 
   final CameraPlatform _plugin;
   final _statusController = StreamController<CameraStatus>.broadcast();
@@ -124,7 +124,8 @@ class WindowsCameraProvider implements CameraProvider {
       rethrow;
     } on PlatformException catch (e) {
       _setStatus(CameraStatus.error);
-      final denied = e.code.toLowerCase().contains('denied') ||
+      final denied =
+          e.code.toLowerCase().contains('denied') ||
           e.code.toLowerCase().contains('permission');
       throw CameraHardwareException(
         denied
@@ -206,7 +207,8 @@ class WindowsCameraProvider implements CameraProvider {
 
   Future<CapturedImage?> _capturePreviewFrame() async {
     final boundary =
-        _previewKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+        _previewKey.currentContext?.findRenderObject()
+            as RenderRepaintBoundary?;
     if (boundary == null) return null;
     final maxEdge = boundary.size.longestSide;
     final ratio = maxEdge > 1600 ? 1600 / maxEdge : 1.0;
@@ -231,10 +233,7 @@ class WindowsCameraProvider implements CameraProvider {
     if (id == null || _status == CameraStatus.uninitialized) {
       return const Center(child: CircularProgressIndicator());
     }
-    return RepaintBoundary(
-      key: _previewKey,
-      child: _plugin.buildPreview(id),
-    );
+    return RepaintBoundary(key: _previewKey, child: _plugin.buildPreview(id));
   }
 
   @override

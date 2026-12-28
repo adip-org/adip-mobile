@@ -50,7 +50,7 @@ class ReportFilterController extends Notifier<ReportFilter> {
   }
 }
 
-/// Independent 30-day summary feed for E01 Expert Home integration readiness.
+/// Summary feed for E01 Expert Home, synced with the active [reportFilterProvider].
 final expertHomeSummaryProvider = FutureProvider<ReportSummary>((ref) async {
   if (ref.watch(activeUserProvider)?.role != UserRole.extensionWorker) {
     return const ReportSummary(
@@ -60,7 +60,7 @@ final expertHomeSummaryProvider = FutureProvider<ReportSummary>((ref) async {
     );
   }
   final repo = ref.watch(reportRepositoryProvider);
-  final filter = ReportFilter.defaultLast30Days(ref.watch(clockProvider)());
+  final filter = ref.watch(reportFilterProvider);
   return repo.getSummary(filter);
 });
 

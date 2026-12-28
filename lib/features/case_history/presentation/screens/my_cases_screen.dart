@@ -7,14 +7,16 @@ import '../../../../app/theme/fw_colors.dart';
 import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/widgets/fw_case_card.dart';
+import '../../../../core/widgets/fw_centered_empty_state.dart';
 import '../../../../core/widgets/fw_farmer_bottom_nav.dart';
+import '../../../../core/widgets/fw_logo_mark.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../auth/presentation/providers/session_provider.dart';
 import '../../../crop_reporting/data/models/crop_models.dart';
 import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
 import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
+import '../../../farmer_dashboard/presentation/widgets/farmer_sign_out.dart';
 import '../../../notifications/presentation/providers/unread_badge_provider.dart';
 
 enum _CaseFilter { all, waiting, answered }
@@ -44,22 +46,23 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
         centerTitle: true,
         title: Text(l10n.f03Title),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: FwSpacing.s2),
-            child: IconButton(
-              tooltip: l10n.f01NewCropReport,
-              onPressed: () => context.push(Routes.newCase),
-              style: IconButton.styleFrom(
-                backgroundColor: FwColors.surface,
-                side: const BorderSide(color: FwColors.line),
-                minimumSize: const Size(
-                  FwSpacing.touchTarget,
-                  FwSpacing.touchTarget,
+          if ((casesAsync.asData?.value.length ?? 0) > 0)
+            Padding(
+              padding: const EdgeInsets.only(right: FwSpacing.s2),
+              child: IconButton(
+                tooltip: l10n.f01NewCropReport,
+                onPressed: () => context.push(Routes.newCase),
+                style: IconButton.styleFrom(
+                  backgroundColor: FwColors.surface,
+                  side: const BorderSide(color: FwColors.line),
+                  minimumSize: const Size(
+                    FwSpacing.touchTarget,
+                    FwSpacing.touchTarget,
+                  ),
                 ),
+                icon: const Icon(Icons.add, color: FwColors.forest),
               ),
-              icon: const Icon(Icons.add, color: FwColors.forest),
             ),
-          ),
         ],
       ),
       body: RefreshIndicator(
@@ -93,16 +96,27 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
           ),
           data: (cases) {
             if (cases.isEmpty) {
-              return ListView(
-                padding: const EdgeInsets.all(FwSpacing.page),
-                children: [
-                  FwStateCard(
-                    title: l10n.f01EmptyTitle,
-                    body: l10n.f01EmptyBody,
-                    actionLabel: l10n.f01NewCropReport,
-                    onAction: () => context.push(Routes.newCase),
+              return LayoutBuilder(
+                builder: (context, constraints) => SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.only(bottom: 96),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: (constraints.maxHeight - 96).clamp(
+                        0.0,
+                        double.infinity,
+                      ),
+                    ),
+                    child: FwCenteredEmptyState(
+                      icon: const FwLogoMark(size: 44, color: FwColors.field),
+                      title: l10n.f01EmptyTitle,
+                      body: l10n.f01EmptyBody,
+                      actionLabel: l10n.f01NewCropReport,
+                      actionIcon: Icons.photo_camera_outlined,
+                      onAction: () => context.push(Routes.newCase),
+                    ),
                   ),
-                ],
+                ),
               );
             }
 
@@ -118,7 +132,7 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
                 FwSpacing.page,
                 FwSpacing.s2,
                 FwSpacing.page,
-                FwSpacing.s6,
+                104,
               ),
               children: [
                 Wrap(
@@ -168,28 +182,7 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
         onCasesTap: () {},
         onNewReportTap: () => context.push(Routes.newCase),
         onAlertsTap: () => context.go(Routes.notifications),
-        onAccountTap: () async {
-          final confirmed = await showDialog<bool>(
-            context: context,
-            builder: (context) => AlertDialog(
-              title: Text(l10n.signOutDialogTitle),
-              content: Text(l10n.signOutDialogBody),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context, false),
-                  child: Text(l10n.cancel),
-                ),
-                FilledButton(
-                  onPressed: () => Navigator.pop(context, true),
-                  child: Text(l10n.signOut),
-                ),
-              ],
-            ),
-          );
-          if (confirmed == true) {
-            await ref.read(sessionProvider.notifier).signOut();
-          }
-        },
+        onAccountTap: () => showFarmerSignOutDialog(context, ref),
       ),
     );
   }

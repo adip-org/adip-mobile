@@ -27,7 +27,9 @@ class FwStateCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final bg = isDanger ? FwColors.dangerTint : FwColors.surface;
-    final border = isDanger ? FwColors.danger.withValues(alpha: 0.25) : FwColors.line;
+    final border = isDanger
+        ? FwColors.danger.withValues(alpha: 0.25)
+        : FwColors.line;
     final titleColor = isDanger ? FwColors.danger : FwColors.forest;
 
     return DecoratedBox(
@@ -59,10 +61,7 @@ class FwStateCard extends StatelessWidget {
             Text(body, style: textTheme.bodyMedium),
             if (actionLabel != null && onAction != null) ...[
               const SizedBox(height: FwSpacing.s3),
-              OutlinedButton(
-                onPressed: onAction,
-                child: Text(actionLabel!),
-              ),
+              OutlinedButton(onPressed: onAction, child: Text(actionLabel!)),
             ],
           ],
         ),

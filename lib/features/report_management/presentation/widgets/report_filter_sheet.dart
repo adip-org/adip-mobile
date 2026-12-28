@@ -245,7 +245,9 @@ class _DateFieldTile extends StatelessWidget {
                   child: Text(
                     value,
                     overflow: TextOverflow.ellipsis,
-                    style: textTheme.bodyMedium?.copyWith(color: FwColors.forest),
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: FwColors.forest,
+                    ),
                   ),
                 ),
               ],
