@@ -193,3 +193,9 @@ final areasProvider = FutureProvider.autoDispose
       (ref, parentId) =>
           ref.watch(authRepositoryProvider).listAreas(parentId: parentId),
     );
+
+/// Private data providers rebuild when sign-in, sign-out or expiry changes the account.
+final activeUserProvider = Provider<AuthUser?>((ref) {
+  final session = ref.watch(sessionProvider);
+  return session is Authenticated ? session.user : null;
+});

@@ -1,3 +1,5 @@
+import 'package:adip_mobile/features/auth/presentation/providers/session_provider.dart';
+import '../../helpers/fake_auth.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -38,7 +40,8 @@ class _TestCropRepository implements CropRepository {
   );
 
   @override
-  Future<Uint8List> fetchPhotoBytes(String caseId, String photoId) async => _png;
+  Future<Uint8List> fetchPhotoBytes(String caseId, String photoId) async =>
+      _png;
 
   @override
   Future<CropCase> getCase(String caseId) async => onGetCase != null
@@ -66,8 +69,10 @@ class _TestCropRepository implements CropRepository {
       cases.firstWhere((c) => c.id == caseId);
 
   @override
-  Future<CropCase> createCase(CaseInput input, {String? idempotencyKey}) async =>
-      onCreateCase != null ? onCreateCase!(input) : cases.first;
+  Future<CropCase> createCase(
+    CaseInput input, {
+    String? idempotencyKey,
+  }) async => onCreateCase != null ? onCreateCase!(input) : cases.first;
 
   @override
   Future<CropCase> updateCase(String caseId, CaseInput input) async =>
@@ -83,7 +88,10 @@ class _TestCropRepository implements CropRepository {
 
 Widget _wrap(Widget child, {required CropRepository repo}) {
   return ProviderScope(
-    overrides: [cropRepositoryProvider.overrideWithValue(repo)],
+    overrides: [
+      activeUserProvider.overrideWithValue(farmerA),
+      cropRepositoryProvider.overrideWithValue(repo),
+    ],
     child: MaterialApp(
       theme: FwTheme.light(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -338,13 +346,15 @@ void main() {
         tester.element(find.byType(NewReportScreen)),
       );
       container.read(newReportProvider.notifier).setCrop(maizeId);
-      container.read(newReportProvider.notifier).setPhoto(
-        PhotoSelection(
-          bytes: _TestCropRepository._png,
-          fileName: 'leaf.png',
-          mimeType: 'image/png',
-        ),
-      );
+      container
+          .read(newReportProvider.notifier)
+          .setPhoto(
+            PhotoSelection(
+              bytes: _TestCropRepository._png,
+              fileName: 'leaf.png',
+              mimeType: 'image/png',
+            ),
+          );
       await tester.pump();
 
       final saved = await container.read(newReportProvider.notifier).submit();

@@ -1,3 +1,5 @@
+import 'package:adip_mobile/features/auth/presentation/providers/session_provider.dart';
+import '../../../../helpers/fake_auth.dart';
 import 'package:adip_mobile/core/network/app_failure.dart';
 import 'package:adip_mobile/features/expert_review/data/repositories/fake_referral_repository.dart';
 import 'package:adip_mobile/features/expert_review/presentation/providers/referral_queue_provider.dart';
@@ -14,7 +16,10 @@ void main() {
   ) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [referralRepositoryProvider.overrideWithValue(repo)],
+        overrides: [
+          activeUserProvider.overrideWithValue(expertA),
+          referralRepositoryProvider.overrideWithValue(repo),
+        ],
         child: const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

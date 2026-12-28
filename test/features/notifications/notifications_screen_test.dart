@@ -1,6 +1,7 @@
 import 'package:adip_mobile/app/router.dart';
 import 'package:adip_mobile/app/theme/fw_theme.dart';
 import 'package:adip_mobile/core/network/app_failure.dart';
+import 'package:adip_mobile/features/auth/presentation/providers/session_provider.dart';
 import 'package:adip_mobile/features/notifications/data/repositories/fake_notification_repository.dart';
 import 'package:adip_mobile/features/notifications/data/repositories/notification_repository.dart';
 import 'package:adip_mobile/features/notifications/presentation/providers/notification_providers.dart';
@@ -10,6 +11,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../helpers/fake_auth.dart';
 
 Widget _wrap(NotificationRepository repo) {
   final router = GoRouter(
@@ -28,7 +31,10 @@ Widget _wrap(NotificationRepository repo) {
     ],
   );
   return ProviderScope(
-    overrides: [notificationRepositoryProvider.overrideWithValue(repo)],
+    overrides: [
+      activeUserProvider.overrideWithValue(farmerA),
+      notificationRepositoryProvider.overrideWithValue(repo),
+    ],
     child: MaterialApp.router(
       theme: FwTheme.light(),
       localizationsDelegates: AppLocalizations.localizationsDelegates,

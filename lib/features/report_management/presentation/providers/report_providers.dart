@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/network/dio_factory.dart';
+import '../../../auth/data/models/auth_models.dart';
 import '../../../auth/presentation/providers/session_provider.dart';
 import '../../data/models/report_models.dart';
 import '../../data/platform/android_report_file_sharer.dart';
@@ -11,6 +12,7 @@ import '../../data/repositories/http_report_repository.dart';
 import '../../data/repositories/report_repository.dart';
 
 final reportRepositoryProvider = Provider<ReportRepository>((ref) {
+  ref.watch(activeUserProvider);
   final config = ref.watch(appConfigProvider);
   return config.useMocks
       ? FakeReportRepository(now: ref.watch(clockProvider))
@@ -30,15 +32,12 @@ class ReportFilterController extends Notifier<ReportFilter> {
   @override
   ReportFilter build() {
     final clock = ref.watch(clockProvider);
-    ref.listen<String?>(
-      sessionProvider.select((s) => s is Authenticated ? s.user.id : null),
-      (prev, next) {
-        if (prev != null && prev != next) {
-          ref.read(reportFileSharerProvider).clearCachedReports().ignore();
-          state = ReportFilter.defaultLast30Days(clock());
-        }
-      },
-    );
+    ref.listen<AuthUser?>(activeUserProvider, (prev, next) {
+      if (prev?.id != next?.id) {
+        ref.read(reportFileSharerProvider).clearCachedReports().ignore();
+        state = ReportFilter.defaultLast30Days(clock());
+      }
+    });
     return ReportFilter.defaultLast30Days(clock());
   }
 
@@ -53,6 +52,13 @@ class ReportFilterController extends Notifier<ReportFilter> {
 
 /// Independent 30-day summary feed for E01 Expert Home integration readiness.
 final expertHomeSummaryProvider = FutureProvider<ReportSummary>((ref) async {
+  if (ref.watch(activeUserProvider)?.role != UserRole.extensionWorker) {
+    return const ReportSummary(
+      pending: 0,
+      answered: 0,
+      averageReplySeconds: null,
+    );
+  }
   final repo = ref.watch(reportRepositoryProvider);
   final filter = ReportFilter.defaultLast30Days(ref.watch(clockProvider)());
   return repo.getSummary(filter);
@@ -109,9 +115,23 @@ class ReportDashboardController extends AsyncNotifier<ReportDashboardData> {
 
   @override
   Future<ReportDashboardData> build() async {
+    final user = ref.watch(activeUserProvider);
     final filter = ref.watch(reportFilterProvider);
     final repo = ref.watch(reportRepositoryProvider);
     final gen = ++_generation;
+    if (user?.role != UserRole.extensionWorker) {
+      return ReportDashboardData(
+        filter: filter,
+        summary: const ReportSummary(
+          pending: 0,
+          answered: 0,
+          averageReplySeconds: null,
+        ),
+        rows: const [],
+        nextCursor: null,
+        cropBreakdown: const [],
+      );
+    }
     return _fetch(repo, filter, gen);
   }
 
@@ -135,13 +155,16 @@ class ReportDashboardController extends AsyncNotifier<ReportDashboardData> {
     final summary = results[0] as ReportSummary;
     final page = results[1] as ReportRowPage;
     if (gen != _generation) {
-      final latestFilter = ref.read(reportFilterProvider);
       return ReportDashboardData(
-        filter: latestFilter,
-        summary: summary,
-        rows: page.items,
-        nextCursor: page.nextCursor,
-        cropBreakdown: buildCropBreakdown(page.items),
+        filter: filter,
+        summary: const ReportSummary(
+          pending: 0,
+          answered: 0,
+          averageReplySeconds: null,
+        ),
+        rows: const [],
+        nextCursor: null,
+        cropBreakdown: const [],
       );
     }
 
@@ -242,10 +265,15 @@ final reportExportProvider =
 
 class ReportExportController extends Notifier<ReportExportState> {
   @override
-  ReportExportState build() => const ReportExportState();
+  ReportExportState build() {
+    ref.watch(activeUserProvider);
+    return const ReportExportState();
+  }
 
   Future<ReportExportFile?> downloadExport(ReportFilter filter) async {
     if (state.isExporting || !filter.isValid) return null;
+    final activeRef = ref;
+    final userId = ref.read(activeUserProvider)?.id;
     state = state.copyWith(
       isExporting: true,
       clearFailure: true,
@@ -253,9 +281,15 @@ class ReportExportController extends Notifier<ReportExportState> {
     );
     try {
       final file = await ref.read(reportRepositoryProvider).exportExcel(filter);
+      if (!activeRef.mounted || ref.read(activeUserProvider)?.id != userId) {
+        return null;
+      }
       state = state.copyWith(isExporting: false, lastFile: file);
       return file;
     } on AppFailure catch (f) {
+      if (!activeRef.mounted || ref.read(activeUserProvider)?.id != userId) {
+        return null;
+      }
       state = state.copyWith(isExporting: false, failure: f);
       return null;
     }
@@ -263,12 +297,20 @@ class ReportExportController extends Notifier<ReportExportState> {
 
   Future<String?> shareExport(ReportExportFile file) async {
     if (state.isSharing) return null;
+    final activeRef = ref;
+    final userId = ref.read(activeUserProvider)?.id;
     state = state.copyWith(isSharing: true, clearFailure: true);
     try {
       final path = await ref.read(reportFileSharerProvider).saveAndShare(file);
+      if (!activeRef.mounted || ref.read(activeUserProvider)?.id != userId) {
+        return null;
+      }
       state = state.copyWith(isSharing: false, savedPath: path);
       return path;
     } on AppFailure catch (f) {
+      if (!activeRef.mounted || ref.read(activeUserProvider)?.id != userId) {
+        return null;
+      }
       state = state.copyWith(isSharing: false, failure: f);
       return null;
     }

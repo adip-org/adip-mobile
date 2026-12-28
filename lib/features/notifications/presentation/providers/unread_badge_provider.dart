@@ -14,19 +14,17 @@ class UnreadBadgeController extends Notifier<int> {
 
   @override
   int build() {
-    ref.listen<SessionState>(sessionProvider, (previous, next) {
-      if (next is Authenticated && next.user.role == UserRole.farmer) {
-        refresh(force: true);
-      } else if (next is SignedOut) {
-        clear();
-      }
-    });
-    Future.microtask(() => refresh(force: true));
+    final user = ref.watch(activeUserProvider);
+    _generation++;
+    _lastRefresh = null;
+    if (user?.role == UserRole.farmer) {
+      Future.microtask(() => refresh(force: true));
+    }
     return 0;
   }
 
   void applyCount(int unreadCount) {
-    if (ref.read(sessionProvider) is SignedOut) return;
+    if (ref.read(activeUserProvider)?.role != UserRole.farmer) return;
     state = unreadCount;
   }
 
@@ -37,12 +35,8 @@ class UnreadBadgeController extends Notifier<int> {
   }
 
   Future<void> refresh({bool force = false}) async {
-    final session = ref.read(sessionProvider);
-    if (session is SignedOut) {
-      clear();
-      return;
-    }
-    if (session is Authenticated && session.user.role != UserRole.farmer) {
+    final user = ref.read(activeUserProvider);
+    if (user?.role != UserRole.farmer) {
       clear();
       return;
     }
@@ -55,12 +49,13 @@ class UnreadBadgeController extends Notifier<int> {
     }
 
     final generation = _generation;
+    final userId = user!.id;
     try {
       final page = await ref
           .read(notificationRepositoryProvider)
           .list(limit: 1);
       if (generation != _generation) return;
-      if (ref.read(sessionProvider) is SignedOut) return;
+      if (ref.read(activeUserProvider)?.id != userId) return;
       _lastRefresh = now;
       state = page.unreadCount;
     } on Object {

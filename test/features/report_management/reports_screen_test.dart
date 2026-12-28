@@ -79,6 +79,7 @@ Widget _wrapScreen(
 }) {
   return ProviderScope(
     overrides: [
+      activeUserProvider.overrideWithValue(expertA),
       appConfigProvider.overrideWithValue(testConfig),
       clockProvider.overrideWithValue(() => fixedNow),
       assignedLocationsProvider.overrideWithValue(
@@ -225,6 +226,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          activeUserProvider.overrideWithValue(expertA),
           appConfigProvider.overrideWithValue(testConfig),
           clockProvider.overrideWithValue(() => fixedNow),
           assignedLocationsProvider.overrideWithValue(const AsyncData([])),
