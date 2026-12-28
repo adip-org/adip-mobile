@@ -1203,4 +1203,167 @@ class AppLocalizationsOm extends AppLocalizations {
   String e04StatusPill(String status) {
     return 'Haala: $status';
   }
+
+  @override
+  String get f06Title => 'Herrega';
+
+  @override
+  String get f06RoleFarmer => 'Qonnaan bulaa';
+
+  @override
+  String get e05RoleWorker => 'Ogeessa ekisteenshinii';
+
+  @override
+  String get f06EditProfile => 'Piroofaayilii gulaali';
+
+  @override
+  String get f06SectionProfile => 'Piroofaayilii';
+
+  @override
+  String get f06SectionSettings => 'Qindaa\'ina';
+
+  @override
+  String get f06FullName => 'Maqaa guutuu';
+
+  @override
+  String get f06Phone => 'Lakkoofsa bilbilaa';
+
+  @override
+  String get f06Woreda => 'Aanaa';
+
+  @override
+  String get f06NoWoreda => 'Ammaaf hin ramadamne';
+
+  @override
+  String get e05StaffId => 'Eenyummaa hojjetaa';
+
+  @override
+  String get e05StaffIdMissing => 'Ammaaf hin kennamne';
+
+  @override
+  String get e05AssignedWoreda =>
+      'Aanaa ramadame (waajjira keessaniin kan murtaa\'e)';
+
+  @override
+  String get f06Language => 'Afaan';
+
+  @override
+  String get f06Password => 'Jecha icciitii';
+
+  @override
+  String get f06ChangePassword => 'Jecha icciitii jijjiiri';
+
+  @override
+  String get f06LoadError => 'Herrega keessan fe\'uun hin danda\'amne';
+
+  @override
+  String get f06LoadErrorBody =>
+      'Walqunnamtii mirkaneessaatii irra deebi\'aa yaalaa.';
+
+  @override
+  String get f06Retry => 'Irra deebi\'i';
+
+  @override
+  String get sheetClose => 'Cufi';
+
+  @override
+  String get f07Title => 'Piroofaayilii gulaali';
+
+  @override
+  String get f07NameRequired => 'Maqaa keessan galchaa.';
+
+  @override
+  String get f07PhoneHint => 'Lakkoofsa bilbilaa galchaa';
+
+  @override
+  String get f07WoredaHelper =>
+      'Bakka gabaasni keessan haaraan itti ergamu jijjiira.';
+
+  @override
+  String get f07ChooseRegion => 'Naannoo filadhaa';
+
+  @override
+  String get f07ChooseZone => 'Godina filadhaa';
+
+  @override
+  String get f07ChooseWoreda => 'Aanaa filadhaa';
+
+  @override
+  String get f07Save => 'Jijjiirama olkaa\'i';
+
+  @override
+  String get f07Saved => 'Piroofaayiliin haaromfameera.';
+
+  @override
+  String get f07PhoneTaken =>
+      'Lakkoofsi bilbilaa kun herrega biraatiin fayyadamaa jira.';
+
+  @override
+  String get f07SaveError =>
+      'Jijjiirama keessan olkaa\'uun hin danda\'amne. Walqunnamtii mirkaneessaatii irra deebi\'aa yaalaa.';
+
+  @override
+  String get e06StaffIdLabel => 'Eenyummaa hojjetaa';
+
+  @override
+  String get e06WoredaLabel => 'Aanaa ramadame';
+
+  @override
+  String get e06OfficeHelper =>
+      'Eenyummaa hojjetaa ykn aanaa keessan jijjiiruuf waajjira keessan gaafadhaa.';
+
+  @override
+  String get f08Title => 'Jecha icciitii jijjiiri';
+
+  @override
+  String get f08Current => 'Jecha icciitii ammaa';
+
+  @override
+  String get f08CurrentHint => 'Jecha icciitii ammaa galchaa';
+
+  @override
+  String get f08New => 'Jecha icciitii haaraa';
+
+  @override
+  String get f08NewHint => 'Jecha icciitii haaraa uumaa';
+
+  @override
+  String get f08NewHelper => 'Yoo xiqqaate qubee 8 fayyadamaa.';
+
+  @override
+  String get f08Confirm => 'Jecha icciitii haaraa mirkaneessaa';
+
+  @override
+  String get f08ConfirmHint => 'Irra deebi\'aa galchaa';
+
+  @override
+  String get f08Submit => 'Jecha icciitii haaromsi';
+
+  @override
+  String get f08Updated => 'Jechi icciitii haaromfameera.';
+
+  @override
+  String get f08CurrentRequired => 'Jecha icciitii ammaa keessan galchaa.';
+
+  @override
+  String get f08TooShort => 'Yoo xiqqaate qubee 8 fayyadamaa.';
+
+  @override
+  String get f08Mismatch => 'Jechoonni icciitii wal hin simne.';
+
+  @override
+  String get f08CurrentWrong => 'Jechi icciitii keessan ammaa sirrii miti.';
+
+  @override
+  String get f08SameAsCurrent => 'Jecha icciitii as hin fayyadamne filadhaa.';
+
+  @override
+  String get f08Error =>
+      'Jecha icciitii keessan haaromsuun hin danda\'amne. Walqunnamtii mirkaneessaatii irra deebi\'aa yaalaa.';
+
+  @override
+  String get f09Title => 'Afaan';
+
+  @override
+  String get f09Save => 'Olkaa\'i';
 }

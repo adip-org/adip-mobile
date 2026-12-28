@@ -85,7 +85,6 @@ class FwFarmerBottomNav extends StatelessWidget {
                       icon: Icons.person_outline,
                       activeIcon: Icons.person,
                       label: l10n.navAccount,
-                      tooltip: l10n.signOut,
                       selected: activeTab == FarmerNavTab.account,
                       onTap: onAccountTap,
                     ),
@@ -135,7 +134,6 @@ class _NavItem extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.showDot = false,
-    this.tooltip,
   });
 
   final IconData icon;
@@ -144,7 +142,6 @@ class _NavItem extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
   final bool showDot;
-  final String? tooltip;
 
   @override
   Widget build(BuildContext context) {
@@ -193,10 +190,6 @@ class _NavItem extends StatelessWidget {
         ),
       ),
     );
-    return Expanded(
-      child: tooltip != null
-          ? Tooltip(message: tooltip!, child: content)
-          : content,
-    );
+    return Expanded(child: content);
   }
 }

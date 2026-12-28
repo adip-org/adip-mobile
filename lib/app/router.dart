@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/account/presentation/screens/account_screen.dart';
 import '../features/auth/data/models/auth_models.dart';
 import '../features/auth/presentation/providers/session_provider.dart';
 import '../features/auth/presentation/screens/account_type_screen.dart';
@@ -44,13 +45,20 @@ abstract final class Routes {
   static const expertReferrals = '/expert/referrals';
   static const expertReferral = '/expert/referrals/:id';
   static const expertReports = '/expert/reports';
+  static const account = '/account'; // F06–F09, farmer
+  static const expertAccount = '/expert/account'; // E05–E08
 
   static String expertReferralPath(String id) => '/expert/referrals/$id';
 
   static String caseDetailPath(String id) => '/cases/$id';
 
   /// Farmer-only and expert-only route prefixes, for the role guard.
-  static const farmerPrefixes = ['/farmer', '/cases', '/notifications'];
+  static const farmerPrefixes = [
+    '/farmer',
+    '/cases',
+    '/notifications',
+    '/account',
+  ];
   static const expertPrefixes = ['/expert'];
 }
 
@@ -162,6 +170,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.expertReports,
         builder: (_, _) => const ReportsScreen(),
+      ),
+      GoRoute(path: Routes.account, builder: (_, _) => const AccountScreen()),
+      GoRoute(
+        path: Routes.expertAccount,
+        builder: (_, _) => const AccountScreen(),
       ),
     ],
   );

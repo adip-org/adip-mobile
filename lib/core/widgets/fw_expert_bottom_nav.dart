@@ -5,9 +5,10 @@ import '../../app/theme/fw_radius.dart';
 import '../../app/theme/fw_spacing.dart';
 import '../../l10n/app_localizations.dart';
 
-enum ExpertNavTab { home, review, reports }
+enum ExpertNavTab { home, review, reports, account }
 
-/// Shared bottom navigation for E01 (Home), E02 (Review), and E04 (Reports)
+/// Shared bottom navigation for E01 (Home), E02 (Review), E04 (Reports) and
+/// E05 (Account)
 /// matching docs/DESIGN.md and docs/design/ui-standards.md.
 class FwExpertBottomNav extends StatelessWidget {
   const FwExpertBottomNav({
@@ -28,55 +29,61 @@ class FwExpertBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          FwSpacing.s3,
-          FwSpacing.s1,
-          FwSpacing.s3,
-          FwSpacing.s2,
-        ),
-        child: Container(
-          height: 64,
-          decoration: BoxDecoration(
-            color: FwColors.surface,
-            borderRadius: BorderRadius.circular(FwRadius.sheet),
-            border: Border.all(color: FwColors.line),
+    // Tab labels in a fixed-height bar: cap scaling so 200% text still fits.
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.5,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            FwSpacing.s3,
+            FwSpacing.s1,
+            FwSpacing.s3,
+            FwSpacing.s2,
           ),
-          child: Row(
-            children: [
-              _ExpertNavItem(
-                icon: activeTab == ExpertNavTab.home
-                    ? Icons.grid_view_rounded
-                    : Icons.grid_view_outlined,
-                label: l10n.navHome,
-                selected: activeTab == ExpertNavTab.home,
-                onTap: onHomeTap,
-              ),
-              _ExpertNavItem(
-                icon: activeTab == ExpertNavTab.review
-                    ? Icons.assignment_turned_in
-                    : Icons.assignment_turned_in_outlined,
-                label: l10n.navReview,
-                selected: activeTab == ExpertNavTab.review,
-                onTap: onReviewTap,
-              ),
-              _ExpertNavItem(
-                icon: activeTab == ExpertNavTab.reports
-                    ? Icons.bar_chart
-                    : Icons.bar_chart_outlined,
-                label: l10n.navReports,
-                selected: activeTab == ExpertNavTab.reports,
-                onTap: onReportsTap,
-              ),
-              _ExpertNavItem(
-                icon: Icons.person_outline,
-                label: l10n.navAccount,
-                selected: false,
-                onTap: onAccountTap,
-              ),
-            ],
+          child: Container(
+            height: 64,
+            decoration: BoxDecoration(
+              color: FwColors.surface,
+              borderRadius: BorderRadius.circular(FwRadius.sheet),
+              border: Border.all(color: FwColors.line),
+            ),
+            child: Row(
+              children: [
+                _ExpertNavItem(
+                  icon: activeTab == ExpertNavTab.home
+                      ? Icons.grid_view_rounded
+                      : Icons.grid_view_outlined,
+                  label: l10n.navHome,
+                  selected: activeTab == ExpertNavTab.home,
+                  onTap: onHomeTap,
+                ),
+                _ExpertNavItem(
+                  icon: activeTab == ExpertNavTab.review
+                      ? Icons.assignment_turned_in
+                      : Icons.assignment_turned_in_outlined,
+                  label: l10n.navReview,
+                  selected: activeTab == ExpertNavTab.review,
+                  onTap: onReviewTap,
+                ),
+                _ExpertNavItem(
+                  icon: activeTab == ExpertNavTab.reports
+                      ? Icons.bar_chart
+                      : Icons.bar_chart_outlined,
+                  label: l10n.navReports,
+                  selected: activeTab == ExpertNavTab.reports,
+                  onTap: onReportsTap,
+                ),
+                _ExpertNavItem(
+                  icon: activeTab == ExpertNavTab.account
+                      ? Icons.person
+                      : Icons.person_outline,
+                  label: l10n.navAccount,
+                  selected: activeTab == ExpertNavTab.account,
+                  onTap: onAccountTap,
+                ),
+              ],
+            ),
           ),
         ),
       ),

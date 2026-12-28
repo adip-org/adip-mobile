@@ -2298,6 +2298,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status: {status}'**
   String e04StatusPill(String status);
+
+  /// No description provided for @f06Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get f06Title;
+
+  /// No description provided for @f06RoleFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer'**
+  String get f06RoleFarmer;
+
+  /// No description provided for @e05RoleWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Extension worker'**
+  String get e05RoleWorker;
+
+  /// No description provided for @f06EditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get f06EditProfile;
+
+  /// No description provided for @f06SectionProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get f06SectionProfile;
+
+  /// No description provided for @f06SectionSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get f06SectionSettings;
+
+  /// No description provided for @f06FullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get f06FullName;
+
+  /// No description provided for @f06Phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get f06Phone;
+
+  /// No description provided for @f06Woreda.
+  ///
+  /// In en, this message translates to:
+  /// **'Woreda'**
+  String get f06Woreda;
+
+  /// No description provided for @f06NoWoreda.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned yet'**
+  String get f06NoWoreda;
+
+  /// No description provided for @e05StaffId.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff ID'**
+  String get e05StaffId;
+
+  /// No description provided for @e05StaffIdMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set yet'**
+  String get e05StaffIdMissing;
+
+  /// No description provided for @e05AssignedWoreda.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned woreda (set by your office)'**
+  String get e05AssignedWoreda;
+
+  /// No description provided for @f06Language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get f06Language;
+
+  /// No description provided for @f06Password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get f06Password;
+
+  /// No description provided for @f06ChangePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get f06ChangePassword;
+
+  /// No description provided for @f06LoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your account'**
+  String get f06LoadError;
+
+  /// No description provided for @f06LoadErrorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get f06LoadErrorBody;
+
+  /// No description provided for @f06Retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get f06Retry;
+
+  /// No description provided for @sheetClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get sheetClose;
+
+  /// No description provided for @f07Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get f07Title;
+
+  /// No description provided for @f07NameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name.'**
+  String get f07NameRequired;
+
+  /// No description provided for @f07PhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter phone number'**
+  String get f07PhoneHint;
+
+  /// No description provided for @f07WoredaHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes where your new reports are sent.'**
+  String get f07WoredaHelper;
+
+  /// No description provided for @f07ChooseRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose region'**
+  String get f07ChooseRegion;
+
+  /// No description provided for @f07ChooseZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose zone'**
+  String get f07ChooseZone;
+
+  /// No description provided for @f07ChooseWoreda.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose woreda'**
+  String get f07ChooseWoreda;
+
+  /// No description provided for @f07Save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get f07Save;
+
+  /// No description provided for @f07Saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated.'**
+  String get f07Saved;
+
+  /// No description provided for @f07PhoneTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Another account already uses this phone number.'**
+  String get f07PhoneTaken;
+
+  /// No description provided for @f07SaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your changes. Check your connection and try again.'**
+  String get f07SaveError;
+
+  /// No description provided for @e06StaffIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff ID'**
+  String get e06StaffIdLabel;
+
+  /// No description provided for @e06WoredaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned woreda'**
+  String get e06WoredaLabel;
+
+  /// No description provided for @e06OfficeHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your office to change your staff ID or woreda.'**
+  String get e06OfficeHelper;
+
+  /// No description provided for @f08Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get f08Title;
+
+  /// No description provided for @f08Current.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get f08Current;
+
+  /// No description provided for @f08CurrentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter current password'**
+  String get f08CurrentHint;
+
+  /// No description provided for @f08New.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get f08New;
+
+  /// No description provided for @f08NewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new password'**
+  String get f08NewHint;
+
+  /// No description provided for @f08NewHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get f08NewHelper;
+
+  /// No description provided for @f08Confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get f08Confirm;
+
+  /// No description provided for @f08ConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it again'**
+  String get f08ConfirmHint;
+
+  /// No description provided for @f08Submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Update password'**
+  String get f08Submit;
+
+  /// No description provided for @f08Updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated.'**
+  String get f08Updated;
+
+  /// No description provided for @f08CurrentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current password.'**
+  String get f08CurrentRequired;
+
+  /// No description provided for @f08TooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters.'**
+  String get f08TooShort;
+
+  /// No description provided for @f08Mismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords don\'t match.'**
+  String get f08Mismatch;
+
+  /// No description provided for @f08CurrentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current password is incorrect.'**
+  String get f08CurrentWrong;
+
+  /// No description provided for @f08SameAsCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password you have not used here.'**
+  String get f08SameAsCurrent;
+
+  /// No description provided for @f08Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update your password. Check your connection and try again.'**
+  String get f08Error;
+
+  /// No description provided for @f09Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get f09Title;
+
+  /// No description provided for @f09Save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get f09Save;
 }
 
 class _AppLocalizationsDelegate

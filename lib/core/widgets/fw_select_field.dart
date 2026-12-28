@@ -175,6 +175,7 @@ class FwSelectSheet<T> extends StatefulWidget {
     this.errorText,
     this.retryLabel,
     this.onRetry,
+    this.onSelected,
   });
 
   final String title;
@@ -187,6 +188,10 @@ class FwSelectSheet<T> extends StatefulWidget {
   final String? errorText;
   final String? retryLabel;
   final VoidCallback? onRetry;
+
+  /// Called instead of closing the sheet with the tapped item, for sheets that
+  /// step through levels (e.g. region › zone › woreda). Null = pop with item.
+  final ValueChanged<T>? onSelected;
 
   @override
   State<FwSelectSheet<T>> createState() => _FwSelectSheetState<T>();
@@ -285,7 +290,9 @@ class _FwSelectSheetState<T> extends State<FwSelectSheet<T>> {
                       trailing: widget.selected == item
                           ? const Icon(Icons.check, color: FwColors.field)
                           : null,
-                      onTap: () => Navigator.pop(context, item),
+                      onTap: () => widget.onSelected != null
+                          ? widget.onSelected!(item)
+                          : Navigator.pop(context, item),
                     ),
                 ],
               ),

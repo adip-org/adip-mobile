@@ -7,7 +7,7 @@ import '../../../../app/theme/fw_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/session_provider.dart';
 
-/// Shared F01-signout confirmation dialog used across farmer tabs.
+/// Farmer sign-out confirmation (F06-signout, opened from the Account screen).
 Future<void> showFarmerSignOutDialog(
   BuildContext context,
   WidgetRef ref,

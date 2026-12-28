@@ -9,6 +9,7 @@ All public routes have `/v1` in the configured base URL; do not duplicate it. Au
 | Service | Method and path relative to base | Owner |
 |---|---|---|
 | Auth | POST /auth/login/password; POST /auth/logout; GET /me | Habib |
+| Auth (account, F06–F09 / E05–E08) | GET /me/profile; PATCH /me/profile; POST /me/password (backend contract v0.3.0) | Habib |
 | Crop | GET /admin-areas; GET /crops; PUT /cases/{caseId}; POST /cases/{caseId}/photos; GET /cases; GET /cases/{caseId}; POST /cases/{caseId}/refer | Henok |
 | Crop | Authorized photo retrieval route (exact path to confirm) | Henok |
 | Review | GET /worker/referrals; GET /worker/referrals/{referralId}; POST /worker/referrals/{referralId}/reply | Eyobed |
@@ -22,6 +23,7 @@ Agree DTO names/fields and provider signatures during the shared foundation PR. 
 | Client repository | Operations / output |
 |---|---|
 | AuthRepository | login(phone,password), currentUser(), logout(); session, user ID, role, area context |
+| AccountRepository | profile(), updateProfile(changes), changePassword(current,new); own account only. Wrong current password is 400 `fieldErrors.currentPassword`, never 401 |
 | CropRepository | lookup areas/crops, saveCase(caseId,input), uploadPhoto(caseId,file,key), listCases(), caseDetail(id), refer(id,key) |
 | Assessment presentation | accepts case assessment snapshot; no network repository to AI |
 | ReviewRepository | listReferrals(filters), detail(referralId), reply(referralId,input,key) |

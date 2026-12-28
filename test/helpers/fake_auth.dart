@@ -3,6 +3,9 @@ import 'package:adip_mobile/core/network/app_failure.dart';
 import 'package:adip_mobile/core/storage/locale_store.dart';
 import 'package:adip_mobile/core/storage/onboarding_store.dart';
 import 'package:adip_mobile/core/storage/token_storage.dart';
+import 'package:adip_mobile/features/account/data/repositories/account_repository.dart';
+import 'package:adip_mobile/features/account/data/repositories/fake_account_repository.dart';
+import 'package:adip_mobile/features/account/presentation/providers/account_providers.dart';
 import 'package:adip_mobile/features/auth/data/models/auth_models.dart';
 import 'package:adip_mobile/features/auth/data/repositories/auth_repository.dart';
 import 'package:adip_mobile/features/auth/data/repositories/fake_auth_repository.dart';
@@ -39,6 +42,7 @@ class ScriptedAuthRepository implements AuthRepository {
   AppFailure? logoutFailure;
   int loginCalls = 0;
   int logoutCalls = 0;
+  int meCalls = 0;
 
   /// Region › zone › woreda data (same real slice as the mock repository).
   Map<String?, List<AdminArea>> areas = FakeAuthRepository.areas;
@@ -62,6 +66,7 @@ class ScriptedAuthRepository implements AuthRepository {
 
   @override
   Future<AuthUser> currentUser() async {
+    meCalls++;
     if (meFailure != null) throw meFailure!;
     return meUser!;
   }
@@ -104,6 +109,7 @@ List<Override> authOverrides(
   TokenStorage tokens, {
   OnboardingStore? onboarding,
   LocaleStore? localeStore,
+  AccountRepository? account,
 }) => [
   appConfigProvider.overrideWithValue(testConfig),
   localeStoreProvider.overrideWithValue(localeStore ?? MemoryLocaleStore('en')),
@@ -111,6 +117,9 @@ List<Override> authOverrides(
     onboarding ?? MemoryOnboardingStore(seen: true),
   ),
   authRepositoryProvider.overrideWithValue(repo),
+  accountRepositoryProvider.overrideWithValue(
+    account ?? FakeAccountRepository(delay: Duration.zero),
+  ),
   tokenStorageProvider.overrideWithValue(tokens),
   clockProvider.overrideWithValue(() => fixedNow),
 ];

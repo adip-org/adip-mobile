@@ -185,6 +185,23 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
+  /// Re-reads GET /me after the user changed their own account (e.g. a farmer
+  /// moved woreda). Best effort: on a non-auth failure the old user is kept;
+  /// a 401 is handled by the shared unauthorized relay.
+  Future<void> refreshUser() async {
+    final current = state;
+    if (current is! Authenticated) return;
+    try {
+      final user = await _repo.currentUser();
+      final now = state;
+      if (now is Authenticated && now.user.id == user.id) {
+        state = _authenticatedOrSignedOut(user);
+      }
+    } on AppFailure {
+      // Keep the current user; the next app start reads /me again.
+    }
+  }
+
   /// Sign out: works offline. The server call is best effort.
   Future<void> signOut() async {
     try {

@@ -9,7 +9,6 @@ import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/widgets/fw_expert_bottom_nav.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../expert_dashboard/presentation/widgets/expert_sign_out.dart';
 import '../providers/referral_queue_provider.dart';
 import '../widgets/referral_card.dart';
 
@@ -41,7 +40,7 @@ class _ReferralQueueScreenState extends ConsumerState<ReferralQueueScreen> {
         onHomeTap: () => context.go(Routes.expertHome),
         onReviewTap: () {},
         onReportsTap: () => context.go(Routes.expertReports),
-        onAccountTap: () => confirmExpertSignOut(context, ref),
+        onAccountTap: () => context.go(Routes.expertAccount),
       ),
       body: SafeArea(
         bottom: false,

@@ -1,3 +1,4 @@
+import 'package:adip_mobile/features/account/presentation/screens/account_screen.dart';
 import 'package:adip_mobile/app/app.dart';
 import 'package:adip_mobile/core/network/app_failure.dart';
 import 'package:adip_mobile/core/storage/token_storage.dart';
@@ -107,8 +108,13 @@ void main() {
       await signIn(tester);
       expect(find.byType(FarmerHomeScreen), findsOneWidget);
 
-      // Sign out through the confirmation dialog, then sign in as the expert.
-      await tester.tap(find.byTooltip('Sign out'));
+      // Sign out from Account (F06) through the confirmation dialog, then
+      // sign in as the expert.
+      await tester.tap(find.text('Account'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(AccountScreen.signOutKey));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(AccountScreen.signOutKey));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, 'Sign out'));
       await tester.pumpAndSettle();

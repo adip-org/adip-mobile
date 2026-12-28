@@ -1152,4 +1152,160 @@ class AppLocalizationsAm extends AppLocalizations {
   String e04StatusPill(String status) {
     return 'ሁኔታ፦ $status';
   }
+
+  @override
+  String get f06Title => 'መለያ';
+
+  @override
+  String get f06RoleFarmer => 'አርሶ አደር';
+
+  @override
+  String get e05RoleWorker => 'የኤክስቴንሽን ባለሙያ';
+
+  @override
+  String get f06EditProfile => 'መገለጫ አስተካክል';
+
+  @override
+  String get f06SectionProfile => 'መገለጫ';
+
+  @override
+  String get f06SectionSettings => 'ቅንብሮች';
+
+  @override
+  String get f06FullName => 'ሙሉ ስም';
+
+  @override
+  String get f06Phone => 'ስልክ ቁጥር';
+
+  @override
+  String get f06Woreda => 'ወረዳ';
+
+  @override
+  String get f06NoWoreda => 'ገና አልተመደበም';
+
+  @override
+  String get e05StaffId => 'የሰራተኛ መታወቂያ';
+
+  @override
+  String get e05StaffIdMissing => 'ገና አልተሰጠም';
+
+  @override
+  String get e05AssignedWoreda => 'የተመደቡበት ወረዳ (በቢሮዎ የተወሰነ)';
+
+  @override
+  String get f06Language => 'ቋንቋ';
+
+  @override
+  String get f06Password => 'የይለፍ ቃል';
+
+  @override
+  String get f06ChangePassword => 'የይለፍ ቃል ቀይር';
+
+  @override
+  String get f06LoadError => 'መለያዎን መጫን አልተቻለም';
+
+  @override
+  String get f06LoadErrorBody => 'ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።';
+
+  @override
+  String get f06Retry => 'እንደገና ሞክር';
+
+  @override
+  String get sheetClose => 'ዝጋ';
+
+  @override
+  String get f07Title => 'መገለጫ አስተካክል';
+
+  @override
+  String get f07NameRequired => 'ስምዎን ያስገቡ።';
+
+  @override
+  String get f07PhoneHint => 'ስልክ ቁጥር ያስገቡ';
+
+  @override
+  String get f07WoredaHelper => 'አዲስ ሪፖርቶችዎ የሚላኩበትን ቦታ ይቀይራል።';
+
+  @override
+  String get f07ChooseRegion => 'ክልል ይምረጡ';
+
+  @override
+  String get f07ChooseZone => 'ዞን ይምረጡ';
+
+  @override
+  String get f07ChooseWoreda => 'ወረዳ ይምረጡ';
+
+  @override
+  String get f07Save => 'ለውጦችን አስቀምጥ';
+
+  @override
+  String get f07Saved => 'መገለጫው ተዘምኗል።';
+
+  @override
+  String get f07PhoneTaken => 'ይህ ስልክ ቁጥር በሌላ መለያ ጥቅም ላይ ውሏል።';
+
+  @override
+  String get f07SaveError => 'ለውጦችዎን ማስቀመጥ አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።';
+
+  @override
+  String get e06StaffIdLabel => 'የሰራተኛ መታወቂያ';
+
+  @override
+  String get e06WoredaLabel => 'የተመደቡበት ወረዳ';
+
+  @override
+  String get e06OfficeHelper => 'የሰራተኛ መታወቂያዎን ወይም ወረዳዎን ለመቀየር ቢሮዎን ይጠይቁ።';
+
+  @override
+  String get f08Title => 'የይለፍ ቃል ቀይር';
+
+  @override
+  String get f08Current => 'የአሁኑ የይለፍ ቃል';
+
+  @override
+  String get f08CurrentHint => 'የአሁኑን የይለፍ ቃል ያስገቡ';
+
+  @override
+  String get f08New => 'አዲስ የይለፍ ቃል';
+
+  @override
+  String get f08NewHint => 'አዲስ የይለፍ ቃል ይፍጠሩ';
+
+  @override
+  String get f08NewHelper => 'ቢያንስ 8 ቁምፊዎችን ይጠቀሙ።';
+
+  @override
+  String get f08Confirm => 'አዲሱን የይለፍ ቃል ያረጋግጡ';
+
+  @override
+  String get f08ConfirmHint => 'እንደገና ያስገቡት';
+
+  @override
+  String get f08Submit => 'የይለፍ ቃል አዘምን';
+
+  @override
+  String get f08Updated => 'የይለፍ ቃሉ ተዘምኗል።';
+
+  @override
+  String get f08CurrentRequired => 'የአሁኑን የይለፍ ቃልዎን ያስገቡ።';
+
+  @override
+  String get f08TooShort => 'ቢያንስ 8 ቁምፊዎችን ይጠቀሙ።';
+
+  @override
+  String get f08Mismatch => 'የይለፍ ቃሎቹ አይመሳሰሉም።';
+
+  @override
+  String get f08CurrentWrong => 'የአሁኑ የይለፍ ቃልዎ ትክክል አይደለም።';
+
+  @override
+  String get f08SameAsCurrent => 'እዚህ ያልተጠቀሙበትን የይለፍ ቃል ይምረጡ።';
+
+  @override
+  String get f08Error => 'የይለፍ ቃልዎን ማዘመን አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።';
+
+  @override
+  String get f09Title => 'ቋንቋ';
+
+  @override
+  String get f09Save => 'አስቀምጥ';
 }

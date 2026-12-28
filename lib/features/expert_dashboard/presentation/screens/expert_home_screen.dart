@@ -18,7 +18,6 @@ import '../../../report_management/data/models/report_models.dart';
 import '../../../report_management/presentation/providers/report_providers.dart';
 import '../../../report_management/presentation/widgets/report_filter_sheet.dart';
 import '../../../report_management/presentation/widgets/report_summary_tiles.dart';
-import '../widgets/expert_sign_out.dart';
 
 /// E01 Expert dashboard matching E01.dc.html and E01-after.dc.html.
 class ExpertHomeScreen extends ConsumerWidget {
@@ -43,7 +42,7 @@ class ExpertHomeScreen extends ConsumerWidget {
         onHomeTap: () {},
         onReviewTap: () => context.go(Routes.expertReferrals),
         onReportsTap: () => context.go(Routes.expertReports),
-        onAccountTap: () => confirmExpertSignOut(context, ref),
+        onAccountTap: () => context.go(Routes.expertAccount),
       ),
       body: RefreshIndicator(
         onRefresh: () async {
@@ -59,7 +58,7 @@ class ExpertHomeScreen extends ConsumerWidget {
                 filter: filter,
                 summary: summaryAsync.asData?.value,
                 onPeriodTap: () => _openFilterSheet(context, ref, filter),
-                onAccountTap: () => confirmExpertSignOut(context, ref),
+                onAccountTap: () => context.go(Routes.expertAccount),
               ),
             ),
             SliverToBoxAdapter(

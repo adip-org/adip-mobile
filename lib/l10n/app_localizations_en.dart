@@ -1184,4 +1184,163 @@ class AppLocalizationsEn extends AppLocalizations {
   String e04StatusPill(String status) {
     return 'Status: $status';
   }
+
+  @override
+  String get f06Title => 'Account';
+
+  @override
+  String get f06RoleFarmer => 'Farmer';
+
+  @override
+  String get e05RoleWorker => 'Extension worker';
+
+  @override
+  String get f06EditProfile => 'Edit profile';
+
+  @override
+  String get f06SectionProfile => 'Profile';
+
+  @override
+  String get f06SectionSettings => 'Settings';
+
+  @override
+  String get f06FullName => 'Full name';
+
+  @override
+  String get f06Phone => 'Phone number';
+
+  @override
+  String get f06Woreda => 'Woreda';
+
+  @override
+  String get f06NoWoreda => 'Not assigned yet';
+
+  @override
+  String get e05StaffId => 'Staff ID';
+
+  @override
+  String get e05StaffIdMissing => 'Not set yet';
+
+  @override
+  String get e05AssignedWoreda => 'Assigned woreda (set by your office)';
+
+  @override
+  String get f06Language => 'Language';
+
+  @override
+  String get f06Password => 'Password';
+
+  @override
+  String get f06ChangePassword => 'Change password';
+
+  @override
+  String get f06LoadError => 'Couldn\'t load your account';
+
+  @override
+  String get f06LoadErrorBody => 'Check your connection and try again.';
+
+  @override
+  String get f06Retry => 'Retry';
+
+  @override
+  String get sheetClose => 'Close';
+
+  @override
+  String get f07Title => 'Edit profile';
+
+  @override
+  String get f07NameRequired => 'Enter your name.';
+
+  @override
+  String get f07PhoneHint => 'Enter phone number';
+
+  @override
+  String get f07WoredaHelper => 'Changes where your new reports are sent.';
+
+  @override
+  String get f07ChooseRegion => 'Choose region';
+
+  @override
+  String get f07ChooseZone => 'Choose zone';
+
+  @override
+  String get f07ChooseWoreda => 'Choose woreda';
+
+  @override
+  String get f07Save => 'Save changes';
+
+  @override
+  String get f07Saved => 'Profile updated.';
+
+  @override
+  String get f07PhoneTaken => 'Another account already uses this phone number.';
+
+  @override
+  String get f07SaveError =>
+      'Couldn\'t save your changes. Check your connection and try again.';
+
+  @override
+  String get e06StaffIdLabel => 'Staff ID';
+
+  @override
+  String get e06WoredaLabel => 'Assigned woreda';
+
+  @override
+  String get e06OfficeHelper =>
+      'Ask your office to change your staff ID or woreda.';
+
+  @override
+  String get f08Title => 'Change password';
+
+  @override
+  String get f08Current => 'Current password';
+
+  @override
+  String get f08CurrentHint => 'Enter current password';
+
+  @override
+  String get f08New => 'New password';
+
+  @override
+  String get f08NewHint => 'Create a new password';
+
+  @override
+  String get f08NewHelper => 'Use at least 8 characters.';
+
+  @override
+  String get f08Confirm => 'Confirm new password';
+
+  @override
+  String get f08ConfirmHint => 'Enter it again';
+
+  @override
+  String get f08Submit => 'Update password';
+
+  @override
+  String get f08Updated => 'Password updated.';
+
+  @override
+  String get f08CurrentRequired => 'Enter your current password.';
+
+  @override
+  String get f08TooShort => 'Use at least 8 characters.';
+
+  @override
+  String get f08Mismatch => 'The passwords don\'t match.';
+
+  @override
+  String get f08CurrentWrong => 'Your current password is incorrect.';
+
+  @override
+  String get f08SameAsCurrent => 'Choose a password you have not used here.';
+
+  @override
+  String get f08Error =>
+      'Couldn\'t update your password. Check your connection and try again.';
+
+  @override
+  String get f09Title => 'Language';
+
+  @override
+  String get f09Save => 'Save';
 }
