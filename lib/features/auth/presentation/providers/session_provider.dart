@@ -1,10 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/l10n/locale_provider.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/network/dio_factory.dart';
+import '../../../../core/storage/locale_store.dart';
 import '../../../../core/storage/onboarding_store.dart';
 import '../../../../core/storage/token_storage.dart';
+import 'package:material_ui/material_ui.dart' show Locale;
 import '../../data/models/auth_models.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/fake_auth_repository.dart';
@@ -26,10 +29,16 @@ class SessionCheckFailed extends SessionState {
 }
 
 /// No session. [expired] shows the A01-expired message.
+/// [needsLanguage] shows the first-launch language picker before onboarding.
 /// [firstRun] is true on a device that has never seen onboarding (O1–O3).
 class SignedOut extends SessionState {
-  const SignedOut({this.expired = false, this.firstRun = false});
+  const SignedOut({
+    this.expired = false,
+    this.needsLanguage = false,
+    this.firstRun = false,
+  });
   final bool expired;
+  final bool needsLanguage;
   final bool firstRun;
 }
 
@@ -72,9 +81,12 @@ class SessionController extends Notifier<SessionState> {
   Future<void> _restore() async {
     final token = await _tokens.readToken();
     if (token == null) {
-      // First launch on this device: show onboarding before sign-in.
+      // First launch on this device: language picker -> onboarding -> sign-in.
+      final savedLocale = await ref.read(localeStoreProvider).readCode();
       final seen = await ref.read(onboardingStoreProvider).isSeen();
-      state = SignedOut(firstRun: !seen);
+      final needsLanguage =
+          savedLocale == null || !supportedLanguageCodes.contains(savedLocale);
+      state = SignedOut(needsLanguage: needsLanguage, firstRun: !seen);
       return;
     }
     final expiry = await _tokens.readExpiry();
@@ -95,6 +107,15 @@ class SessionController extends Notifier<SessionState> {
         // Offline or server down: keep the token, offer retry (A00-retry).
         state = const SessionCheckFailed();
       }
+    }
+  }
+
+  /// First-launch language screen "Continue": save locale and move to onboarding (or login).
+  Future<void> finishLanguageSelection(Locale locale) async {
+    await ref.read(localeProvider.notifier).setLocale(locale);
+    final current = state;
+    if (current is SignedOut && current.needsLanguage) {
+      state = SignedOut(expired: current.expired, firstRun: current.firstRun);
     }
   }
 

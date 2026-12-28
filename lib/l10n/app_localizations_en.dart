@@ -1033,4 +1033,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get f05Unread => 'Unread';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageAmharic => 'አማርኛ';
+
+  @override
+  String get languageAfaanOromo => 'Afaan Oromoo';
+
+  @override
+  String get langScreenTitle => 'Choose your language';
+
+  @override
+  String get langScreenSubtitle => 'You can change this later in the app.';
+
+  @override
+  String get langContinue => 'Continue';
+
+  @override
+  String get langEnglishSub => 'English';
+
+  @override
+  String get langAmharicSub => 'Amharic';
+
+  @override
+  String get langOromoSub => 'Afan Oromo';
 }

@@ -395,5 +395,15 @@
   "f05ViewCases": "View my cases",
   "f05LoadError": "Couldn't load notifications. Check your connection.",
   "f05Retry": "Retry",
-  "f05Unread": "Unread"
+  "f05Unread": "Unread",
+  "languageLabel": "Language",
+  "languageEnglish": "English",
+  "languageAmharic": "አማርኛ",
+  "languageAfaanOromo": "Afaan Oromoo",
+  "langScreenTitle": "Choose your language",
+  "langScreenSubtitle": "You can change this later in the app.",
+  "langContinue": "Continue",
+  "langEnglishSub": "English",
+  "langAmharicSub": "Amharic",
+  "langOromoSub": "Afan Oromo"
 }

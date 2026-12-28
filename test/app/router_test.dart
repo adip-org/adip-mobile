@@ -24,6 +24,27 @@ void main() {
       },
     );
 
+    test(
+      'first launch routes to language picker, then onboarding, then login',
+      () {
+        const needsLang = SignedOut(needsLanguage: true, firstRun: true);
+        expect(redirectFor(needsLang, Routes.startup), Routes.language);
+        expect(redirectFor(needsLang, Routes.onboarding), Routes.language);
+        expect(redirectFor(needsLang, Routes.login), Routes.language);
+        expect(redirectFor(needsLang, Routes.language), isNull);
+
+        const firstRun = SignedOut(firstRun: true);
+        expect(redirectFor(firstRun, Routes.language), Routes.onboarding);
+        expect(redirectFor(firstRun, Routes.login), Routes.onboarding);
+        expect(redirectFor(firstRun, Routes.onboarding), isNull);
+
+        const ready = SignedOut();
+        expect(redirectFor(ready, Routes.language), Routes.login);
+        expect(redirectFor(ready, Routes.onboarding), Routes.login);
+        expect(redirectFor(ready, Routes.login), isNull);
+      },
+    );
+
     test('signed out users can only see the login screen', () {
       expect(redirectFor(const SignedOut(), Routes.farmerHome), Routes.login);
       expect(redirectFor(const SignedOut(), Routes.expertHome), Routes.login);
