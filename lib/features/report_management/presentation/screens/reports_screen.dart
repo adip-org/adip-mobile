@@ -9,6 +9,7 @@ import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/network/app_failure.dart';
+import '../../../../core/widgets/fw_expert_bottom_nav.dart';
 import '../../../../core/widgets/fw_message_banner.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../core/widgets/fw_status_pill.dart';
@@ -67,8 +68,11 @@ class ReportsScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: FwColors.mist,
-      bottomNavigationBar: _ExpertReportsBottomNav(
+      bottomNavigationBar: FwExpertBottomNav(
+        activeTab: ExpertNavTab.reports,
         onHomeTap: () => context.go(Routes.expertHome),
+        onReviewTap: () => context.go(Routes.expertReferrals),
+        onReportsTap: () {},
         onAccountTap: () => _confirmSignOut(context, ref),
       ),
       body: RefreshIndicator(
@@ -116,21 +120,18 @@ class ReportsScreen extends ConsumerWidget {
                     ],
                     if (exportState.savedPath != null) ...[
                       FwMessageBanner(
-                        message: l10n.e04FileSavedBanner(exportState.savedPath!),
+                        message: l10n.e04FileSavedBanner(
+                          exportState.savedPath!,
+                        ),
                         tone: FwBannerTone.info,
                       ),
                       const SizedBox(height: FwSpacing.s3),
                     ],
                     FilledButton.icon(
-                      onPressed:
-                          hasExportableCases && !exportState.isExporting
-                              ? () => _handleExport(
-                                  context,
-                                  ref,
-                                  filter,
-                                  exportCount,
-                                )
-                              : null,
+                      onPressed: hasExportableCases && !exportState.isExporting
+                          ? () =>
+                                _handleExport(context, ref, filter, exportCount)
+                          : null,
                       icon: exportState.isExporting
                           ? const SizedBox(
                               width: 18,
@@ -167,8 +168,9 @@ class ReportsScreen extends ConsumerWidget {
                               ? l10n.e04AccessDeniedBody
                               : l10n.e04LoadErrorBody,
                           actionLabel: l10n.f01Retry,
-                          onAction: () =>
-                              ref.read(reportDashboardProvider.notifier).refresh(),
+                          onAction: () => ref
+                              .read(reportDashboardProvider.notifier)
+                              .refresh(),
                         );
                       },
                       data: (data) {
@@ -187,18 +189,15 @@ class ReportsScreen extends ConsumerWidget {
                           );
                         }
 
-                        final matchTotal =
-                            data.nextCursor == null
-                                ? data.rows.length
-                                : data.summary.pending + data.summary.answered;
+                        final matchTotal = data.nextCursor == null
+                            ? data.rows.length
+                            : data.summary.pending + data.summary.answered;
 
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             if (data.cropBreakdown.isNotEmpty) ...[
-                              _CropBreakdownCard(
-                                breakdown: data.cropBreakdown,
-                              ),
+                              _CropBreakdownCard(breakdown: data.cropBreakdown),
                               const SizedBox(height: FwSpacing.s4),
                             ],
                             Text(
@@ -227,7 +226,9 @@ class ReportsScreen extends ConsumerWidget {
                                 onPressed: data.isLoadingMore
                                     ? null
                                     : () => ref
-                                          .read(reportDashboardProvider.notifier)
+                                          .read(
+                                            reportDashboardProvider.notifier,
+                                          )
                                           .loadMore(),
                                 child: data.isLoadingMore
                                     ? const SizedBox(
@@ -293,10 +294,8 @@ class ReportsScreen extends ConsumerWidget {
       isScrollControlled: true,
       backgroundColor: FwColors.surface,
       shape: const RoundedRectangleBorder(borderRadius: FwRadius.sheetTop),
-      builder: (_) => ReportExportReadySheet(
-        file: file,
-        totalCount: totalCount,
-      ),
+      builder: (_) =>
+          ReportExportReadySheet(file: file, totalCount: totalCount),
     );
   }
 
@@ -532,7 +531,8 @@ class _CropBreakdownCard extends StatelessWidget {
                 maxCount: maxCount,
                 isPrimary: i == 0,
               ),
-              if (i < breakdown.length - 1) const SizedBox(height: FwSpacing.s3),
+              if (i < breakdown.length - 1)
+                const SizedBox(height: FwSpacing.s3),
             ],
           ],
         ),
@@ -676,106 +676,6 @@ class _ReportCaseTile extends StatelessWidget {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ExpertReportsBottomNav extends StatelessWidget {
-  const _ExpertReportsBottomNav({
-    required this.onHomeTap,
-    required this.onAccountTap,
-  });
-
-  final VoidCallback onHomeTap;
-  final VoidCallback onAccountTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          FwSpacing.s3,
-          FwSpacing.s1,
-          FwSpacing.s3,
-          FwSpacing.s2,
-        ),
-        child: Container(
-          height: 64,
-          decoration: BoxDecoration(
-            color: FwColors.surface,
-            borderRadius: BorderRadius.circular(FwRadius.sheet),
-            border: Border.all(color: FwColors.line),
-          ),
-          child: Row(
-            children: [
-              _ExpertNavItem(
-                icon: Icons.home_outlined,
-                label: l10n.navHome,
-                selected: false,
-                onTap: onHomeTap,
-              ),
-              _ExpertNavItem(
-                icon: Icons.bar_chart,
-                label: l10n.navReports,
-                selected: true,
-                onTap: () {},
-              ),
-              _ExpertNavItem(
-                icon: Icons.person_outline,
-                label: l10n.navAccount,
-                selected: false,
-                onTap: onAccountTap,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ExpertNavItem extends StatelessWidget {
-  const _ExpertNavItem({
-    required this.icon,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = selected ? FwColors.field : FwColors.inkMuted;
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(FwRadius.sheet),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: FwSpacing.s1),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, color: color, size: 22),
-              const SizedBox(height: 2),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: color,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

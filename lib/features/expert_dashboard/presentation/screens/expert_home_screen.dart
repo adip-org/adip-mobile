@@ -6,6 +6,7 @@ import '../../../../app/router.dart';
 import '../../../../app/theme/fw_colors.dart';
 import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
+import '../../../../core/widgets/fw_expert_bottom_nav.dart';
 import '../../../../core/widgets/fw_language_button.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -31,6 +32,12 @@ class ExpertHomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.e01Title),
         actions: const [FwLanguageButton(), SignOutButton()],
+      ),
+      bottomNavigationBar: FwExpertBottomNav(
+        activeTab: ExpertNavTab.home,
+        onHomeTap: () {},
+        onReviewTap: () => context.go(Routes.expertReferrals),
+        onReportsTap: () => context.go(Routes.expertReports),
       ),
       body: queue.when(
         loading: () => const Center(child: CircularProgressIndicator()),

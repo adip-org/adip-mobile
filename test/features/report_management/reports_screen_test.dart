@@ -249,6 +249,8 @@ void main() {
     expect(find.text('Case summary (last 30 days)'), findsOneWidget);
     expect(find.text('1h 5m'), findsOneWidget);
 
+    await tester.drag(find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
     await tester.tap(_filledButtonWithText('View reports'));
     await tester.pumpAndSettle();
 

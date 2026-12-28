@@ -50,10 +50,7 @@ class FwChoiceCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        title,
-                        style: text.titleMedium?.copyWith(fontSize: 17),
-                      ),
+                      Text(title, style: text.titleMedium),
                       const SizedBox(height: FwSpacing.s1),
                       Text(body, style: text.bodySmall),
                       if (note != null) ...[

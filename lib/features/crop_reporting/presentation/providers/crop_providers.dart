@@ -11,12 +11,16 @@ import '../../../../core/network/dio_factory.dart';
 import '../../data/models/crop_models.dart';
 import '../../data/photo_picker_service.dart';
 import '../../data/repositories/crop_repository.dart';
+import '../../data/repositories/fake_crop_repository.dart';
 import '../../data/repositories/http_crop_repository.dart';
 
 final cropRepositoryProvider = Provider<CropRepository>((ref) {
   // Recreate on session identity changes so _photoCache never crosses accounts.
   ref.watch(activeUserProvider);
-  return HttpCropRepository(ref.watch(cropDioProvider));
+  final config = ref.watch(appConfigProvider);
+  return config.useMocks
+      ? FakeCropRepository(now: ref.watch(clockProvider))
+      : HttpCropRepository(ref.watch(cropDioProvider));
 });
 
 final photoPickerServiceProvider = Provider<PhotoPickerService>(
@@ -90,7 +94,6 @@ final casePhotoProvider =
       args,
     ) async {
       if (ref.watch(activeUserProvider) == null) return null;
-      if (ref.watch(appConfigProvider).useMocks) return null;
       return ref
           .watch(cropRepositoryProvider)
           .fetchPhotoBytes(args.caseId, args.photoId);

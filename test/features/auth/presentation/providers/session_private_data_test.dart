@@ -206,7 +206,7 @@ void main() {
     },
   );
 
-  test('casePhotoProvider returns null without network in mock mode', () async {
+  test('casePhotoProvider uses FakeCropRepository in mock mode', () async {
     final session = _Session(expertA);
     final c = ProviderContainer.test(
       overrides: [
@@ -227,7 +227,8 @@ void main() {
     final bytes = await c.read(
       casePhotoProvider((caseId: 'c1', photoId: 'p1')).future,
     );
-    expect(bytes, isNull);
+    expect(bytes, isNotNull);
+    expect(bytes, isNotEmpty);
   });
 
   test(
