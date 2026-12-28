@@ -12,12 +12,12 @@ import '../../../../core/widgets/fw_language_button.dart';
 import '../../../../core/widgets/fw_logo_mark.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../auth/presentation/providers/session_provider.dart';
 import '../../../crop_reporting/data/models/crop_models.dart';
 import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
 import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
 import '../../../notifications/presentation/providers/unread_badge_provider.dart';
+import '../widgets/farmer_sign_out.dart';
 
 /// F01 Farmer home screen (owner: Henok).
 class FarmerHomeScreen extends ConsumerWidget {
@@ -54,9 +54,9 @@ class FarmerHomeScreen extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   FwSpacing.page,
-                  FwSpacing.s4,
+                  FwSpacing.s2,
                   FwSpacing.page,
-                  FwSpacing.s6,
+                  96,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,7 +129,7 @@ class FarmerHomeScreen extends ConsumerWidget {
         onCasesTap: () => context.go(Routes.cases),
         onNewReportTap: () => context.push(Routes.newCase),
         onAlertsTap: () => context.go(Routes.notifications),
-        onAccountTap: () => _confirmSignOut(context, ref),
+        onAccountTap: () => showFarmerSignOutDialog(context, ref),
       ),
     );
   }
@@ -191,7 +191,15 @@ class _ForestHeroHeader extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const FwLogoMark(size: 40),
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: const BoxDecoration(
+                          color: FwColors.forestRaised,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Center(child: FwLogoMark(size: 22)),
+                      ),
                       const SizedBox(width: FwSpacing.s3),
                       Expanded(
                         child: Column(
@@ -200,13 +208,13 @@ class _ForestHeroHeader extends StatelessWidget {
                             Text(
                               l10n.f01Greeting,
                               style: textTheme.titleMedium?.copyWith(
-                                color: FwColors.surface,
+                                color: FwColors.mist,
                               ),
                             ),
                             Text(
                               l10n.f01Prompt,
                               style: textTheme.bodySmall?.copyWith(
-                                color: FwColors.mistSoft,
+                                color: FwColors.mistMuted,
                               ),
                             ),
                           ],
@@ -232,19 +240,21 @@ class _ForestHeroHeader extends StatelessWidget {
                               children: [
                                 const Icon(
                                   Icons.notifications_none,
-                                  color: FwColors.surface,
+                                  color: FwColors.mist,
                                 ),
                                 if (hasUnread)
-                                  const Positioned(
-                                    right: 12,
-                                    top: 12,
-                                    child: SizedBox(
-                                      width: 8,
-                                      height: 8,
-                                      child: DecoratedBox(
-                                        decoration: BoxDecoration(
-                                          color: FwColors.sprout,
-                                          shape: BoxShape.circle,
+                                  Positioned(
+                                    right: 11,
+                                    top: 11,
+                                    child: Container(
+                                      width: 9,
+                                      height: 9,
+                                      decoration: BoxDecoration(
+                                        color: FwColors.sprout,
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                          color: FwColors.forest,
+                                          width: 1.5,
                                         ),
                                       ),
                                     ),
@@ -257,37 +267,51 @@ class _ForestHeroHeader extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: FwSpacing.s4),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(FwSpacing.s4),
-                    decoration: BoxDecoration(
-                      color: FwColors.forestRaised,
-                      borderRadius: FwRadius.cardAll,
-                      border: Border.all(color: FwColors.forestLine),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.f01HeroTitle,
-                          style: textTheme.headlineMedium?.copyWith(
-                            color: FwColors.sprout,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: FwColors.forestRaised,
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: FwColors.forestLine),
+                      ),
+                      child: CustomPaint(
+                        painter: _HeroGridPainter(),
+                        child: Padding(
+                          padding: const EdgeInsets.all(FwSpacing.s5),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.f01HeroTitle,
+                                style: textTheme.headlineMedium?.copyWith(
+                                  color: FwColors.sprout,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: FwSpacing.s2),
+                              Text(
+                                l10n.f01HeroBody,
+                                style: textTheme.bodySmall?.copyWith(
+                                  color: FwColors.mistSoft,
+                                ),
+                              ),
+                              const SizedBox(height: FwSpacing.s4),
+                              FilledButton.icon(
+                                onPressed: onNewReport,
+                                style: FilledButton.styleFrom(
+                                  minimumSize: const Size(
+                                    0,
+                                    FwSpacing.touchTarget,
+                                  ),
+                                ),
+                                icon: const Icon(Icons.photo_camera_outlined),
+                                label: Text(l10n.f01NewCropReport),
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: FwSpacing.s2),
-                        Text(
-                          l10n.f01HeroBody,
-                          style: textTheme.bodyMedium?.copyWith(
-                            color: FwColors.mistSoft,
-                          ),
-                        ),
-                        const SizedBox(height: FwSpacing.s4),
-                        FilledButton.icon(
-                          onPressed: onNewReport,
-                          icon: const Icon(Icons.photo_camera_outlined),
-                          label: Text(l10n.f01NewCropReport),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ],
@@ -317,71 +341,78 @@ class _ExpertRepliedCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    return Material(
-      color: FwColors.forest,
-      borderRadius: FwRadius.cardAll,
-      child: InkWell(
-        onTap: onTap,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: FwColors.forestRaised,
         borderRadius: FwRadius.cardAll,
-        child: Padding(
-          padding: const EdgeInsets.all(FwSpacing.s4),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: FwColors.forestRaised,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: FwColors.forestLine),
+        border: Border.all(color: FwColors.forestLine),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: FwRadius.cardAll,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: FwRadius.cardAll,
+          child: Padding(
+            padding: const EdgeInsets.all(FwSpacing.s4),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: FwColors.forest,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: FwColors.forestLine),
+                  ),
+                  child: const Icon(
+                    Icons.chat_bubble_outline,
+                    color: FwColors.sprout,
+                    size: 20,
+                  ),
                 ),
-                child: const Icon(
-                  Icons.chat_bubble_outline,
-                  color: FwColors.sprout,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: FwSpacing.s3),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          l10n.f01ExpertReplied,
-                          style: textTheme.titleMedium?.copyWith(
-                            color: FwColors.sprout,
-                          ),
-                        ),
-                        const SizedBox(width: FwSpacing.s2),
-                        const SizedBox(
-                          width: 8,
-                          height: 8,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
+                const SizedBox(width: FwSpacing.s3),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            l10n.f01ExpertReplied,
+                            style: textTheme.titleMedium?.copyWith(
                               color: FwColors.sprout,
-                              shape: BoxShape.circle,
                             ),
                           ),
+                          const SizedBox(width: FwSpacing.s2),
+                          const SizedBox(
+                            width: 8,
+                            height: 8,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: FwColors.sprout,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        l10n.f01CaseHasAnswer(
+                          cropCase.cropName.toLowerCase(),
+                          cropCase.shortRef,
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l10n.f01CaseHasAnswer(
-                        cropCase.cropName.toLowerCase(),
-                        cropCase.shortRef,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: FwColors.mistSoft,
+                        ),
                       ),
-                      style: textTheme.bodySmall?.copyWith(
-                        color: FwColors.mist,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const Icon(Icons.chevron_right, color: FwColors.mistSoft),
-            ],
+                const Icon(Icons.chevron_right, color: FwColors.mistMuted),
+              ],
+            ),
           ),
         ),
       ),
@@ -412,26 +443,23 @@ class _CasesSkeleton extends StatelessWidget {
   }
 }
 
-Future<void> _confirmSignOut(BuildContext context, WidgetRef ref) async {
-  final l10n = AppLocalizations.of(context);
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l10n.signOutDialogTitle),
-      content: Text(l10n.signOutDialogBody),
-      actions: [
-        OutlinedButton(
-          onPressed: () => Navigator.pop(context, false),
-          child: Text(l10n.signOutStaySignedIn),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(context, true),
-          child: Text(l10n.signOut),
-        ),
-      ],
-    ),
-  );
-  if (confirmed == true) {
-    await ref.read(sessionProvider.notifier).signOut();
+class _HeroGridPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final gridPaint = Paint()
+      ..color = FwColors.sprout.withValues(alpha: 0.07)
+      ..strokeWidth = 1;
+    const step = 28.0;
+    for (var x = step; x < size.width; x += step) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), gridPaint);
+    }
+    for (var y = step; y < size.height; y += step) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
+    }
+    final glowPaint = Paint()..color = FwColors.sprout.withValues(alpha: 0.08);
+    canvas.drawCircle(Offset(size.width - 52, 48), 110, glowPaint);
   }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

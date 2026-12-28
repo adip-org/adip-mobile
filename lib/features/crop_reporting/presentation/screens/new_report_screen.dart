@@ -422,7 +422,7 @@ class _StepBar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  height: 3,
+                  height: 4,
                   decoration: BoxDecoration(
                     color: steps[i].$2 ? FwColors.sprout : FwColors.line,
                     borderRadius: BorderRadius.circular(FwRadius.pill),
@@ -829,106 +829,127 @@ class _PhotoPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final borderColor = errorText != null ? FwColors.danger : FwColors.line;
+    final borderColor = errorText != null ? FwColors.danger : FwColors.inkSoft;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (photo == null)
-          Material(
-            color: FwColors.surface,
-            borderRadius: FwRadius.cardAll,
-            child: InkWell(
-              onTap: enabled ? onPick : null,
+          CustomPaint(
+            painter: _DashedBorderPainter(
+              color: borderColor,
+              radius: FwRadius.card,
+            ),
+            child: Material(
+              color: FwColors.surface,
               borderRadius: FwRadius.cardAll,
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  vertical: FwSpacing.s6,
-                  horizontal: FwSpacing.s4,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: FwRadius.cardAll,
-                  border: Border.all(color: borderColor, width: 1.5),
-                ),
-                child: Column(
-                  children: [
-                    Container(
-                      width: 52,
-                      height: 52,
-                      decoration: const BoxDecoration(
-                        color: FwColors.sprout,
-                        shape: BoxShape.circle,
+              child: InkWell(
+                onTap: enabled ? onPick : null,
+                borderRadius: FwRadius.cardAll,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 140),
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        vertical: FwSpacing.s5,
+                        horizontal: FwSpacing.s4,
                       ),
-                      child: const Icon(
-                        Icons.photo_camera_outlined,
-                        color: FwColors.forest,
-                        size: 26,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 48,
+                            height: 48,
+                            decoration: const BoxDecoration(
+                              color: FwColors.sprout,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.photo_camera_outlined,
+                              color: FwColors.forest,
+                              size: 24,
+                            ),
+                          ),
+                          const SizedBox(height: FwSpacing.s2),
+                          Text(l10n.f02AddPhoto, style: textTheme.titleMedium),
+                          const SizedBox(height: FwSpacing.s1),
+                          Text(
+                            l10n.f02AddPhotoHint,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: FwColors.inkSoft,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: FwSpacing.s3),
-                    Text(l10n.f02AddPhoto, style: textTheme.titleMedium),
-                    const SizedBox(height: FwSpacing.s1),
-                    Text(
-                      l10n.f02AddPhotoHint,
-                      style: textTheme.bodySmall,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
           )
         else
-          Container(
-            decoration: BoxDecoration(
-              color: FwColors.surface,
-              borderRadius: FwRadius.cardAll,
-              border: Border.all(color: borderColor),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxHeight: 220),
-                  child: Image.memory(
-                    photo!.bytes,
-                    fit: BoxFit.contain,
-                    cacheWidth: 1024,
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    FwSpacing.s3,
-                    FwSpacing.s2,
-                    FwSpacing.s3,
-                    FwSpacing.s2,
-                  ),
-                  child: Row(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ClipRRect(
+                borderRadius: FwRadius.cardAll,
+                child: SizedBox(
+                  height: 168,
+                  child: Stack(
+                    fit: StackFit.expand,
                     children: [
-                      Expanded(
-                        child: Text(
-                          l10n.f02PhotoGuidance,
-                          style: textTheme.bodySmall,
-                        ),
+                      Image.memory(
+                        photo!.bytes,
+                        fit: BoxFit.cover,
+                        cacheWidth: 1024,
                       ),
-                      TextButton(
-                        onPressed: enabled ? onPick : null,
-                        child: Text(l10n.f02ReplacePhoto),
-                      ),
-                      TextButton(
-                        onPressed: enabled ? onRemove : null,
-                        child: Text(
-                          l10n.f02RemovePhoto,
-                          style: const TextStyle(color: FwColors.danger),
+                      Positioned(
+                        right: FwSpacing.s2,
+                        top: FwSpacing.s2,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: l10n.f02ReplacePhoto,
+                              onPressed: enabled ? onPick : null,
+                              style: IconButton.styleFrom(
+                                backgroundColor: FwColors.photoScrim,
+                                foregroundColor: FwColors.surface,
+                                minimumSize: const Size(
+                                  FwSpacing.touchTarget,
+                                  FwSpacing.touchTarget,
+                                ),
+                              ),
+                              icon: const Icon(Icons.refresh),
+                            ),
+                            const SizedBox(width: FwSpacing.s2),
+                            IconButton(
+                              tooltip: l10n.f02RemovePhoto,
+                              onPressed: enabled ? onRemove : null,
+                              style: IconButton.styleFrom(
+                                backgroundColor: FwColors.photoScrim,
+                                foregroundColor: FwColors.surface,
+                                minimumSize: const Size(
+                                  FwSpacing.touchTarget,
+                                  FwSpacing.touchTarget,
+                                ),
+                              ),
+                              icon: const Icon(Icons.close),
+                            ),
+                          ],
                         ),
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(height: FwSpacing.s1),
+              Text(
+                l10n.f02PhotoGuidance,
+                style: textTheme.bodySmall?.copyWith(color: FwColors.inkSoft),
+              ),
+            ],
           ),
         if (errorText != null) ...[
           const SizedBox(height: FwSpacing.s1),
@@ -943,4 +964,38 @@ class _PhotoPanel extends StatelessWidget {
       ],
     );
   }
+}
+
+class _DashedBorderPainter extends CustomPainter {
+  const _DashedBorderPainter({required this.color, required this.radius});
+
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1.5
+      ..style = PaintingStyle.stroke;
+    final rrect = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(radius),
+    );
+    final path = Path()..addRRect(rrect);
+    const dash = 6.0;
+    const gap = 5.0;
+    for (final metric in path.computeMetrics()) {
+      var distance = 0.0;
+      while (distance < metric.length) {
+        final next = (distance + dash).clamp(0.0, metric.length);
+        canvas.drawPath(metric.extractPath(distance, next), paint);
+        distance += dash + gap;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedBorderPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.radius != radius;
 }

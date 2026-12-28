@@ -35,7 +35,10 @@ class FwStatusPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(FwRadius.pill),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: FwSpacing.s1),
+        padding: const EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: FwSpacing.s1,
+        ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -43,10 +46,7 @@ class FwStatusPill extends StatelessWidget {
               SizedBox(
                 width: 12,
                 height: 12,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: fg,
-                ),
+                child: CircularProgressIndicator(strokeWidth: 2, color: fg),
               ),
               const SizedBox(width: 6),
             ],

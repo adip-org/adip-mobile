@@ -54,6 +54,8 @@ class ReferralSummary {
   final AssessmentSnapshot? assessment;
   final WorkerReplySnapshot? workerReply;
 
+  String get shortRef => 'FW-${caseId.substring(0, 6).toUpperCase()}';
+
   bool get isAnswered => status == ReferralCaseStatus.answered;
 }
 

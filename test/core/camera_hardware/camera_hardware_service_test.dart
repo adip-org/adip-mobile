@@ -7,9 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:adip_mobile/core/camera_hardware/camera_hardware.dart';
 
 class _StubCameraProvider implements CameraProvider {
-  _StubCameraProvider({
-    this.permission = CameraPermissionStatus.granted,
-  });
+  _StubCameraProvider({this.permission = CameraPermissionStatus.granted});
 
   final CameraPermissionStatus permission;
   final List<CameraDevice> devices = const [
@@ -40,7 +38,8 @@ class _StubCameraProvider implements CameraProvider {
   CameraDevice? get activeCamera => _active;
 
   @override
-  Future<CameraPermissionStatus> checkAndRequestPermission() async => permission;
+  Future<CameraPermissionStatus> checkAndRequestPermission() async =>
+      permission;
 
   @override
   Future<List<CameraDevice>> enumerateCameras() async => devices;
@@ -82,25 +81,28 @@ class _StubCameraProvider implements CameraProvider {
 }
 
 void main() {
-  test('CameraHardwareService initializes, switches, captures, and disposes', () async {
-    final provider = _StubCameraProvider();
-    final service = CameraHardwareService(provider: provider);
+  test(
+    'CameraHardwareService initializes, switches, captures, and disposes',
+    () async {
+      final provider = _StubCameraProvider();
+      final service = CameraHardwareService(provider: provider);
 
-    await service.initialize();
-    expect(service.status, CameraStatus.ready);
-    expect(service.activeCamera?.id, 'cam-back');
-    expect(service.canSwitchCamera, isTrue);
+      await service.initialize();
+      expect(service.status, CameraStatus.ready);
+      expect(service.activeCamera?.id, 'cam-back');
+      expect(service.canSwitchCamera, isTrue);
 
-    await service.switchToNextCamera();
-    expect(service.activeCamera?.id, 'cam-front');
+      await service.switchToNextCamera();
+      expect(service.activeCamera?.id, 'cam-front');
 
-    final image = await service.captureImage();
-    expect(image.deviceId, 'cam-front');
-    expect(image.mimeType, 'image/jpeg');
+      final image = await service.captureImage();
+      expect(image.deviceId, 'cam-front');
+      expect(image.mimeType, 'image/jpeg');
 
-    await service.dispose();
-    expect(provider.disposed, isTrue);
-  });
+      await service.dispose();
+      expect(provider.disposed, isTrue);
+    },
+  );
 
   test('CameraHardwareService throws permissionDenied when denied', () async {
     final provider = _StubCameraProvider(
@@ -146,7 +148,9 @@ void main() {
     await service.initialize();
 
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: CameraPreview(service: service))),
+      MaterialApp(
+        home: Scaffold(body: CameraPreview(service: service)),
+      ),
     );
 
     expect(find.byKey(const Key('stub-preview')), findsOneWidget);

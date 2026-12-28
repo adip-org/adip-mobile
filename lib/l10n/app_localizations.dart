@@ -2076,6 +2076,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Afan Oromo'**
   String get langOromoSub;
+
+  /// No description provided for @navReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get navReview;
+
+  /// No description provided for @e01AssignedArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned area: {area}'**
+  String e01AssignedArea(String area);
+
+  /// No description provided for @e01WaitingForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get e01WaitingForYou;
+
+  /// No description provided for @e01ThisPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'This period'**
+  String get e01ThisPeriod;
+
+  /// No description provided for @e01AnsweredCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered cases'**
+  String get e01AnsweredCases;
+
+  /// No description provided for @e01ReviewCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Review cases'**
+  String get e01ReviewCases;
+
+  /// No description provided for @e01LatestPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest pending'**
+  String get e01LatestPending;
+
+  /// No description provided for @e01NoPendingCases.
+  ///
+  /// In en, this message translates to:
+  /// **'No cases waiting for review.'**
+  String get e01NoPendingCases;
+
+  /// No description provided for @e01OpenReportsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Open reports'**
+  String get e01OpenReportsLink;
+
+  /// No description provided for @e02Heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Review cases'**
+  String get e02Heading;
+
+  /// No description provided for @e02PendingReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending review'**
+  String get e02PendingReview;
+
+  /// No description provided for @e02ReferredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Referred'**
+  String get e02ReferredLabel;
+
+  /// No description provided for @e02ReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get e02ReasonLabel;
+
+  /// No description provided for @e02ReasonAiUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'AI uncertain'**
+  String get e02ReasonAiUncertain;
+
+  /// No description provided for @e02ReasonAiUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'AI unsupported'**
+  String get e02ReasonAiUnsupported;
+
+  /// No description provided for @e02ReasonAiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'AI unavailable'**
+  String get e02ReasonAiFailed;
+
+  /// No description provided for @e02ReasonFarmerRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer requested'**
+  String get e02ReasonFarmerRequested;
+
+  /// No description provided for @e02EmptyPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No cases waiting for review.'**
+  String get e02EmptyPendingTitle;
+
+  /// No description provided for @e02EmptyPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'New referrals from your woreda will show here.'**
+  String get e02EmptyPendingBody;
+
+  /// No description provided for @e02EmptyAnsweredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No answered cases yet'**
+  String get e02EmptyAnsweredTitle;
+
+  /// No description provided for @e02EmptyAnsweredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases you have replied to will show up here.'**
+  String get e02EmptyAnsweredBody;
+
+  /// No description provided for @e03PreliminaryOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Preliminary AI outcome'**
+  String get e03PreliminaryOutcome;
+
+  /// No description provided for @e03ReplyToFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to farmer'**
+  String get e03ReplyToFarmer;
+
+  /// No description provided for @e03ResponseType.
+  ///
+  /// In en, this message translates to:
+  /// **'Response type'**
+  String get e03ResponseType;
+
+  /// No description provided for @e03ChooseResponseType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a response type'**
+  String get e03ChooseResponseType;
+
+  /// No description provided for @e03MessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your reply'**
+  String get e03MessageHint;
+
+  /// No description provided for @e03MessageHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain the next step in plain language.'**
+  String get e03MessageHelper;
+
+  /// No description provided for @e03ReferralSummaryLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral reason: {reason}. Farmer said: {symptoms}'**
+  String e03ReferralSummaryLine(String reason, String symptoms);
+
+  /// No description provided for @e03SentHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply sent.'**
+  String get e03SentHeading;
+
+  /// No description provided for @e03SentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer will see it in the app.'**
+  String get e03SentSubtitle;
+
+  /// No description provided for @e03YourReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reply'**
+  String get e03YourReply;
+
+  /// No description provided for @e03SentMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{action}, sent {timestamp}'**
+  String e03SentMeta(String action, String timestamp);
+
+  /// No description provided for @e03BackToQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to queue'**
+  String get e03BackToQueue;
+
+  /// No description provided for @e03ViewDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'View dashboard'**
+  String get e03ViewDashboard;
+
+  /// No description provided for @e03ReviewCaseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review case'**
+  String get e03ReviewCaseSubtitle;
+
+  /// No description provided for @e04WaitingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get e04WaitingShort;
+
+  /// No description provided for @e04StatusPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Status: {status}'**
+  String e04StatusPill(String status);
 }
 
 class _AppLocalizationsDelegate

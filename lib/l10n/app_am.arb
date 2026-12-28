@@ -419,5 +419,64 @@
   "langContinue": "ቀጥል",
   "langEnglishSub": "እንግሊዝኛ",
   "langAmharicSub": "አማርኛ",
-  "langOromoSub": "አፋን ኦሮሞ"
+  "langOromoSub": "አፋን ኦሮሞ",
+  "navReview": "ግምገማ",
+  "e01AssignedArea": "የተመደበ አካባቢ፦ {area}",
+  "@e01AssignedArea": {
+    "placeholders": {
+      "area": { "type": "String" }
+    }
+  },
+  "e01WaitingForYou": "እርስዎን በመጠባበቅ ላይ",
+  "e01ThisPeriod": "በዚህ ጊዜ",
+  "e01AnsweredCases": "የተመለሱ ጉዳዮች",
+  "e01ReviewCases": "ጉዳዮችን ገምግም",
+  "e01LatestPending": "የቅርብ ጊዜ በመጠባበቅ ላይ",
+  "e01NoPendingCases": "ግምገማ የሚጠብቅ ጉዳይ የለም።",
+  "e01OpenReportsLink": "ሪፖርቶችን ክፈት",
+  "e02Heading": "ጉዳዮችን ገምግም",
+  "e02PendingReview": "ግምገማ በመጠባበቅ ላይ",
+  "e02ReferredLabel": "የተመራ",
+  "e02ReasonLabel": "ምክንያት",
+  "e02ReasonAiUncertain": "AI እርግጠኛ አይደለም",
+  "e02ReasonAiUnsupported": "AI አይደግፍም",
+  "e02ReasonAiFailed": "AI አይገኝም",
+  "e02ReasonFarmerRequested": "ገበሬው ጠይቋል",
+  "e02EmptyPendingTitle": "ግምገማ የሚጠብቅ ጉዳይ የለም።",
+  "e02EmptyPendingBody": "ከወረዳዎ የሚመጡ አዳዲስ የተመሩ ጉዳዮች እዚህ ይታያሉ።",
+  "e02EmptyAnsweredTitle": "እስካሁን የተመለሰ ጉዳይ የለም",
+  "e02EmptyAnsweredBody": "መልስ የሰጡባቸው ጉዳዮች እዚህ ይታያሉ።",
+  "e03PreliminaryOutcome": "ቀዳሚ የAI ውጤት",
+  "e03ReplyToFarmer": "ለገበሬው መልስ ይስጡ",
+  "e03ResponseType": "የመልስ አይነት",
+  "e03ChooseResponseType": "የመልስ አይነት ይምረጡ",
+  "e03MessageHint": "መልስዎን ይጻፉ",
+  "e03MessageHelper": "ቀጣዩን እርምጃ በግልጽ ቋንቋ ያብራሩ።",
+  "e03ReferralSummaryLine": "የተመራበት ምክንያት፦ {reason}። ገበሬው ያለው፦ {symptoms}",
+  "@e03ReferralSummaryLine": {
+    "placeholders": {
+      "reason": { "type": "String" },
+      "symptoms": { "type": "String" }
+    }
+  },
+  "e03SentHeading": "መልስ ተልኳል።",
+  "e03SentSubtitle": "ገበሬው በመተግበሪያው ውስጥ ያየዋል።",
+  "e03YourReply": "የእርስዎ መልስ",
+  "e03SentMeta": "{action}፣ ተልኳል {timestamp}",
+  "@e03SentMeta": {
+    "placeholders": {
+      "action": { "type": "String" },
+      "timestamp": { "type": "String" }
+    }
+  },
+  "e03BackToQueue": "ወደ ወረፋው ተመለስ",
+  "e03ViewDashboard": "ዳሽቦርድ ይመልከቱ",
+  "e03ReviewCaseSubtitle": "ጉዳዩን ገምግም",
+  "e04WaitingShort": "በመጠባበቅ ላይ",
+  "e04StatusPill": "ሁኔታ፦ {status}",
+  "@e04StatusPill": {
+    "placeholders": {
+      "status": { "type": "String" }
+    }
+  }
 }

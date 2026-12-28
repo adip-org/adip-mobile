@@ -59,8 +59,6 @@ Widget buildCaseThumbnail({
     decoration: BoxDecoration(
       color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
     ),
-    child: const Center(
-      child: Icon(Icons.eco_outlined, size: 32),
-    ),
+    child: const Center(child: Icon(Icons.eco_outlined, size: 32)),
   );
 }

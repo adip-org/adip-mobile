@@ -34,15 +34,18 @@ void main() {
     expect(resized[3], 255);
   });
 
-  test('NativeImageOps returns input buffer unchanged when dimensions match', () {
-    final buf = Uint8List.fromList([1, 2, 3, 4]);
-    final out = NativeImageOps.instance.resizeRgbaBilinear(
-      src: buf,
-      srcWidth: 1,
-      srcHeight: 1,
-      dstWidth: 1,
-      dstHeight: 1,
-    );
-    expect(identical(out, buf), isTrue);
-  });
+  test(
+    'NativeImageOps returns input buffer unchanged when dimensions match',
+    () {
+      final buf = Uint8List.fromList([1, 2, 3, 4]);
+      final out = NativeImageOps.instance.resizeRgbaBilinear(
+        src: buf,
+        srcWidth: 1,
+        srcHeight: 1,
+        dstWidth: 1,
+        dstHeight: 1,
+      );
+      expect(identical(out, buf), isTrue);
+    },
+  );
 }

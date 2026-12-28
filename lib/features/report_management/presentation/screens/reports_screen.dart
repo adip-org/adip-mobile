@@ -9,13 +9,17 @@ import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/network/app_failure.dart';
+import '../../../../core/widgets/fw_centered_empty_state.dart';
 import '../../../../core/widgets/fw_expert_bottom_nav.dart';
 import '../../../../core/widgets/fw_message_banner.dart';
 import '../../../../core/widgets/fw_state_card.dart';
-import '../../../../core/widgets/fw_status_pill.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/session_provider.dart';
 import '../../../crop_reporting/presentation/providers/crop_providers.dart';
+import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
+import '../../../expert_dashboard/presentation/widgets/expert_sign_out.dart';
+import '../../../expert_review/data/models/referral.dart';
+import '../../../expert_review/presentation/providers/referral_queue_provider.dart';
 import '../../data/models/report_models.dart';
 import '../providers/report_providers.dart';
 import '../widgets/report_export_ready_sheet.dart';
@@ -56,6 +60,18 @@ class ReportsScreen extends ConsumerWidget {
 
     final data = dashboardAsync.asData?.value;
     final summary = data?.summary;
+    final referralByCaseId = <String, ReferralSummary>{};
+    final queueItems = ref
+        .watch(referralQueueProvider)
+        .asData
+        ?.value
+        .page
+        ?.items;
+    if (queueItems != null) {
+      for (final refItem in queueItems) {
+        referralByCaseId[refItem.caseId] = refItem;
+      }
+    }
     final hasExportableCases =
         filter.isValid &&
         data != null &&
@@ -73,16 +89,20 @@ class ReportsScreen extends ConsumerWidget {
         onHomeTap: () => context.go(Routes.expertHome),
         onReviewTap: () => context.go(Routes.expertReferrals),
         onReportsTap: () {},
-        onAccountTap: () => _confirmSignOut(context, ref),
+        onAccountTap: () => confirmExpertSignOut(context, ref),
       ),
       body: RefreshIndicator(
-        onRefresh: () => ref.read(reportDashboardProvider.notifier).refresh(),
+        onRefresh: () => Future.wait([
+          ref.read(reportDashboardProvider.notifier).refresh(),
+          ref.read(referralQueueProvider.notifier).refresh(),
+        ]),
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverToBoxAdapter(
               child: _ForestReportsHeader(
                 woredaLabel: woredaLabel,
+                filter: filter,
                 summary: summary,
                 hasCustomFilter: hasCustomFilter,
                 onFilterTap: () => _openFilterSheet(context, ref, filter),
@@ -92,18 +112,13 @@ class ReportsScreen extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   FwSpacing.page,
-                  FwSpacing.s4,
+                  FwSpacing.s2,
                   FwSpacing.page,
                   FwSpacing.s6,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _ActiveFilterStrip(
-                      filter: filter,
-                      onTap: () => _openFilterSheet(context, ref, filter),
-                    ),
-                    const SizedBox(height: FwSpacing.s3),
                     if (!filter.isValid) ...[
                       FwMessageBanner(
                         message: l10n.e04InvalidDateRange,
@@ -127,28 +142,6 @@ class ReportsScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: FwSpacing.s3),
                     ],
-                    FilledButton.icon(
-                      onPressed: hasExportableCases && !exportState.isExporting
-                          ? () =>
-                                _handleExport(context, ref, filter, exportCount)
-                          : null,
-                      icon: exportState.isExporting
-                          ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: FwColors.surface,
-                              ),
-                            )
-                          : const Icon(Icons.download_outlined),
-                      label: Text(
-                        exportState.isExporting
-                            ? l10n.e04Exporting
-                            : l10n.e04ExportExcel,
-                      ),
-                    ),
-                    const SizedBox(height: FwSpacing.s4),
                     dashboardAsync.when(
                       loading: () => const Padding(
                         padding: EdgeInsets.symmetric(vertical: FwSpacing.s8),
@@ -175,17 +168,23 @@ class ReportsScreen extends ConsumerWidget {
                       },
                       data: (data) {
                         if (!data.summary.hasCases && data.rows.isEmpty) {
-                          return FwStateCard(
-                            icon: Icons.inbox_outlined,
-                            title: l10n.e04EmptyTitle,
-                            body: l10n.e04EmptyBody,
-                            actionLabel: l10n.e04ResetFilters,
-                            onAction: () {
-                              ref.read(reportFilterProvider.notifier).reset();
-                              ref
-                                  .read(reportExportProvider.notifier)
-                                  .clearMessages();
-                            },
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: FwSpacing.s6,
+                            ),
+                            child: FwCenteredEmptyState(
+                              icon: const Icon(Icons.filter_alt_outlined),
+                              title: l10n.e04EmptyTitle,
+                              body: l10n.e04EmptyBody,
+                              actionLabel: l10n.e04ResetFilters,
+                              secondaryAction: true,
+                              onAction: () {
+                                ref.read(reportFilterProvider.notifier).reset();
+                                ref
+                                    .read(reportExportProvider.notifier)
+                                    .clearMessages();
+                              },
+                            ),
                           );
                         }
 
@@ -197,19 +196,30 @@ class ReportsScreen extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             if (data.cropBreakdown.isNotEmpty) ...[
-                              _CropBreakdownCard(breakdown: data.cropBreakdown),
+                              _CropBreakdownCard(
+                                breakdown: data.cropBreakdown,
+                                rows: data.rows,
+                              ),
                               const SizedBox(height: FwSpacing.s4),
                             ],
                             Text(
                               l10n.e04MatchingCases(matchTotal),
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(color: FwColors.forest),
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(color: FwColors.inkSoft),
                             ),
                             const SizedBox(height: FwSpacing.s2),
                             for (final row in data.rows) ...[
                               _ReportCaseTile(
                                 row: row,
                                 dateFormat: _rowDateFormat,
+                                photoId: referralByCaseId[row.caseId]?.photoId,
+                                onTap: referralByCaseId[row.caseId] == null
+                                    ? null
+                                    : () => context.push(
+                                        Routes.expertReferralPath(
+                                          referralByCaseId[row.caseId]!.id,
+                                        ),
+                                      ),
                               ),
                               const SizedBox(height: FwSpacing.s2),
                             ],
@@ -244,6 +254,32 @@ class ReportsScreen extends ConsumerWidget {
                           ],
                         );
                       },
+                    ),
+                    const SizedBox(height: FwSpacing.s4),
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        disabledBackgroundColor: FwColors.fieldTint,
+                        disabledForegroundColor: FwColors.inkSoft,
+                      ),
+                      onPressed: hasExportableCases && !exportState.isExporting
+                          ? () =>
+                                _handleExport(context, ref, filter, exportCount)
+                          : null,
+                      icon: exportState.isExporting
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: FwColors.surface,
+                              ),
+                            )
+                          : const Icon(Icons.download_outlined),
+                      label: Text(
+                        exportState.isExporting
+                            ? l10n.e04Exporting
+                            : l10n.e04ExportExcel,
+                      ),
                     ),
                   ],
                 ),
@@ -298,153 +334,22 @@ class ReportsScreen extends ConsumerWidget {
           ReportExportReadySheet(file: file, totalCount: totalCount),
     );
   }
-
-  Future<void> _confirmSignOut(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context);
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.signOutDialogTitle),
-        content: Text(l10n.signOutDialogBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.signOutStaySignedIn),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(l10n.signOut),
-          ),
-        ],
-      ),
-    );
-    if (confirmed == true) {
-      await ref.read(reportFileSharerProvider).clearCachedReports();
-      await ref.read(sessionProvider.notifier).signOut();
-    }
-  }
 }
 
 class _ForestReportsHeader extends StatelessWidget {
   const _ForestReportsHeader({
     required this.woredaLabel,
+    required this.filter,
     required this.summary,
     required this.hasCustomFilter,
     required this.onFilterTap,
   });
 
   final String woredaLabel;
+  final ReportFilter filter;
   final ReportSummary? summary;
   final bool hasCustomFilter;
   final VoidCallback onFilterTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-
-    return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: FwColors.forest,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            FwSpacing.page,
-            FwSpacing.s3,
-            FwSpacing.page,
-            FwSpacing.s5,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l10n.e04Title,
-                          style: textTheme.headlineSmall?.copyWith(
-                            color: FwColors.mist,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          woredaLabel,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: textTheme.bodySmall?.copyWith(
-                            color: FwColors.mistSoft,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: FwSpacing.s2),
-                  InkWell(
-                    onTap: onFilterTap,
-                    borderRadius: BorderRadius.circular(FwRadius.pill),
-                    child: Ink(
-                      decoration: BoxDecoration(
-                        color: FwColors.forestRaised,
-                        borderRadius: BorderRadius.circular(FwRadius.pill),
-                        border: Border.all(color: FwColors.forestLine),
-                      ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: FwSpacing.s3,
-                        vertical: FwSpacing.s2,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.tune,
-                            size: 18,
-                            color: FwColors.mist,
-                          ),
-                          const SizedBox(width: FwSpacing.s1),
-                          Text(
-                            l10n.e04FilterButton,
-                            style: textTheme.labelMedium?.copyWith(
-                              color: FwColors.mist,
-                            ),
-                          ),
-                          if (hasCustomFilter) ...[
-                            const SizedBox(width: 6),
-                            Container(
-                              width: 7,
-                              height: 7,
-                              decoration: const BoxDecoration(
-                                color: FwColors.sprout,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: FwSpacing.s4),
-              ReportSummaryTiles(summary: summary, onDark: true),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ActiveFilterStrip extends StatelessWidget {
-  const _ActiveFilterStrip({required this.filter, required this.onTap});
-
-  final ReportFilter filter;
-  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -458,38 +363,161 @@ class _ActiveFilterStrip extends StatelessWidget {
       ReportStatusFilter.answered => l10n.e04StatusAnswered,
     };
 
+    return DecoratedBox(
+      decoration: const BoxDecoration(color: FwColors.forest),
+      child: Column(
+        children: [
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                FwSpacing.page,
+                FwSpacing.s3,
+                FwSpacing.page,
+                FwSpacing.s5,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.e04Title,
+                              style: textTheme.headlineSmall?.copyWith(
+                                color: FwColors.mist,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              woredaLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme.bodySmall?.copyWith(
+                                color: FwColors.mistMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: FwSpacing.s2),
+                      IconButton(
+                        tooltip: l10n.e04FilterButton,
+                        onPressed: onFilterTap,
+                        style: IconButton.styleFrom(
+                          minimumSize: const Size(
+                            FwSpacing.touchTarget,
+                            FwSpacing.touchTarget,
+                          ),
+                          shape: const CircleBorder(
+                            side: BorderSide(color: FwColors.forestLine),
+                          ),
+                          foregroundColor: FwColors.mist,
+                        ),
+                        icon: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            const Icon(Icons.filter_alt_outlined),
+                            if (hasCustomFilter)
+                              Positioned(
+                                right: -2,
+                                top: -2,
+                                child: Container(
+                                  width: 8,
+                                  height: 8,
+                                  decoration: const BoxDecoration(
+                                    color: FwColors.sprout,
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: FwSpacing.s3),
+                  Wrap(
+                    spacing: FwSpacing.s2,
+                    runSpacing: FwSpacing.s2,
+                    children: [
+                      _HeaderFilterChip(
+                        icon: Icons.calendar_today_outlined,
+                        iconColor: FwColors.sprout,
+                        label: '$fromStr – $toStr',
+                        onTap: onFilterTap,
+                      ),
+                      _HeaderFilterChip(
+                        label: l10n.e04StatusPill(statusStr),
+                        onTap: onFilterTap,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: FwSpacing.s3),
+                  ReportSummaryTiles(
+                    summary: summary,
+                    onDark: true,
+                    pendingSubtitle: l10n.e04WaitingShort,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Container(
+            height: 20,
+            decoration: const BoxDecoration(
+              color: FwColors.mist,
+              borderRadius: FwRadius.sheetTop,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeaderFilterChip extends StatelessWidget {
+  const _HeaderFilterChip({
+    this.icon,
+    this.iconColor,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData? icon;
+  final Color? iconColor;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: FwRadius.cardAll,
+      borderRadius: FwRadius.controlAll,
       child: Ink(
         decoration: BoxDecoration(
-          color: FwColors.surface,
-          borderRadius: FwRadius.cardAll,
-          border: Border.all(color: FwColors.line),
+          borderRadius: FwRadius.controlAll,
+          border: Border.all(color: FwColors.forestLine),
         ),
         padding: const EdgeInsets.symmetric(
           horizontal: FwSpacing.s3,
           vertical: FwSpacing.s2,
         ),
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.date_range_outlined,
-              size: 18,
-              color: FwColors.inkMuted,
-            ),
-            const SizedBox(width: FwSpacing.s2),
-            Expanded(
-              child: Text(
-                '$fromStr – $toStr · $statusStr',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: textTheme.bodySmall?.copyWith(color: FwColors.forest),
-              ),
-            ),
+            if (icon != null) ...[
+              Icon(icon, size: 16, color: iconColor ?? FwColors.mist),
+              const SizedBox(width: FwSpacing.s2),
+            ],
             Text(
-              l10n.e04FilterButton,
-              style: textTheme.labelMedium?.copyWith(color: FwColors.field),
+              label,
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(color: FwColors.mist),
             ),
           ],
         ),
@@ -499,15 +527,32 @@ class _ActiveFilterStrip extends StatelessWidget {
 }
 
 class _CropBreakdownCard extends StatelessWidget {
-  const _CropBreakdownCard({required this.breakdown});
+  const _CropBreakdownCard({required this.breakdown, required this.rows});
 
   final List<CropCaseBreakdown> breakdown;
+  final List<ReportRow> rows;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final maxCount = breakdown.first.count;
+
+    final splitByCrop = <String, ({int answered, int early})>{};
+    for (final row in rows) {
+      final current = splitByCrop[row.cropName] ?? (answered: 0, early: 0);
+      if (row.status == 'answered') {
+        splitByCrop[row.cropName] = (
+          answered: current.answered + 1,
+          early: current.early,
+        );
+      } else {
+        splitByCrop[row.cropName] = (
+          answered: current.answered,
+          early: current.early + 1,
+        );
+      }
+    }
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -520,16 +565,31 @@ class _CropBreakdownCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              l10n.e04CropsHeading,
-              style: textTheme.titleMedium?.copyWith(color: FwColors.forest),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.e04CropsHeading,
+                    style: textTheme.titleMedium?.copyWith(
+                      color: FwColors.forest,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: FwSpacing.s2),
+                _LegendDot(
+                  color: FwColors.field,
+                  label: l10n.e04StatusAnswered,
+                ),
+                const SizedBox(width: FwSpacing.s3),
+                _LegendDot(color: FwColors.line, label: l10n.e04StatusAssessed),
+              ],
             ),
             const SizedBox(height: FwSpacing.s3),
             for (var i = 0; i < breakdown.length; i++) ...[
               _CropBarRow(
                 item: breakdown[i],
                 maxCount: maxCount,
-                isPrimary: i == 0,
+                split: splitByCrop[breakdown[i].cropName],
               ),
               if (i < breakdown.length - 1)
                 const SizedBox(height: FwSpacing.s3),
@@ -541,64 +601,113 @@ class _CropBreakdownCard extends StatelessWidget {
   }
 }
 
-class _CropBarRow extends StatelessWidget {
-  const _CropBarRow({
-    required this.item,
-    required this.maxCount,
-    required this.isPrimary,
-  });
+class _LegendDot extends StatelessWidget {
+  const _LegendDot({required this.color, required this.label});
 
-  final CropCaseBreakdown item;
-  final int maxCount;
-  final bool isPrimary;
+  final Color color;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    final ratio = maxCount <= 0 ? 0.0 : (item.count / maxCount).clamp(0.0, 1.0);
-    final countLabel = item.count == 1
-        ? l10n.e04OneCase
-        : l10n.e04ManyCases(item.count);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                item.cropName,
-                style: textTheme.bodyMedium?.copyWith(color: FwColors.forest),
-              ),
-            ),
-            Text(
-              countLabel,
-              style: textTheme.labelMedium?.copyWith(color: FwColors.inkMuted),
-            ),
-          ],
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(3),
+          ),
         ),
-        const SizedBox(height: FwSpacing.s1),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(FwRadius.pill),
+        const SizedBox(width: FwSpacing.s1),
+        Text(
+          label,
+          style: Theme.of(
+            context,
+          ).textTheme.labelSmall?.copyWith(color: FwColors.inkSoft),
+        ),
+      ],
+    );
+  }
+}
+
+class _CropBarRow extends StatelessWidget {
+  const _CropBarRow({required this.item, required this.maxCount, this.split});
+
+  final CropCaseBreakdown item;
+  final int maxCount;
+  final ({int answered, int early})? split;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final ratio = maxCount <= 0
+        ? 0.0
+        : ((item.count / maxCount) * 0.78).clamp(0.0, 0.78);
+    final splitTotal = (split?.answered ?? 0) + (split?.early ?? 0);
+    final answeredFlex = splitTotal > 0 ? split!.answered : item.count;
+    final earlyFlex = splitTotal > 0 ? split!.early : 0;
+
+    return Row(
+      children: [
+        SizedBox(
+          width: 72,
+          child: Text(
+            item.cropName,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: textTheme.bodySmall?.copyWith(color: FwColors.inkMuted),
+          ),
+        ),
+        const SizedBox(width: FwSpacing.s2),
+        Expanded(
           child: SizedBox(
-            height: 8,
-            child: DecoratedBox(
-              decoration: const BoxDecoration(color: FwColors.mist),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: FractionallySizedBox(
-                  widthFactor: ratio,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: isPrimary ? FwColors.field : FwColors.forest,
-                      borderRadius: BorderRadius.circular(FwRadius.pill),
-                    ),
-                    child: const SizedBox.expand(),
-                  ),
+            height: 12,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: FractionallySizedBox(
+                widthFactor: ratio,
+                heightFactor: 1,
+                child: Row(
+                  children: [
+                    if (answeredFlex > 0)
+                      Expanded(
+                        flex: answeredFlex,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: FwColors.field,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: const SizedBox.expand(),
+                        ),
+                      ),
+                    if (answeredFlex > 0 && earlyFlex > 0)
+                      const SizedBox(width: 4),
+                    if (earlyFlex > 0)
+                      Expanded(
+                        flex: earlyFlex,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: FwColors.line,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: const SizedBox.expand(),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ),
+          ),
+        ),
+        const SizedBox(width: FwSpacing.s2),
+        SizedBox(
+          width: 28,
+          child: Text(
+            '${item.count}',
+            textAlign: TextAlign.right,
+            style: textTheme.bodySmall?.copyWith(color: FwColors.forest),
           ),
         ),
       ],
@@ -607,75 +716,133 @@ class _CropBarRow extends StatelessWidget {
 }
 
 class _ReportCaseTile extends StatelessWidget {
-  const _ReportCaseTile({required this.row, required this.dateFormat});
+  const _ReportCaseTile({
+    required this.row,
+    required this.dateFormat,
+    this.photoId,
+    this.onTap,
+  });
 
   final ReportRow row;
   final DateFormat dateFormat;
+  final String? photoId;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final (statusLabel, tone) = switch (row.status) {
-      'referred' => (l10n.e04StatusReferred, FwStatusTone.attention),
-      'answered' => (l10n.e04StatusAnswered, FwStatusTone.done),
-      'assessed' => (l10n.e04StatusAssessed, FwStatusTone.pending),
-      _ => (l10n.e04StatusSubmitted, FwStatusTone.neutral),
+    final statusLabel = switch (row.status) {
+      'referred' => l10n.e04StatusReferred,
+      'answered' => l10n.e04StatusAnswered,
+      'assessed' => l10n.e04StatusAssessed,
+      _ => l10n.e04StatusSubmitted,
     };
     final localCreated = row.createdAt.toUtc().add(
       ReportFilter.addisAbabaOffset,
     );
+    final metaText = row.replySeconds != null
+        ? l10n.e04ReplyDuration(formatReplyDuration(row.replySeconds))
+        : dateFormat.format(localCreated);
+
+    return Material(
+      color: FwColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: FwRadius.controlAll,
+        side: BorderSide(color: FwColors.line),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: FwSpacing.s3,
+            vertical: FwSpacing.s3,
+          ),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: CasePhotoImage.byId(
+                    caseId: row.caseId,
+                    photoId: photoId,
+                    fit: BoxFit.cover,
+                    cacheWidth: 200,
+                    placeholderIconSize: 20,
+                    showIconWhileLoading: true,
+                  ),
+                ),
+              ),
+              const SizedBox(width: FwSpacing.s3),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${row.cropName}, ${row.shortRef}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.titleSmall?.copyWith(
+                        color: FwColors.forest,
+                      ),
+                    ),
+                    Text(
+                      metaText,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: FwColors.inkSoft,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: FwSpacing.s2),
+              _ReportStatusChip(status: row.status, label: statusLabel),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ReportStatusChip extends StatelessWidget {
+  const _ReportStatusChip({required this.status, required this.label});
+
+  final String status;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final (bg, border, fg) = switch (status) {
+      'answered' => (FwColors.surface, FwColors.line, FwColors.inkMuted),
+      'assessed' => (
+        FwColors.fieldTint,
+        FwColors.fieldTint,
+        FwColors.fieldDeep,
+      ),
+      'referred' => (FwColors.sprout, FwColors.field, FwColors.forest),
+      _ => (FwColors.mist, FwColors.line, FwColors.inkMuted),
+    };
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: FwColors.surface,
-        borderRadius: FwRadius.cardAll,
-        border: Border.all(color: FwColors.line),
+        color: bg,
+        borderRadius: BorderRadius.circular(FwRadius.pill),
+        border: Border.all(color: border),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(FwSpacing.s3),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    '${row.cropName}  ${row.shortRef}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: textTheme.titleSmall?.copyWith(
-                      color: FwColors.forest,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: FwSpacing.s2),
-                FwStatusPill(label: statusLabel, tone: tone),
-              ],
-            ),
-            const SizedBox(height: FwSpacing.s2),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    dateFormat.format(localCreated),
-                    style: textTheme.bodySmall?.copyWith(
-                      color: FwColors.inkMuted,
-                    ),
-                  ),
-                ),
-                if (row.replySeconds != null)
-                  Text(
-                    l10n.e04ReplyDuration(
-                      formatReplyDuration(row.replySeconds),
-                    ),
-                    style: textTheme.bodySmall?.copyWith(
-                      color: FwColors.forest,
-                    ),
-                  ),
-              ],
-            ),
-          ],
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        child: Text(
+          label,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+            color: fg,
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ),
     );

@@ -10,6 +10,7 @@ import 'package:http_mock_adapter/http_mock_adapter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:adip_mobile/app/theme/fw_theme.dart';
+import 'package:adip_mobile/core/network/app_failure.dart';
 import 'package:adip_mobile/features/case_history/presentation/screens/case_detail_screen.dart';
 import 'package:adip_mobile/features/case_history/presentation/screens/my_cases_screen.dart';
 import 'package:adip_mobile/features/crop_reporting/data/models/crop_models.dart';
@@ -473,6 +474,72 @@ void main() {
       expect(calls, 2);
       expect(find.text('Early answer ready'), findsWidgets);
       expect(find.text('Tomato late blight'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'F03 MyCasesScreen empty state shows centered New crop report primary CTA',
+    (tester) async {
+      await tester.pumpWidget(
+        _wrap(const MyCasesScreen(), repo: _TestCropRepository()),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('No crop reports yet'), findsOneWidget);
+      expect(
+        find.widgetWithText(FilledButton, 'New crop report'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'F04 CaseDetailScreen Overview card switches to AI tab and AI tab exposes Request expert review',
+    (tester) async {
+      await tester.pumpWidget(
+        _wrap(
+          const CaseDetailScreen(
+            caseId: '00000000-0000-4000-8000-000000000022',
+          ),
+          repo: _TestCropRepository(cases: sampleCases),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Overview shows the tappable Preliminary AI feedback summary card
+      await tester.tap(find.text('Early blight'));
+      await tester.pumpAndSettle();
+
+      // Now on AI feedback tab, with Request expert review CTA
+      expect(find.text('What you can do now'), findsOneWidget);
+      expect(
+        find.widgetWithText(FilledButton, 'Request expert review'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'F04 CaseDetailScreen unavailable state shows centered Back to cases action',
+    (tester) async {
+      await tester.pumpWidget(
+        _wrap(
+          const CaseDetailScreen(
+            caseId: '00000000-0000-4000-8000-000000000099',
+          ),
+          repo: _TestCropRepository(
+            onGetCase: (_) async =>
+                throw const AppFailure(FailureKind.notFound),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('This case is unavailable'), findsOneWidget);
+      expect(
+        find.widgetWithText(OutlinedButton, 'Back to cases'),
+        findsOneWidget,
+      );
     },
   );
 }

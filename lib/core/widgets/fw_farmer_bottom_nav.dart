@@ -40,16 +40,17 @@ class FwFarmerBottomNav extends StatelessWidget {
           FwSpacing.s3,
           FwSpacing.s1,
           FwSpacing.s3,
-          FwSpacing.s2,
+          FwSpacing.s3,
         ),
         child: SizedBox(
-          height: 76,
+          height: 82,
           child: Stack(
             clipBehavior: Clip.none,
             alignment: Alignment.bottomCenter,
             children: [
               Container(
-                height: 64,
+                height: 68,
+                padding: const EdgeInsets.symmetric(horizontal: FwSpacing.s1),
                 decoration: BoxDecoration(
                   color: FwColors.surface,
                   borderRadius: BorderRadius.circular(FwRadius.sheet),
@@ -71,7 +72,7 @@ class FwFarmerBottomNav extends StatelessWidget {
                       selected: activeTab == FarmerNavTab.cases,
                       onTap: onCasesTap,
                     ),
-                    const SizedBox(width: 64),
+                    const SizedBox(width: 68),
                     _NavItem(
                       icon: Icons.notifications_outlined,
                       activeIcon: Icons.notifications,
@@ -98,14 +99,16 @@ class FwFarmerBottomNav extends StatelessWidget {
                   label: l10n.navNewReport,
                   child: Material(
                     color: FwColors.field,
-                    shape: const CircleBorder(),
-                    elevation: 2,
+                    shape: const CircleBorder(
+                      side: BorderSide(color: FwColors.mist, width: 5),
+                    ),
+                    elevation: 0,
                     child: InkWell(
                       onTap: onNewReportTap,
                       customBorder: const CircleBorder(),
                       child: const SizedBox(
-                        width: 56,
-                        height: 56,
+                        width: 60,
+                        height: 60,
                         child: Icon(
                           Icons.add,
                           color: FwColors.surface,

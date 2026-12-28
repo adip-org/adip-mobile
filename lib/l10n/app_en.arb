@@ -405,5 +405,64 @@
   "langContinue": "Continue",
   "langEnglishSub": "English",
   "langAmharicSub": "Amharic",
-  "langOromoSub": "Afan Oromo"
+  "langOromoSub": "Afan Oromo",
+  "navReview": "Review",
+  "e01AssignedArea": "Assigned area: {area}",
+  "@e01AssignedArea": {
+    "placeholders": {
+      "area": { "type": "String" }
+    }
+  },
+  "e01WaitingForYou": "Waiting for you",
+  "e01ThisPeriod": "This period",
+  "e01AnsweredCases": "Answered cases",
+  "e01ReviewCases": "Review cases",
+  "e01LatestPending": "Latest pending",
+  "e01NoPendingCases": "No cases waiting for review.",
+  "e01OpenReportsLink": "Open reports",
+  "e02Heading": "Review cases",
+  "e02PendingReview": "Pending review",
+  "e02ReferredLabel": "Referred",
+  "e02ReasonLabel": "Reason",
+  "e02ReasonAiUncertain": "AI uncertain",
+  "e02ReasonAiUnsupported": "AI unsupported",
+  "e02ReasonAiFailed": "AI unavailable",
+  "e02ReasonFarmerRequested": "Farmer requested",
+  "e02EmptyPendingTitle": "No cases waiting for review.",
+  "e02EmptyPendingBody": "New referrals from your woreda will show here.",
+  "e02EmptyAnsweredTitle": "No answered cases yet",
+  "e02EmptyAnsweredBody": "Cases you have replied to will show up here.",
+  "e03PreliminaryOutcome": "Preliminary AI outcome",
+  "e03ReplyToFarmer": "Reply to farmer",
+  "e03ResponseType": "Response type",
+  "e03ChooseResponseType": "Choose a response type",
+  "e03MessageHint": "Write your reply",
+  "e03MessageHelper": "Explain the next step in plain language.",
+  "e03ReferralSummaryLine": "Referral reason: {reason}. Farmer said: {symptoms}",
+  "@e03ReferralSummaryLine": {
+    "placeholders": {
+      "reason": { "type": "String" },
+      "symptoms": { "type": "String" }
+    }
+  },
+  "e03SentHeading": "Reply sent.",
+  "e03SentSubtitle": "The farmer will see it in the app.",
+  "e03YourReply": "Your reply",
+  "e03SentMeta": "{action}, sent {timestamp}",
+  "@e03SentMeta": {
+    "placeholders": {
+      "action": { "type": "String" },
+      "timestamp": { "type": "String" }
+    }
+  },
+  "e03BackToQueue": "Back to queue",
+  "e03ViewDashboard": "View dashboard",
+  "e03ReviewCaseSubtitle": "Review case",
+  "e04WaitingShort": "Waiting",
+  "e04StatusPill": "Status: {status}",
+  "@e04StatusPill": {
+    "placeholders": {
+      "status": { "type": "String" }
+    }
+  }
 }

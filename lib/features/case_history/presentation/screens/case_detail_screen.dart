@@ -10,6 +10,7 @@ import '../../../../app/theme/fw_colors.dart';
 import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/network/app_failure.dart';
+import '../../../../core/widgets/fw_centered_empty_state.dart';
 import '../../../../core/widgets/fw_message_banner.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../core/widgets/fw_status_pill.dart';
@@ -126,23 +127,30 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
           backgroundColor: FwColors.mist,
           appBar: AppBar(
             backgroundColor: FwColors.mist,
+            surfaceTintColor: Colors.transparent,
             leading: BackButton(onPressed: () => _goBack(context)),
           ),
-          body: Padding(
-            padding: const EdgeInsets.all(FwSpacing.page),
-            child: FwStateCard(
-              title: unavailable ? l10n.f04UnavailableTitle : l10n.f01LoadError,
-              body: unavailable
-                  ? l10n.f04UnavailableBody
-                  : l10n.a01ErrorUnavailable,
-              actionLabel: unavailable ? l10n.f04BackToCases : l10n.f01Retry,
-              onAction: unavailable
-                  ? () => context.go(Routes.cases)
-                  : () => ref.invalidate(caseDetailProvider(widget.caseId)),
-              icon: Icons.info_outline,
-              isDanger: !unavailable,
-            ),
-          ),
+          body: unavailable
+              ? FwCenteredEmptyState(
+                  icon: const Icon(Icons.warning_amber_rounded),
+                  title: l10n.f04UnavailableTitle,
+                  body: l10n.f04UnavailableBody,
+                  actionLabel: l10n.f04BackToCases,
+                  secondaryAction: true,
+                  onAction: () => context.go(Routes.cases),
+                )
+              : Padding(
+                  padding: const EdgeInsets.all(FwSpacing.page),
+                  child: FwStateCard(
+                    title: l10n.f01LoadError,
+                    body: l10n.a01ErrorUnavailable,
+                    actionLabel: l10n.f01Retry,
+                    onAction: () =>
+                        ref.invalidate(caseDetailProvider(widget.caseId)),
+                    icon: Icons.info_outline,
+                    isDanger: true,
+                  ),
+                ),
         );
       },
       data: (c) => _buildLoaded(context, c, l10n),
@@ -168,118 +176,239 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
 
     return Scaffold(
       backgroundColor: FwColors.mist,
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: 248 + topInset,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  CasePhotoImage(cropCase: c, cacheWidth: 1024),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          FwColors.photoScrim,
-                          Colors.transparent,
-                          FwColors.photoScrim,
-                        ],
+      body: RefreshIndicator(
+        onRefresh: () => ref.refresh(caseDetailProvider(widget.caseId).future),
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: 256 + topInset,
+                child: ClipRect(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      CasePhotoImage(cropCase: c, cacheWidth: 1024),
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 0,
+                        height: topInset + 92,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                FwColors.forest.withValues(alpha: 0.72),
+                                FwColors.forest.withValues(alpha: 0.42),
+                                Colors.transparent,
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      FwSpacing.page,
-                      topInset + FwSpacing.s6,
-                      FwSpacing.page,
-                      FwSpacing.page,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
+                      const Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: 112,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [Colors.transparent, FwColors.photoScrim],
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          FwSpacing.page,
+                          topInset + FwSpacing.s3,
+                          FwSpacing.page,
+                          FwSpacing.s8 + FwSpacing.s1,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            IconButton(
-                              tooltip: l10n.back,
-                              onPressed: () => _goBack(context),
-                              style: IconButton.styleFrom(
-                                backgroundColor: FwColors.photoScrim,
-                                foregroundColor: FwColors.surface,
-                              ),
-                              icon: const Icon(Icons.arrow_back),
-                            ),
-                            Expanded(
-                              child: Column(
-                                children: [
-                                  Text(
-                                    '${c.cropName} ${c.shortRef}',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium
-                                        ?.copyWith(color: FwColors.surface),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                            Row(
+                              children: [
+                                IconButton(
+                                  tooltip: l10n.back,
+                                  onPressed: () => _goBack(context),
+                                  style: IconButton.styleFrom(
+                                    backgroundColor: FwColors.forest.withValues(
+                                      alpha: 0.65,
+                                    ),
+                                    foregroundColor: FwColors.surface,
                                   ),
-                                  Text(
-                                    subtitleParts.join(', '),
-                                    style: Theme.of(context).textTheme.bodySmall
-                                        ?.copyWith(color: FwColors.mist),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                  icon: const Icon(Icons.arrow_back),
+                                ),
+                                Expanded(
+                                  child: Column(
+                                    children: [
+                                      Text(
+                                        '${c.cropName} ${c.shortRef}',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                              color: FwColors.surface,
+                                              shadows: const [
+                                                Shadow(
+                                                  blurRadius: 6,
+                                                  color: FwColors.photoScrim,
+                                                  offset: Offset(0, 1),
+                                                ),
+                                              ],
+                                            ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      Text(
+                                        subtitleParts.join(', '),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall
+                                            ?.copyWith(
+                                              color: FwColors.mist,
+                                              shadows: const [
+                                                Shadow(
+                                                  blurRadius: 6,
+                                                  color: FwColors.photoScrim,
+                                                  offset: Offset(0, 1),
+                                                ),
+                                              ],
+                                            ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ],
                                   ),
-                                ],
-                              ),
+                                ),
+                                const SizedBox(width: FwSpacing.touchTarget),
+                              ],
                             ),
-                            const SizedBox(width: FwSpacing.touchTarget),
+                            const Spacer(),
+                            FwStatusPill(
+                              label: statusLabel,
+                              tone: tone,
+                              showSpinner: showSpinner,
+                            ),
                           ],
                         ),
-                        const Spacer(),
-                        FwStatusPill(
-                          label: statusLabel,
-                          tone: tone,
-                          showSpinner: showSpinner,
+                      ),
+                      const Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: 24,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: FwColors.mist,
+                            borderRadius: FwRadius.sheetTop,
+                          ),
                         ),
-                        const SizedBox(height: FwSpacing.s2),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
-          ),
-          SliverToBoxAdapter(
-            child: Transform.translate(
-              offset: const Offset(0, -14),
-              child: Container(
-                decoration: const BoxDecoration(
-                  color: FwColors.mist,
-                  borderRadius: FwRadius.sheetTop,
-                ),
+            SliverToBoxAdapter(
+              child: Padding(
                 padding: const EdgeInsets.fromLTRB(
                   FwSpacing.page,
-                  FwSpacing.s4,
+                  FwSpacing.s1,
                   FwSpacing.page,
                   FwSpacing.s8,
                 ),
-                child: c.status == CaseStatus.submitted && !c.referralPending
-                    ? _PendingBody(
-                        cropCase: c,
-                        onRefresh: () =>
-                            ref.invalidate(caseDetailProvider(widget.caseId)),
-                      )
-                    : _TabbedBody(
-                        cropCase: c,
-                        tab: _tab,
-                        onTabChanged: (t) => setState(() => _tab = t),
-                        requestingReview: _requestingReview,
-                        referFailure: _referFailure,
-                        onRequestReview: () => _requestReview(c),
-                      ),
+                child: _TabbedBody(
+                  cropCase: c,
+                  tab: _tab,
+                  onTabChanged: (t) => setState(() => _tab = t),
+                  requestingReview: _requestingReview,
+                  referFailure: _referFailure,
+                  onRequestReview: () => _requestReview(c),
+                  onRefresh: () =>
+                      ref.invalidate(caseDetailProvider(widget.caseId)),
+                ),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CheckingPhotoCard extends StatelessWidget {
+  const _CheckingPhotoCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+
+    return _SurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: const BoxDecoration(
+                  color: FwColors.fieldTint,
+                  shape: BoxShape.circle,
+                ),
+                child: const Center(
+                  child: SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2.5,
+                      color: FwColors.field,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: FwSpacing.s3),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.f04StatusCheckingPhoto,
+                      style: textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.f04CheckingPhotoBody,
+                      style: textTheme.bodySmall?.copyWith(
+                        color: FwColors.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: FwSpacing.s3),
+            child: Divider(height: 1, color: FwColors.line),
+          ),
+          _NextStepRow(
+            icon: Icons.auto_awesome_outlined,
+            text: l10n.f04PreliminaryHeading,
+          ),
+          const SizedBox(height: FwSpacing.s2),
+          _NextStepRow(
+            icon: Icons.chat_bubble_outline,
+            text: l10n.f04NextStepExpert,
           ),
         ],
       ),
@@ -287,54 +416,25 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
   }
 }
 
-class _PendingBody extends StatelessWidget {
-  const _PendingBody({required this.cropCase, required this.onRefresh});
+class _RefreshCaseButton extends StatelessWidget {
+  const _RefreshCaseButton({required this.onPressed});
 
-  final CropCase cropCase;
-  final VoidCallback onRefresh;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _SurfaceCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2.5),
-                  ),
-                  const SizedBox(width: FwSpacing.s3),
-                  Expanded(
-                    child: Text(
-                      l10n.f04StatusCheckingPhoto,
-                      style: textTheme.titleMedium,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: FwSpacing.s2),
-              Text(l10n.f04CheckingPhotoBody, style: textTheme.bodyMedium),
-            ],
-          ),
-        ),
-        const SizedBox(height: FwSpacing.s3),
-        _DescriptionCard(symptoms: cropCase.symptoms),
-        const SizedBox(height: FwSpacing.s4),
-        OutlinedButton.icon(
-          onPressed: onRefresh,
-          icon: const Icon(Icons.refresh),
-          label: Text(l10n.f04Refresh),
-        ),
-      ],
+    return OutlinedButton.icon(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        backgroundColor: FwColors.surface,
+        foregroundColor: FwColors.forest,
+        side: const BorderSide(color: FwColors.line),
+        minimumSize: const Size(double.infinity, 52),
+        shape: const RoundedRectangleBorder(borderRadius: FwRadius.controlAll),
+      ),
+      icon: const Icon(Icons.refresh),
+      label: Text(l10n.f04Refresh),
     );
   }
 }
@@ -347,6 +447,7 @@ class _TabbedBody extends StatelessWidget {
     required this.requestingReview,
     required this.referFailure,
     required this.onRequestReview,
+    required this.onRefresh,
   });
 
   final CropCase cropCase;
@@ -355,6 +456,7 @@ class _TabbedBody extends StatelessWidget {
   final bool requestingReview;
   final AppFailure? referFailure;
   final VoidCallback onRequestReview;
+  final VoidCallback onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -370,7 +472,12 @@ class _TabbedBody extends StatelessWidget {
         ],
         switch (tab) {
           _DetailTab.overview => _buildOverview(context, l10n),
-          _DetailTab.aiFeedback => _AiFeedbackSection(cropCase: cropCase),
+          _DetailTab.aiFeedback => _AiFeedbackSection(
+            cropCase: cropCase,
+            requestingReview: requestingReview,
+            onRequestReview: onRequestReview,
+            onRefresh: onRefresh,
+          ),
           _DetailTab.expert => _ExpertSection(cropCase: cropCase),
         },
       ],
@@ -378,6 +485,8 @@ class _TabbedBody extends StatelessWidget {
   }
 
   Widget _buildOverview(BuildContext context, AppLocalizations l10n) {
+    final isChecking =
+        cropCase.status == CaseStatus.submitted && !cropCase.referralPending;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -389,8 +498,9 @@ class _TabbedBody extends StatelessWidget {
           const SizedBox(height: FwSpacing.s3),
         ] else if (cropCase.referralPending) ...[
           if (cropCase.assessment?.outcome == AssessmentOutcome.failed) ...[
-            FwMessageBanner(
-              message: '${l10n.f04AiFailedTitle} ${l10n.f04AiFailedSaved}',
+            _FailedBannerCard(
+              title: l10n.f04AiFailedTitle,
+              body: l10n.f04AiFailedSaved,
             ),
             const SizedBox(height: FwSpacing.s3),
           ],
@@ -407,15 +517,27 @@ class _TabbedBody extends StatelessWidget {
             body: l10n.f04SentToExpertBody,
           ),
           const SizedBox(height: FwSpacing.s3),
+        ] else if (isChecking) ...[
+          const _CheckingPhotoCard(),
+          const SizedBox(height: FwSpacing.s3),
         ],
         if (cropCase.assessment != null) ...[
           _AiSummaryCard(
             assessment: cropCase.assessment!,
             isEarlier: cropCase.workerReply != null,
+            onTap: cropCase.workerReply == null
+                ? () => onTabChanged(_DetailTab.aiFeedback)
+                : null,
           ),
           const SizedBox(height: FwSpacing.s3),
         ],
-        _DescriptionCard(symptoms: cropCase.symptoms),
+        if (cropCase.symptoms.trim().isNotEmpty)
+          _DescriptionCard(symptoms: cropCase.symptoms),
+        if (isChecking) ...[
+          if (cropCase.symptoms.trim().isNotEmpty)
+            const SizedBox(height: FwSpacing.s4),
+          _RefreshCaseButton(onPressed: onRefresh),
+        ],
         if (cropCase.canRequestReview) ...[
           const SizedBox(height: FwSpacing.s4),
           FilledButton(
@@ -506,9 +628,17 @@ class _DetailTabs extends StatelessWidget {
 }
 
 class _AiFeedbackSection extends StatelessWidget {
-  const _AiFeedbackSection({required this.cropCase});
+  const _AiFeedbackSection({
+    required this.cropCase,
+    required this.requestingReview,
+    required this.onRequestReview,
+    required this.onRefresh,
+  });
 
   final CropCase cropCase;
+  final bool requestingReview;
+  final VoidCallback onRequestReview;
+  final VoidCallback onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -516,6 +646,17 @@ class _AiFeedbackSection extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final assessment = cropCase.assessment;
     if (assessment == null) {
+      if (cropCase.status == CaseStatus.submitted &&
+          !cropCase.referralPending) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const _CheckingPhotoCard(),
+            const SizedBox(height: FwSpacing.s4),
+            _RefreshCaseButton(onPressed: onRefresh),
+          ],
+        );
+      }
       return FwStateCard(
         title: l10n.f04PreliminaryHeading,
         body: l10n.f04NoAiFeedbackYet,
@@ -631,6 +772,17 @@ class _AiFeedbackSection extends StatelessWidget {
             ],
           ),
         ],
+        if (cropCase.canRequestReview) ...[
+          const SizedBox(height: FwSpacing.s4),
+          FilledButton(
+            onPressed: requestingReview ? null : onRequestReview,
+            child: Text(
+              requestingReview
+                  ? l10n.f04RequestingReview
+                  : l10n.f04RequestExpertReview,
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -711,10 +863,15 @@ class _ExpertSection extends StatelessWidget {
 }
 
 class _AiSummaryCard extends StatelessWidget {
-  const _AiSummaryCard({required this.assessment, this.isEarlier = false});
+  const _AiSummaryCard({
+    required this.assessment,
+    this.isEarlier = false,
+    this.onTap,
+  });
 
   final AssessmentSnapshot assessment;
   final bool isEarlier;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -734,30 +891,110 @@ class _AiSummaryCard extends StatelessWidget {
       AssessmentOutcome.unknown => l10n.f04StatusCheckingPhoto,
     };
 
-    return _SurfaceCard(
+    return Material(
+      color: FwColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: FwRadius.cardAll,
+        side: const BorderSide(color: FwColors.line),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(FwSpacing.s4),
+          child: Row(
+            children: [
+              if (!isEarlier) ...[
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: const BoxDecoration(
+                    color: FwColors.fieldTint,
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.auto_awesome_outlined,
+                    color: FwColors.field,
+                    size: 20,
+                  ),
+                ),
+                const SizedBox(width: FwSpacing.s3),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      heading,
+                      style: textTheme.labelSmall?.copyWith(
+                        color: FwColors.inkSoft,
+                      ),
+                    ),
+                    const SizedBox(height: FwSpacing.s1),
+                    Text(body, style: textTheme.titleMedium),
+                    if (assessment.outcome == AssessmentOutcome.successful) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        l10n.f04EarlyAssessmentNote,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: FwColors.inkSoft,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              if (onTap != null) ...[
+                const SizedBox(width: FwSpacing.s2),
+                const Icon(Icons.chevron_right, color: FwColors.inkSoft),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FailedBannerCard extends StatelessWidget {
+  const _FailedBannerCard({required this.title, required this.body});
+
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(FwSpacing.s4),
+      decoration: BoxDecoration(
+        color: FwColors.dangerTint,
+        borderRadius: FwRadius.cardAll,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            heading,
-            style: textTheme.labelSmall?.copyWith(color: FwColors.inkSoft),
-          ),
-          const SizedBox(height: FwSpacing.s1),
-          Text(body, style: textTheme.titleMedium),
-          if (assessment.outcome == AssessmentOutcome.successful) ...[
-            if (assessment.confidence != null) ...[
-              const SizedBox(height: FwSpacing.s1),
-              Text(
-                l10n.f04ConfidenceLabel((assessment.confidence! * 100).round()),
-                style: textTheme.bodySmall,
+          Row(
+            children: [
+              const Icon(
+                Icons.warning_amber_rounded,
+                size: 22,
+                color: FwColors.danger,
+              ),
+              const SizedBox(width: FwSpacing.s2),
+              Expanded(
+                child: Text(
+                  title,
+                  style: textTheme.titleMedium?.copyWith(
+                    color: FwColors.danger,
+                  ),
+                ),
               ),
             ],
-            const SizedBox(height: FwSpacing.s1),
-            Text(
-              l10n.f04EarlyAssessmentNote,
-              style: textTheme.bodySmall?.copyWith(color: FwColors.inkSoft),
-            ),
-          ],
+          ),
+          const SizedBox(height: FwSpacing.s1),
+          Text(body, style: textTheme.bodyMedium),
         ],
       ),
     );

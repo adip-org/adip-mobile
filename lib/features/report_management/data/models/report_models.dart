@@ -42,15 +42,18 @@ class ReportFilter {
   bool get isValid => !toDay.isBefore(fromDay);
 
   /// Start instant of [fromDay] 00:00 in Addis Ababa (UTC+03), encoded in UTC.
-  DateTime get fromUtcStart =>
-      DateTime.utc(fromDay.year, fromDay.month, fromDay.day)
-          .subtract(addisAbabaOffset);
+  DateTime get fromUtcStart => DateTime.utc(
+    fromDay.year,
+    fromDay.month,
+    fromDay.day,
+  ).subtract(addisAbabaOffset);
 
   /// Half-open end instant (`[from, to)`), i.e. next day 00:00 EAT in UTC.
-  DateTime get toUtcExclusiveEnd =>
-      DateTime.utc(toDay.year, toDay.month, toDay.day)
-          .add(const Duration(days: 1))
-          .subtract(addisAbabaOffset);
+  DateTime get toUtcExclusiveEnd => DateTime.utc(
+    toDay.year,
+    toDay.month,
+    toDay.day,
+  ).add(const Duration(days: 1)).subtract(addisAbabaOffset);
 
   Map<String, dynamic> toQueryParameters({String? cursor, int? limit}) {
     final statusValue = status.apiValue;

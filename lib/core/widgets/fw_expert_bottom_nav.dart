@@ -48,17 +48,17 @@ class FwExpertBottomNav extends StatelessWidget {
             children: [
               _ExpertNavItem(
                 icon: activeTab == ExpertNavTab.home
-                    ? Icons.home
-                    : Icons.home_outlined,
+                    ? Icons.grid_view_rounded
+                    : Icons.grid_view_outlined,
                 label: l10n.navHome,
                 selected: activeTab == ExpertNavTab.home,
                 onTap: onHomeTap,
               ),
               _ExpertNavItem(
                 icon: activeTab == ExpertNavTab.review
-                    ? Icons.inbox
-                    : Icons.inbox_outlined,
-                label: l10n.e02Title,
+                    ? Icons.assignment_turned_in
+                    : Icons.assignment_turned_in_outlined,
+                label: l10n.navReview,
                 selected: activeTab == ExpertNavTab.review,
                 onTap: onReviewTap,
               ),
@@ -70,13 +70,12 @@ class FwExpertBottomNav extends StatelessWidget {
                 selected: activeTab == ExpertNavTab.reports,
                 onTap: onReportsTap,
               ),
-              if (onAccountTap != null)
-                _ExpertNavItem(
-                  icon: Icons.person_outline,
-                  label: l10n.navAccount,
-                  selected: false,
-                  onTap: onAccountTap!,
-                ),
+              _ExpertNavItem(
+                icon: Icons.person_outline,
+                label: l10n.navAccount,
+                selected: false,
+                onTap: onAccountTap,
+              ),
             ],
           ),
         ),
@@ -96,7 +95,7 @@ class _ExpertNavItem extends StatelessWidget {
   final IconData icon;
   final String label;
   final bool selected;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
