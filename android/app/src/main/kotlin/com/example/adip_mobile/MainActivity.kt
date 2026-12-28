@@ -1,26 +1,34 @@
 package com.example.adip_mobile
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
+import android.provider.OpenableColumns
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.ByteArrayOutputStream
 import java.io.File
 
 class MainActivity : FlutterActivity() {
     companion object {
         private const val REPORT_CHANNEL = "com.farmwise.adip/report_export"
+        private const val PHOTO_PICKER_CHANNEL = "com.farmwise.adip/photo_picker"
+        private const val REQUEST_PICK_PHOTO = 4102
+        private const val MAX_PICKED_BYTES = 16 * 1024 * 1024
         private const val DEFAULT_XLSX_MIME =
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     }
 
+    private var pendingPhotoResult: MethodChannel.Result? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(
-            flutterEngine.dartExecutor.binaryMessenger,
-            REPORT_CHANNEL,
-        ).setMethodCallHandler { call, result ->
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+
+        MethodChannel(messenger, REPORT_CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
                 "saveAndShare" -> handleSaveAndShare(call.arguments, result)
                 "clearCachedReports" -> {
@@ -30,6 +38,86 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+
+        MethodChannel(messenger, PHOTO_PICKER_CHANNEL).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "pickPhoto" -> handlePickPhoto(result)
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    private fun handlePickPhoto(result: MethodChannel.Result) {
+        if (pendingPhotoResult != null) {
+            result.error("PICKER_BUSY", "A photo picker request is already active.", null)
+            return
+        }
+        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+            type = "image/*"
+            addCategory(Intent.CATEGORY_OPENABLE)
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("image/jpeg", "image/png"))
+        }
+        pendingPhotoResult = result
+        try {
+            startActivityForResult(intent, REQUEST_PICK_PHOTO)
+        } catch (e: Exception) {
+            pendingPhotoResult = null
+            result.error("PICKER_UNAVAILABLE", e.message, null)
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQUEST_PICK_PHOTO) return
+
+        val pending = pendingPhotoResult ?: return
+        pendingPhotoResult = null
+
+        val uri = data?.data
+        if (resultCode != Activity.RESULT_OK || uri == null) {
+            pending.success(null)
+            return
+        }
+
+        try {
+            val bytes = readUriBytes(uri)
+            val fileName = resolveDisplayName(uri) ?: "crop_photo.jpg"
+            pending.success(mapOf("bytes" to bytes, "fileName" to fileName))
+        } catch (e: Exception) {
+            pending.error("PICK_FAILED", e.message, null)
+        }
+    }
+
+    private fun readUriBytes(uri: Uri): ByteArray {
+        val stream = contentResolver.openInputStream(uri)
+            ?: throw IllegalStateException("Could not open selected image.")
+        stream.use { input ->
+            val output = ByteArrayOutputStream()
+            val buffer = ByteArray(16 * 1024)
+            var total = 0
+            while (true) {
+                val read = input.read(buffer)
+                if (read <= 0) break
+                total += read
+                if (total > MAX_PICKED_BYTES) {
+                    throw IllegalArgumentException("Selected image exceeds size limit.")
+                }
+                output.write(buffer, 0, read)
+            }
+            return output.toByteArray()
+        }
+    }
+
+    private fun resolveDisplayName(uri: Uri): String? {
+        contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+            ?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                    if (idx >= 0) return cursor.getString(idx)
+                }
+            }
+        return null
     }
 
     private fun handleSaveAndShare(arguments: Any?, result: MethodChannel.Result) {

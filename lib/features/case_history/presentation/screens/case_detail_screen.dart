@@ -106,10 +106,7 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
       }
     });
     final caseAsync = ref.watch(caseDetailProvider(widget.caseId));
-    _syncPolling(
-      caseAsync.asData?.value,
-      isRefreshing: caseAsync.isRefreshing,
-    );
+    _syncPolling(caseAsync.asData?.value, isRefreshing: caseAsync.isRefreshing);
 
     return caseAsync.when(
       loading: () => Scaffold(
@@ -160,16 +157,14 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
     }
   }
 
-  Widget _buildLoaded(
-    BuildContext context,
-    CropCase c,
-    AppLocalizations l10n,
-  ) {
+  Widget _buildLoaded(BuildContext context, CropCase c, AppLocalizations l10n) {
     final (statusLabel, tone, showSpinner) = caseStatusDisplay(c, l10n);
     final subtitleParts = [
       formatCaseTimestamp(c.createdAt),
       if (c.woredaName != null) c.woredaName!,
     ];
+
+    final topInset = MediaQuery.viewPaddingOf(context).top;
 
     return Scaffold(
       backgroundColor: FwColors.mist,
@@ -177,7 +172,7 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
         slivers: [
           SliverToBoxAdapter(
             child: SizedBox(
-              height: 248,
+              height: 248 + topInset,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -195,60 +190,60 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
                       ),
                     ),
                   ),
-                  SafeArea(
-                    bottom: false,
-                    child: Padding(
-                      padding: const EdgeInsets.all(FwSpacing.page),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              IconButton(
-                                tooltip: l10n.back,
-                                onPressed: () => _goBack(context),
-                                style: IconButton.styleFrom(
-                                  backgroundColor: FwColors.photoScrim,
-                                  foregroundColor: FwColors.surface,
-                                ),
-                                icon: const Icon(Icons.arrow_back),
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      FwSpacing.page,
+                      topInset + FwSpacing.s6,
+                      FwSpacing.page,
+                      FwSpacing.page,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            IconButton(
+                              tooltip: l10n.back,
+                              onPressed: () => _goBack(context),
+                              style: IconButton.styleFrom(
+                                backgroundColor: FwColors.photoScrim,
+                                foregroundColor: FwColors.surface,
                               ),
-                              Expanded(
-                                child: Column(
-                                  children: [
-                                    Text(
-                                      '${c.cropName} ${c.shortRef}',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium
-                                          ?.copyWith(color: FwColors.surface),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    Text(
-                                      subtitleParts.join(', '),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall
-                                          ?.copyWith(color: FwColors.mist),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ],
-                                ),
+                              icon: const Icon(Icons.arrow_back),
+                            ),
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  Text(
+                                    '${c.cropName} ${c.shortRef}',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(color: FwColors.surface),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  Text(
+                                    subtitleParts.join(', '),
+                                    style: Theme.of(context).textTheme.bodySmall
+                                        ?.copyWith(color: FwColors.mist),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: FwSpacing.touchTarget),
-                            ],
-                          ),
-                          const Spacer(),
-                          FwStatusPill(
-                            label: statusLabel,
-                            tone: tone,
-                            showSpinner: showSpinner,
-                          ),
-                          const SizedBox(height: FwSpacing.s2),
-                        ],
-                      ),
+                            ),
+                            const SizedBox(width: FwSpacing.touchTarget),
+                          ],
+                        ),
+                        const Spacer(),
+                        FwStatusPill(
+                          label: statusLabel,
+                          tone: tone,
+                          showSpinner: showSpinner,
+                        ),
+                        const SizedBox(height: FwSpacing.s2),
+                      ],
                     ),
                   ),
                 ],
@@ -395,8 +390,7 @@ class _TabbedBody extends StatelessWidget {
         ] else if (cropCase.referralPending) ...[
           if (cropCase.assessment?.outcome == AssessmentOutcome.failed) ...[
             FwMessageBanner(
-              message:
-                  '${l10n.f04AiFailedTitle} ${l10n.f04AiFailedSaved}',
+              message: '${l10n.f04AiFailedTitle} ${l10n.f04AiFailedSaved}',
             ),
             const SizedBox(height: FwSpacing.s3),
           ],
@@ -449,7 +443,11 @@ class _DetailTabs extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final items = [
       (_DetailTab.overview, Icons.grid_view_outlined, l10n.f04TabOverview),
-      (_DetailTab.aiFeedback, Icons.auto_awesome_outlined, l10n.f04TabAiFeedback),
+      (
+        _DetailTab.aiFeedback,
+        Icons.auto_awesome_outlined,
+        l10n.f04TabAiFeedback,
+      ),
       (_DetailTab.expert, Icons.chat_bubble_outline, l10n.f04TabExpert),
     ];
     return Container(
@@ -546,18 +544,15 @@ class _AiFeedbackSection extends StatelessWidget {
                 style: textTheme.labelSmall?.copyWith(color: FwColors.inkSoft),
               ),
               const SizedBox(height: FwSpacing.s1),
-              Text(
-                switch (assessment.outcome) {
-                  AssessmentOutcome.successful =>
-                    assessment.label ?? l10n.f04StatusEarlyAnswer,
-                  AssessmentOutcome.uncertain => l10n.f04AiUncertain,
-                  AssessmentOutcome.unsupported => l10n.f04AiUnsupported,
-                  AssessmentOutcome.failed => l10n.f04AiFailedTitle,
-                  AssessmentOutcome.pending ||
-                  AssessmentOutcome.unknown => l10n.f04StatusCheckingPhoto,
-                },
-                style: textTheme.titleLarge,
-              ),
+              Text(switch (assessment.outcome) {
+                AssessmentOutcome.successful =>
+                  assessment.label ?? l10n.f04StatusEarlyAnswer,
+                AssessmentOutcome.uncertain => l10n.f04AiUncertain,
+                AssessmentOutcome.unsupported => l10n.f04AiUnsupported,
+                AssessmentOutcome.failed => l10n.f04AiFailedTitle,
+                AssessmentOutcome.pending ||
+                AssessmentOutcome.unknown => l10n.f04StatusCheckingPhoto,
+              }, style: textTheme.titleLarge),
               if (confidence != null) ...[
                 const SizedBox(height: FwSpacing.s3),
                 Row(
@@ -569,7 +564,9 @@ class _AiFeedbackSection extends StatelessWidget {
                         width: 22,
                         height: 6,
                         decoration: BoxDecoration(
-                          color: i <= segments ? FwColors.sprout : FwColors.line,
+                          color: i <= segments
+                              ? FwColors.sprout
+                              : FwColors.line,
                           borderRadius: BorderRadius.circular(FwRadius.pill),
                         ),
                       ),
@@ -780,10 +777,7 @@ class _ExpertReplyCard extends StatelessWidget {
     final actionText = reply.action == ReplyAction.requestClearerPhoto
         ? l10n.f04ActionClearerPhoto
         : l10n.f04ActionAdvice;
-    final meta = [
-      ?woredaName,
-      formatCaseTimestamp(reply.createdAt),
-    ].join(', ');
+    final meta = [?woredaName, formatCaseTimestamp(reply.createdAt)].join(', ');
 
     return _SurfaceCard(
       child: Column(
@@ -798,10 +792,7 @@ class _ExpertReplyCard extends StatelessWidget {
                   color: FwColors.sprout,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
-                  Icons.person_outline,
-                  color: FwColors.forest,
-                ),
+                child: const Icon(Icons.person_outline, color: FwColors.forest),
               ),
               const SizedBox(width: FwSpacing.s3),
               Expanded(
