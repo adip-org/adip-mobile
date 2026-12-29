@@ -42,6 +42,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: 'Yellow-brown spots on the lower leaves.',
       status: CaseStatus.answered,
       photoId: '00000000-0000-4000-8000-000000000201',
+      photoIds: const ['00000000-0000-4000-8000-000000000201'],
       referralPending: false,
       assessment: const AssessmentSnapshot(
         outcome: AssessmentOutcome.uncertain,
@@ -65,6 +66,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: 'Dark spots spreading along the stem.',
       status: CaseStatus.assessed,
       photoId: '00000000-0000-4000-8000-000000000202',
+      photoIds: const ['00000000-0000-4000-8000-000000000202'],
       referralPending: false,
       assessment: const AssessmentSnapshot(
         outcome: AssessmentOutcome.successful,
@@ -76,6 +78,7 @@ class FakeCropRepository implements CropRepository {
   ];
 
   final Map<String, Uint8List> _photos = {};
+  final Set<String> _photoUploadKeys = {};
 
   @override
   Future<LookupPage> listAdminAreas({String? cursor, int limit = 20}) async =>
@@ -131,6 +134,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: input.symptoms,
       status: current.status,
       photoId: current.photoId,
+      photoIds: current.photoIds,
       referralPending: current.referralPending,
       assessment: current.assessment,
       workerReply: current.workerReply,
@@ -149,23 +153,39 @@ class FakeCropRepository implements CropRepository {
   ) async {
     final idx = _cases.indexWhere((c) => c.id == caseId);
     if (idx < 0) throw const AppFailure(FailureKind.notFound);
-    final photoId = 'photo-$caseId';
-    _photos['$caseId:$photoId'] = photo.bytes;
     final current = _cases[idx];
+    // CR-013: replaying the same upload key returns the case unchanged.
+    if (_photoUploadKeys.contains('$caseId:$idempotencyKey')) {
+      return current;
+    }
+    if (current.photoIds.length >= CropCase.maxPhotos) {
+      throw const AppFailure(FailureKind.conflict);
+    }
+    _photoUploadKeys.add('$caseId:$idempotencyKey');
+    final photoId = 'photo-$caseId-${current.photoIds.length + 1}';
+    _photos['$caseId:$photoId'] = photo.bytes;
+    final isFirstPhoto = current.photoIds.isEmpty;
     final updated = CropCase(
       id: current.id,
       cropName: current.cropName,
       woredaName: current.woredaName,
       symptoms: current.symptoms,
-      status: CaseStatus.assessed,
+      // CR-013: only the first photo is assessed; extra photos keep the
+      // existing status/assessment, matching the backend.
+      status: isFirstPhoto ? CaseStatus.assessed : current.status,
       photoId: photoId,
-      referralPending: false,
-      assessment: const AssessmentSnapshot(
-        outcome: AssessmentOutcome.successful,
-        label: 'Sample AI result',
-        confidence: 0.84,
-      ),
+      photoIds: [...current.photoIds, photoId],
+      referralPending: current.referralPending,
+      assessment: isFirstPhoto
+          ? const AssessmentSnapshot(
+              outcome: AssessmentOutcome.successful,
+              label: 'Sample AI result',
+              confidence: 0.84,
+            )
+          : current.assessment,
+      workerReply: current.workerReply,
       createdAt: current.createdAt,
+      referredAt: current.referredAt,
     );
     _cases[idx] = updated;
     return updated;

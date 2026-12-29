@@ -9,6 +9,7 @@ import '../../../../app/router.dart';
 import '../../../../app/theme/fw_colors.dart';
 import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
+import '../../../../core/image_processing/crop_image_optimizer.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/widgets/fw_centered_empty_state.dart';
 import '../../../../core/widgets/fw_message_banner.dart';
@@ -16,8 +17,10 @@ import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../core/widgets/fw_status_pill.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../crop_reporting/data/models/crop_models.dart';
+import '../../../crop_reporting/data/photo_picker_service.dart';
 import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
+import '../../../crop_reporting/presentation/widgets/crop_camera_capture_dialog.dart';
 import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
 
 enum _DetailTab { overview, aiFeedback, expert }
@@ -39,6 +42,9 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
   bool _requestingReview = false;
   String? _referKey;
   AppFailure? _referFailure;
+  bool _addingPhoto = false;
+  String? _addPhotoKey;
+  AppFailure? _addPhotoFailure;
   Timer? _pollTimer;
 
   int _pollAttempt = 0;
@@ -92,6 +98,119 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
       if (mounted) setState(() => _referFailure = e);
     } finally {
       if (mounted) setState(() => _requestingReview = false);
+    }
+  }
+
+  Future<void> _addPhoto(CropCase c) async {
+    final l10n = AppLocalizations.of(context);
+    final source = await showModalBottomSheet<PhotoPickSource>(
+      context: context,
+      backgroundColor: FwColors.surface,
+      shape: const RoundedRectangleBorder(borderRadius: FwRadius.sheetTop),
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(FwSpacing.page),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.f04AddPhoto,
+                style: Theme.of(sheetContext).textTheme.titleLarge,
+              ),
+              const SizedBox(height: FwSpacing.s1),
+              Text(
+                l10n.f04PhotoCount,
+                style: Theme.of(sheetContext).textTheme.bodyMedium,
+              ),
+              const SizedBox(height: FwSpacing.s4),
+              FilledButton.icon(
+                onPressed: () =>
+                    Navigator.pop(sheetContext, PhotoPickSource.camera),
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: Text(l10n.f02TakePhoto),
+              ),
+              const SizedBox(height: FwSpacing.s2),
+              OutlinedButton.icon(
+                onPressed: () =>
+                    Navigator.pop(sheetContext, PhotoPickSource.gallery),
+                icon: const Icon(Icons.photo_library_outlined),
+                label: Text(l10n.f02ChooseGallery),
+              ),
+              const SizedBox(height: FwSpacing.s2),
+              TextButton(
+                onPressed: () => Navigator.pop(sheetContext),
+                child: Text(l10n.cancel),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (source == null || !mounted) return;
+
+    PhotoSelection? picked;
+    if (source == PhotoPickSource.camera) {
+      picked = await Navigator.of(context).push<PhotoSelection>(
+        MaterialPageRoute<PhotoSelection>(
+          fullscreenDialog: true,
+          builder: (_) => const CropCameraCaptureDialog(),
+        ),
+      );
+    } else {
+      try {
+        picked = await ref.read(photoPickerServiceProvider).pickPhoto(source);
+      } on PhotoPickerUnavailableException {
+        if (mounted) {
+          setState(
+            () => _addPhotoFailure = const AppFailure(FailureKind.unavailable),
+          );
+        }
+        return;
+      }
+    }
+    if (picked == null || !mounted) return;
+    final optimized = await CropImageOptimizer.optimize(picked);
+    final mime = PhotoSelection.detectMime(optimized.bytes);
+    if (mime == null || optimized.bytes.length > PhotoSelection.maxBytes) {
+      if (mounted) {
+        setState(
+          () => _addPhotoFailure = const AppFailure(FailureKind.validation),
+        );
+      }
+      return;
+    }
+
+    setState(() {
+      _addingPhoto = true;
+      _addPhotoFailure = null;
+      // One key per chosen photo: retrying this upload replays instead of
+      // adding the same photo twice.
+      _addPhotoKey ??= _uuid.v4();
+    });
+    try {
+      final updated = await ref
+          .read(cropRepositoryProvider)
+          .uploadPhoto(
+            c.id,
+            PhotoSelection(
+              bytes: optimized.bytes,
+              fileName: optimized.fileName,
+              mimeType: mime,
+            ),
+            _addPhotoKey!,
+          );
+      _addPhotoKey = null;
+      ref.read(farmerCasesProvider.notifier).upsertCase(updated);
+      ref.invalidate(caseDetailProvider(widget.caseId));
+    } on AppFailure catch (e) {
+      if (e.kind == FailureKind.conflict) {
+        _addPhotoKey = null;
+        ref.invalidate(caseDetailProvider(widget.caseId));
+      }
+      if (mounted) setState(() => _addPhotoFailure = e);
+    } finally {
+      if (mounted) setState(() => _addingPhoto = false);
     }
   }
 
@@ -331,6 +450,9 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
                   onTabChanged: (t) => setState(() => _tab = t),
                   requestingReview: _requestingReview,
                   referFailure: _referFailure,
+                  addingPhoto: _addingPhoto,
+                  addPhotoFailure: _addPhotoFailure,
+                  onAddPhoto: () => _addPhoto(c),
                   onRequestReview: () => _requestReview(c),
                   onRefresh: () =>
                       ref.invalidate(caseDetailProvider(widget.caseId)),
@@ -446,6 +568,9 @@ class _TabbedBody extends StatelessWidget {
     required this.onTabChanged,
     required this.requestingReview,
     required this.referFailure,
+    required this.addingPhoto,
+    required this.addPhotoFailure,
+    required this.onAddPhoto,
     required this.onRequestReview,
     required this.onRefresh,
   });
@@ -455,6 +580,9 @@ class _TabbedBody extends StatelessWidget {
   final ValueChanged<_DetailTab> onTabChanged;
   final bool requestingReview;
   final AppFailure? referFailure;
+  final bool addingPhoto;
+  final AppFailure? addPhotoFailure;
+  final VoidCallback onAddPhoto;
   final VoidCallback onRequestReview;
   final VoidCallback onRefresh;
 
@@ -533,6 +661,26 @@ class _TabbedBody extends StatelessWidget {
         ],
         if (cropCase.symptoms.trim().isNotEmpty)
           _DescriptionCard(symptoms: cropCase.symptoms),
+        if (cropCase.photoIds.isNotEmpty) ...[
+          const SizedBox(height: FwSpacing.s3),
+          _PhotoGridCard(cropCase: cropCase),
+        ],
+        if (cropCase.canAddPhoto) ...[
+          const SizedBox(height: FwSpacing.s3),
+          if (addPhotoFailure != null) ...[
+            FwMessageBanner(
+              message: addPhotoFailure!.kind == FailureKind.conflict
+                  ? l10n.f04PhotoLimitReached
+                  : l10n.f04AddPhotoFailed,
+            ),
+            const SizedBox(height: FwSpacing.s3),
+          ],
+          OutlinedButton.icon(
+            onPressed: addingPhoto ? null : onAddPhoto,
+            icon: const Icon(Icons.add_a_photo_outlined),
+            label: Text(l10n.f04AddPhoto),
+          ),
+        ],
         if (isChecking) ...[
           if (cropCase.symptoms.trim().isNotEmpty)
             const SizedBox(height: FwSpacing.s4),
@@ -1139,6 +1287,67 @@ class _SurfaceCard extends StatelessWidget {
         border: Border.all(color: FwColors.line),
       ),
       child: child,
+    );
+  }
+}
+
+/// CR-013: every photo on the case, oldest first. Tapping a photo opens
+/// it full-screen (zoom is D11, not included here).
+class _PhotoGridCard extends StatelessWidget {
+  const _PhotoGridCard({required this.cropCase});
+
+  final CropCase cropCase;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    return _SurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${l10n.f04PhotosHeading} (${cropCase.photoIds.length}/${CropCase.maxPhotos})',
+            style: textTheme.labelSmall?.copyWith(color: FwColors.inkSoft),
+          ),
+          const SizedBox(height: FwSpacing.s2),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: cropCase.photoIds.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              crossAxisSpacing: FwSpacing.s2,
+              mainAxisSpacing: FwSpacing.s2,
+            ),
+            itemBuilder: (context, index) {
+              final photoId = cropCase.photoIds[index];
+              return ClipRRect(
+                borderRadius: FwRadius.cardAll,
+                child: InkWell(
+                  onTap: () => showDialog<void>(
+                    context: context,
+                    builder: (dialogContext) => Dialog(
+                      child: CasePhotoImage.byId(
+                        caseId: cropCase.id,
+                        photoId: photoId,
+                        fit: BoxFit.contain,
+                        cacheWidth: 1024,
+                      ),
+                    ),
+                  ),
+                  child: CasePhotoImage.byId(
+                    caseId: cropCase.id,
+                    photoId: photoId,
+                    fit: BoxFit.cover,
+                    cacheWidth: 360,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 }

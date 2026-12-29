@@ -746,6 +746,21 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f04NextStepExpert => 'በወረዳዎ ያለ ባለሙያ እንዲያረጋግጥ ይጠይቁ።';
 
   @override
+  String get f04PhotosHeading => 'ፎቶዎች';
+
+  @override
+  String get f04AddPhoto => 'ፎቶ ጨምር';
+
+  @override
+  String get f04PhotoCount => 'እስከ 5 ፎቶዎች መጨመር ይችላሉ። የመጀመሪያው ፎቶ በAI ይፈተሻል፤ ተጨማሪ ፎቶዎች ለግብርና ባለሙያው ይረዳሉ።';
+
+  @override
+  String get f04AddPhotoFailed => 'ፎቶውን መጨመር አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።';
+
+  @override
+  String get f04PhotoLimitReached => 'ሪፖርቱ አስቀድሞ 5 ፎቶዎች አሉት።';
+
+  @override
   String get signOutStaySignedIn => 'እንደገቡ ይቆዩ';
 
   @override

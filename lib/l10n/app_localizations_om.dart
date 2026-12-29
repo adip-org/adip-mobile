@@ -786,6 +786,21 @@ class AppLocalizationsOm extends AppLocalizations {
       'Ogeessi aanaa keessanii akka mirkaneessu gaafadhaa.';
 
   @override
+  String get f04PhotosHeading => 'Suuraawwan';
+
+  @override
+  String get f04AddPhoto => 'Suuraa dabali';
+
+  @override
+  String get f04PhotoCount => 'Suuraawwan hanga 5 dabaluu dandeessa. Suuraan jalqabaa AI dhaan ilaalama; suuraawwan dabalataa ogeessa qonnaa gargaaru.';
+
+  @override
+  String get f04AddPhotoFailed => 'Suuraan sun dabalamuu hin dandeenye. Walqunnamtii kee ilaaliitii irra deebi\'ii yaali.';
+
+  @override
+  String get f04PhotoLimitReached => 'Gabaasni kun duraan suuraawwan 5 qaba.';
+
+  @override
   String get signOutStaySignedIn => 'Akka seentanitti turaa';
 
   @override

@@ -1531,6 +1531,36 @@ abstract class AppLocalizations {
   /// **'Ask an expert in your woreda to confirm.'**
   String get f04NextStepExpert;
 
+  /// No description provided for @f04PhotosHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get f04PhotosHeading;
+
+  /// No description provided for @f04AddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get f04AddPhoto;
+
+  /// No description provided for @f04PhotoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 5 photos. The first photo is checked by the AI; extra photos help the extension worker.'**
+  String get f04PhotoCount;
+
+  /// No description provided for @f04AddPhotoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo could not be added. Check your connection and try again.'**
+  String get f04AddPhotoFailed;
+
+  /// No description provided for @f04PhotoLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'This report already has 5 photos.'**
+  String get f04PhotoLimitReached;
+
   /// No description provided for @signOutStaySignedIn.
   ///
   /// In en, this message translates to:
