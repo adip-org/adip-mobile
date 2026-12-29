@@ -534,5 +534,8 @@
   "pushReplyTitle": "Ogeessi deebiseera",
   "pushReplyBody": "Gabaasni midhaan keessanii deebii qaba.",
   "pushChannelName": "Deebii ogeeyyii",
-  "pushChannelDescription": "Yeroo ogeessi gabaasa midhaan keessanii deebisu."
+  "pushChannelDescription": "Yeroo ogeessi gabaasa midhaan keessanii deebisu.",
+  "f04PhotoZoom": "Suuraa guddisuu",
+  "f04PhotoZoomHint": "Guddisuuf quba keessan addaan baasaa ykn lama tuqaa",
+  "f02SwitchCamera": "Kaameeraa jijjiiri"
 }

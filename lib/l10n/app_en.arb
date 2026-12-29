@@ -520,5 +520,8 @@
   "pushReplyTitle": "Expert replied",
   "pushReplyBody": "Your crop report has a reply.",
   "pushChannelName": "Expert replies",
-  "pushChannelDescription": "When an expert answers your crop report."
+  "pushChannelDescription": "When an expert answers your crop report.",
+  "f04PhotoZoom": "Zoom photo",
+  "f04PhotoZoomHint": "Pinch or double-tap to zoom",
+  "f02SwitchCamera": "Switch camera"
 }

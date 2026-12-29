@@ -534,5 +534,8 @@
   "pushReplyTitle": "ባለሙያ መልስ ሰጥቷል",
   "pushReplyBody": "ለሰብል ሪፖርትዎ መልስ አለ።",
   "pushChannelName": "የባለሙያ መልሶች",
-  "pushChannelDescription": "ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።"
+  "pushChannelDescription": "ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።",
+  "f04PhotoZoom": "ፎቶውን አጉላ",
+  "f04PhotoZoomHint": "ለማጉላት ጣቶችዎን ይለያዩ ወይም ሁለት ጊዜ ይንኩ",
+  "f02SwitchCamera": "ካሜራ ቀይር"
 }

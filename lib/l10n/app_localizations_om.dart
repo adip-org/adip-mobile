@@ -1379,4 +1379,15 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get pushChannelDescription =>
       'Yeroo ogeessi gabaasa midhaan keessanii deebisu.';
+
+  @override
+  String get f04PhotoZoom => 'Suuraa guddisuu';
+
+
+  @override
+  String get f04PhotoZoomHint => 'Guddisuuf quba keessan addaan baasaa ykn lama tuqaa';
+
+
+  @override
+  String get f02SwitchCamera => 'Kaameeraa jijjiiri';
 }
