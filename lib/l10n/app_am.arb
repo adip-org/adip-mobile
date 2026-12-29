@@ -410,6 +410,8 @@
   "f05LoadError": "ማሳወቂያዎችን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ።",
   "f05Retry": "እንደገና ሞክር",
   "f05Unread": "ያልተነበበ",
+  "listLoadMore": "ተጨማሪ ጫን",
+  "listLoadMoreError": "ተጨማሪ መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
   "languageLabel": "ቋንቋ",
   "languageEnglish": "English",
   "languageAmharic": "አማርኛ",
@@ -531,6 +533,8 @@
   "f08Error": "የይለፍ ቃልዎን ማዘመን አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።",
   "f09Title": "ቋንቋ",
   "f09Save": "አስቀምጥ",
-  "listLoadMore": "ተጨማሪ ጫን",
-  "listLoadMoreError": "ተጨማሪ መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።"
+  "pushReplyTitle": "ባለሙያ መልስ ሰጥቷል",
+  "pushReplyBody": "ለሰብል ሪፖርትዎ መልስ አለ።",
+  "pushChannelName": "የባለሙያ መልሶች",
+  "pushChannelDescription": "ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።"
 }

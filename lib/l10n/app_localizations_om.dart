@@ -1053,6 +1053,13 @@ class AppLocalizationsOm extends AppLocalizations {
   String get f05Unread => 'Hin dubbifamne';
 
   @override
+  String get listLoadMore => 'Dabalata fe\'i';
+
+  @override
+  String get listLoadMoreError =>
+      'Dabalata fe\'uu hin dandeenye. Walqunnamtii keessan mirkaneessaatii irra deebi\'aa yaalaa.';
+
+  @override
   String get languageLabel => 'Afaan';
 
   @override
@@ -1368,9 +1375,15 @@ class AppLocalizationsOm extends AppLocalizations {
   String get f09Save => 'Olkaa\'i';
 
   @override
-  String get listLoadMore => 'Dabalata fe\'i';
+  String get pushReplyTitle => 'Ogeessi deebiseera';
 
   @override
-  String get listLoadMoreError =>
-      'Dabalata fe\'uu hin dandeenye. Walqunnamtii keessan mirkaneessaatii irra deebi\'aa yaalaa.';
+  String get pushReplyBody => 'Gabaasni midhaan keessanii deebii qaba.';
+
+  @override
+  String get pushChannelName => 'Deebii ogeeyyii';
+
+  @override
+  String get pushChannelDescription =>
+      'Yeroo ogeessi gabaasa midhaan keessanii deebisu.';
 }

@@ -396,6 +396,8 @@
   "f05LoadError": "Couldn't load notifications. Check your connection.",
   "f05Retry": "Retry",
   "f05Unread": "Unread",
+  "listLoadMore": "Load more",
+  "listLoadMoreError": "Couldn't load more. Check your connection and try again.",
   "languageLabel": "Language",
   "languageEnglish": "English",
   "languageAmharic": "አማርኛ",
@@ -517,6 +519,8 @@
   "f08Error": "Couldn't update your password. Check your connection and try again.",
   "f09Title": "Language",
   "f09Save": "Save",
-  "listLoadMore": "Load more",
-  "listLoadMoreError": "Couldn't load more. Check your connection and try again."
+  "pushReplyTitle": "Expert replied",
+  "pushReplyBody": "Your crop report has a reply.",
+  "pushChannelName": "Expert replies",
+  "pushChannelDescription": "When an expert answers your crop report."
 }

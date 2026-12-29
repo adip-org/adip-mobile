@@ -1005,6 +1005,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f05Unread => 'ያልተነበበ';
 
   @override
+  String get listLoadMore => 'ተጨማሪ ጫን';
+
+  @override
+  String get listLoadMoreError => 'ተጨማሪ መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
   String get languageLabel => 'ቋንቋ';
 
   @override
@@ -1310,8 +1316,14 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f09Save => 'አስቀምጥ';
 
   @override
-  String get listLoadMore => 'ተጨማሪ ጫን';
+  String get pushReplyTitle => 'ባለሙያ መልስ ሰጥቷል';
 
   @override
-  String get listLoadMoreError => 'ተጨማሪ መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+  String get pushReplyBody => 'ለሰብል ሪፖርትዎ መልስ አለ።';
+
+  @override
+  String get pushChannelName => 'የባለሙያ መልሶች';
+
+  @override
+  String get pushChannelDescription => 'ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።';
 }
