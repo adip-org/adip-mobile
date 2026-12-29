@@ -667,6 +667,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f04StatusExpertReplied => 'Expert replied';
 
   @override
+  String get f04StatusPhotoRequested => 'Clearer photo needed';
+
+  @override
+  String get f04SendClearerPhoto => 'Send a clearer photo';
+
+  @override
+  String get f04ClearerPhotoBody => 'The expert could not see the problem clearly. Send a closer, sharper photo and it will go back to the expert.';
+
+  @override
+  String get f04SendingClearerPhoto => 'Sending photo…';
+
+  @override
+  String get f04ClearerPhotoError => 'The photo could not be sent. Try again.';
+
+  @override
   String get f04CheckingPhotoBody =>
       'Your report has been saved. Check back for an update.';
 

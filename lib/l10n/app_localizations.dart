@@ -1333,6 +1333,36 @@ abstract class AppLocalizations {
   /// **'Expert replied'**
   String get f04StatusExpertReplied;
 
+  /// No description provided for @f04StatusPhotoRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Clearer photo needed'**
+  String get f04StatusPhotoRequested;
+
+  /// No description provided for @f04SendClearerPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a clearer photo'**
+  String get f04SendClearerPhoto;
+
+  /// No description provided for @f04ClearerPhotoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The expert could not see the problem clearly. Send a closer, sharper photo and it will go back to the expert.'**
+  String get f04ClearerPhotoBody;
+
+  /// No description provided for @f04SendingClearerPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending photo…'**
+  String get f04SendingClearerPhoto;
+
+  /// No description provided for @f04ClearerPhotoError.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be sent. Try again.'**
+  String get f04ClearerPhotoError;
+
   /// No description provided for @f04CheckingPhotoBody.
   ///
   /// In en, this message translates to:
