@@ -1366,4 +1366,17 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get f09Save => 'Olkaa\'i';
+
+  @override
+  String get pushReplyTitle => 'Ogeessi deebiseera';
+
+  @override
+  String get pushReplyBody => 'Gabaasni midhaan keessanii deebii qaba.';
+
+  @override
+  String get pushChannelName => 'Deebii ogeeyyii';
+
+  @override
+  String get pushChannelDescription =>
+      'Yeroo ogeessi gabaasa midhaan keessanii deebisu.';
 }

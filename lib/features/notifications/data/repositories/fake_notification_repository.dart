@@ -28,6 +28,26 @@ class FakeNotificationRepository implements NotificationRepository {
   final Duration delay;
   int listCalls = 0;
 
+  /// Device tokens registered through the fake (token → platform).
+  final Map<String, String> deviceTokens = {};
+
+  @override
+  Future<void> registerDeviceToken(
+    String token, {
+    required String platform,
+  }) async {
+    await Future<void>.delayed(delay);
+    if (failure != null) throw failure!;
+    deviceTokens[token] = platform;
+  }
+
+  @override
+  Future<void> unregisterDeviceToken(String token) async {
+    await Future<void>.delayed(delay);
+    if (failure != null) throw failure!;
+    deviceTokens.remove(token);
+  }
+
   static List<FarmerNotification> _seed() => [
     FarmerNotification(
       id: '40000000-0000-4000-8000-000000000001',

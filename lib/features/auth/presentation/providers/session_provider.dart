@@ -4,6 +4,7 @@ import '../../../../core/config/app_config.dart';
 import '../../../../core/l10n/locale_provider.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/network/dio_factory.dart';
+import '../../../../core/session/sign_out_hooks.dart';
 import '../../../../core/storage/locale_store.dart';
 import '../../../../core/storage/onboarding_store.dart';
 import '../../../../core/storage/token_storage.dart';
@@ -202,8 +203,11 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
-  /// Sign out: works offline. The server call is best effort.
+  /// Sign out: works offline. The server calls are best effort.
   Future<void> signOut() async {
+    // Still signed in here, so hooks can call the API (e.g. remove the push
+    // token) before the token is cleared.
+    await ref.read(signOutHooksProvider).runAll();
     try {
       await _repo.logout();
     } on AppFailure {
