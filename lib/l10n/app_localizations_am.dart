@@ -1320,4 +1320,46 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get pushChannelDescription => 'ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።';
+
+  @override
+  String get e03CorrectAiTitle => 'የAI ግብረ መልስ አርም';
+
+  @override
+  String get e03CorrectAiQuestion => 'የAI ግብረ መልስ ትክክል ነው?';
+
+  @override
+  String get e03VerdictCorrect => 'ትክክል ነው';
+
+  @override
+  String get e03VerdictPartly => 'በከፊል ትክክል ነው';
+
+  @override
+  String get e03VerdictIncorrect => 'ትክክል አይደለም';
+
+  @override
+  String get e03CorrectedLabel => 'ትክክለኛው ችግር';
+
+  @override
+  String get e03CorrectedLabelHint => 'ትክክለኛውን ችግር ይጻፉ';
+
+  @override
+  String get e03CorrectedLabelRequired => 'ትክክለኛውን ችግር ያስገቡ።';
+
+  @override
+  String get e03CorrectionNote => 'ለፕሮጀክት ቡድኑ ማስታወሻ (አማራጭ)';
+
+  @override
+  String get e03CorrectionNoteHelper => 'ገበሬው መልስዎን ያያል፣ ይህን ማስታወሻ አይደለም።';
+
+  @override
+  String e03CorrectionSaved(String label) {
+    return 'የተስተካከለው ችግር ከጉዳዩ ጋር ተቀምጧል፦ $label';
+  }
+
+  @override
+  String get f04CorrectedIssue => 'የተስተካከለ ችግር';
+
+  @override
+  String get f04CorrectedByWorker => 'የኤክስቴንሽን ሰራተኛው የቅድመ AI ግብረ መልስን አርምቷል።';
+
 }

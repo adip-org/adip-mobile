@@ -1379,4 +1379,46 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get pushChannelDescription =>
       'Yeroo ogeessi gabaasa midhaan keessanii deebisu.';
+
+  @override
+  String get e03CorrectAiTitle => 'Yaada AI sirreessi';
+
+  @override
+  String get e03CorrectAiQuestion => 'Yaadni AI sirriidha?';
+
+  @override
+  String get e03VerdictCorrect => 'Sirriidha';
+
+  @override
+  String get e03VerdictPartly => 'Gartokkoon sirriidha';
+
+  @override
+  String get e03VerdictIncorrect => 'Sirrii miti';
+
+  @override
+  String get e03CorrectedLabel => 'Rakkoo sirrii';
+
+  @override
+  String get e03CorrectedLabelHint => 'Rakkoo sirrii barreessi';
+
+  @override
+  String get e03CorrectedLabelRequired => 'Rakkoo sirrii galchi.';
+
+  @override
+  String get e03CorrectionNote => 'Yaadannoo garee pirojektiitiif (filannoo)';
+
+  @override
+  String get e03CorrectionNoteHelper => 'Qonnaan bulaan deebii kee arga, yaadannoo kana miti.';
+
+  @override
+  String e03CorrectionSaved(String label) {
+    return 'Rakkoon sirreeffame dhimma waliin kuufameera: $label';
+  }
+
+  @override
+  String get f04CorrectedIssue => 'Rakkoo sirreeffame';
+
+  @override
+  String get f04CorrectedByWorker => 'Hojjetaan ekisteenshinii yaada AI duraa sirreesseera.';
+
 }

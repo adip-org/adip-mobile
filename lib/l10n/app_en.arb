@@ -520,5 +520,23 @@
   "pushReplyTitle": "Expert replied",
   "pushReplyBody": "Your crop report has a reply.",
   "pushChannelName": "Expert replies",
-  "pushChannelDescription": "When an expert answers your crop report."
+  "pushChannelDescription": "When an expert answers your crop report.",
+  "e03CorrectAiTitle": "Correct AI feedback",
+  "e03CorrectAiQuestion": "Is the AI feedback right?",
+  "e03VerdictCorrect": "Correct",
+  "e03VerdictPartly": "Partly correct",
+  "e03VerdictIncorrect": "Incorrect",
+  "e03CorrectedLabel": "Correct issue",
+  "e03CorrectedLabelHint": "Name the correct issue",
+  "e03CorrectedLabelRequired": "Enter the correct issue.",
+  "e03CorrectionNote": "Note for the project team (optional)",
+  "e03CorrectionNoteHelper": "The farmer sees your reply, not this note.",
+  "e03CorrectionSaved": "Corrected issue saved with the case: {label}",
+  "@e03CorrectionSaved": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
+  "f04CorrectedIssue": "Corrected issue",
+  "f04CorrectedByWorker": "The extension worker corrected the preliminary AI feedback."
 }

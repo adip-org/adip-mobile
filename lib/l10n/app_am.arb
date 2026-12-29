@@ -534,5 +534,23 @@
   "pushReplyTitle": "ባለሙያ መልስ ሰጥቷል",
   "pushReplyBody": "ለሰብል ሪፖርትዎ መልስ አለ።",
   "pushChannelName": "የባለሙያ መልሶች",
-  "pushChannelDescription": "ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።"
+  "pushChannelDescription": "ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።",
+  "e03CorrectAiTitle": "የAI ግብረ መልስ አርም",
+  "e03CorrectAiQuestion": "የAI ግብረ መልስ ትክክል ነው?",
+  "e03VerdictCorrect": "ትክክል ነው",
+  "e03VerdictPartly": "በከፊል ትክክል ነው",
+  "e03VerdictIncorrect": "ትክክል አይደለም",
+  "e03CorrectedLabel": "ትክክለኛው ችግር",
+  "e03CorrectedLabelHint": "ትክክለኛውን ችግር ይጻፉ",
+  "e03CorrectedLabelRequired": "ትክክለኛውን ችግር ያስገቡ።",
+  "e03CorrectionNote": "ለፕሮጀክት ቡድኑ ማስታወሻ (አማራጭ)",
+  "e03CorrectionNoteHelper": "ገበሬው መልስዎን ያያል፣ ይህን ማስታወሻ አይደለም።",
+  "e03CorrectionSaved": "የተስተካከለው ችግር ከጉዳዩ ጋር ተቀምጧል፦ {label}",
+  "@e03CorrectionSaved": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
+  "f04CorrectedIssue": "የተስተካከለ ችግር",
+  "f04CorrectedByWorker": "የኤክስቴንሽን ሰራተኛው የቅድመ AI ግብረ መልስን አርምቷል።"
 }

@@ -22,8 +22,8 @@ import '../../data/models/referral.dart';
 import '../providers/referral_queue_provider.dart';
 import '../widgets/referral_card.dart';
 
-/// E03 reply screen matching E03.dc.html, E03-filled.dc.html, and E03-sent.dc.html.
-/// Out-of-scope "Correct AI feedback" is omitted per docs/design/screens/README.md.
+/// E03 reply screen matching E03.dc.html, E03-filled.dc.html, and E03-sent.dc.html,
+/// plus the E03-correct correction fields folded into the reply (CR-009).
 class ReferralReplyScreen extends ConsumerStatefulWidget {
   const ReferralReplyScreen({super.key, required this.referralId});
 
@@ -32,6 +32,8 @@ class ReferralReplyScreen extends ConsumerStatefulWidget {
   static const responseTypeKey = Key('e03-response-type');
   static const messageKey = Key('e03-message');
   static const submitKey = Key('e03-submit');
+  static const correctedLabelKey = Key('e03-corrected-label');
+  static const correctionNoteKey = Key('e03-correction-note');
 
   @override
   ConsumerState<ReferralReplyScreen> createState() =>
@@ -40,7 +42,11 @@ class ReferralReplyScreen extends ConsumerStatefulWidget {
 
 class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
   final _message = TextEditingController();
+  final _correctedLabel = TextEditingController();
+  final _correctionNote = TextEditingController();
   ReviewReplyAction _action = ReviewReplyAction.advise;
+  CorrectionVerdict? _verdict;
+  String? _correctedLabelError;
   String? _idempotencyKey;
   bool _submitting = false;
   WorkerReply? _sent;
@@ -53,6 +59,8 @@ class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
   @override
   void dispose() {
     _message.dispose();
+    _correctedLabel.dispose();
+    _correctionNote.dispose();
     super.dispose();
   }
 
@@ -118,6 +126,14 @@ class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
     }
   }
 
+  String _verdictLabel(CorrectionVerdict verdict, AppLocalizations l10n) {
+    return switch (verdict) {
+      CorrectionVerdict.correct => l10n.e03VerdictCorrect,
+      CorrectionVerdict.partlyCorrect => l10n.e03VerdictPartly,
+      CorrectionVerdict.incorrect => l10n.e03VerdictIncorrect,
+    };
+  }
+
   String _actionLabel(ReviewReplyAction action, AppLocalizations l10n) {
     return switch (action) {
       ReviewReplyAction.advise => l10n.e03Advice,
@@ -130,6 +146,13 @@ class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
     final text = _message.text.trim();
     if (text.isEmpty) {
       setState(() => _messageError = 'required');
+      return;
+    }
+    final needsLabel =
+        _verdict == CorrectionVerdict.partlyCorrect ||
+        _verdict == CorrectionVerdict.incorrect;
+    if (needsLabel && _correctedLabel.text.trim().isEmpty) {
+      setState(() => _correctedLabelError = 'required');
       return;
     }
     setState(() {
@@ -146,6 +169,12 @@ class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
             action: _action,
             message: text,
             idempotencyKey: _idempotencyKey!,
+            correctionVerdict: _verdict,
+            correctedLabel: needsLabel ? _correctedLabel.text.trim() : null,
+            correctionNote: _verdict != null &&
+                    _correctionNote.text.trim().isNotEmpty
+                ? _correctionNote.text.trim()
+                : null,
           );
       if (!mounted) return;
       ref.invalidate(referralQueueProvider);
@@ -220,6 +249,8 @@ class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
                       ? l10n.e03ClearerPhoto
                       : l10n.e03Advice),
             sentAt: sentReply?.createdAt ?? savedReply?.createdAt,
+            correctedLabel:
+                sentReply?.correctedLabel ?? savedReply?.correctedLabel,
             l10n: l10n,
           );
         }
@@ -239,6 +270,7 @@ class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
     required String replyMessage,
     required String replyAction,
     required DateTime? sentAt,
+    required String? correctedLabel,
     required AppLocalizations l10n,
   }) {
     final textTheme = Theme.of(context).textTheme;
@@ -321,6 +353,15 @@ class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
                   ),
                   const SizedBox(height: FwSpacing.s2),
                   Text(replyMessage, style: textTheme.bodyLarge),
+                  if (correctedLabel case final label?) ...[
+                    const SizedBox(height: FwSpacing.s2),
+                    Text(
+                      l10n.e03CorrectionSaved(label),
+                      style: textTheme.bodySmall?.copyWith(
+                        color: FwColors.inkMuted,
+                      ),
+                    ),
+                  ],
                   if (sentLabel.isNotEmpty) ...[
                     const SizedBox(height: FwSpacing.s2),
                     Text(
@@ -643,6 +684,73 @@ class _ReferralReplyScreenState extends ConsumerState<ReferralReplyScreen> {
                               ),
                             ),
                           ),
+                          const SizedBox(height: FwSpacing.s4),
+                          Text(
+                            l10n.e03CorrectAiTitle,
+                            style: textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: FwSpacing.s1),
+                          Text(
+                            l10n.e03CorrectAiQuestion,
+                            style: textTheme.bodySmall?.copyWith(
+                              color: FwColors.inkMuted,
+                            ),
+                          ),
+                          const SizedBox(height: FwSpacing.s2),
+                          Wrap(
+                            spacing: FwSpacing.s2,
+                            children: [
+                              for (final verdict in CorrectionVerdict.values)
+                                ChoiceChip(
+                                  key: Key('e03-verdict-${verdict.wire}'),
+                                  label: Text(_verdictLabel(verdict, l10n)),
+                                  selected: _verdict == verdict,
+                                  onSelected: _submitting
+                                      ? null
+                                      : (selected) => setState(() {
+                                          _verdict = selected
+                                              ? verdict
+                                              : null;
+                                          _correctedLabelError = null;
+                                        }),
+                                ),
+                            ],
+                          ),
+                          if (_verdict == CorrectionVerdict.partlyCorrect ||
+                              _verdict == CorrectionVerdict.incorrect) ...[
+                            const SizedBox(height: FwSpacing.s3),
+                            FwTextField(
+                              fieldKey: ReferralReplyScreen.correctedLabelKey,
+                              label: l10n.e03CorrectedLabel,
+                              hint: l10n.e03CorrectedLabelHint,
+                              controller: _correctedLabel,
+                              enabled: !_submitting,
+                              errorText: _correctedLabelError == null
+                                  ? null
+                                  : l10n.e03CorrectedLabelRequired,
+                              onChanged: (_) {
+                                if (_correctedLabelError != null) {
+                                  setState(
+                                    () => _correctedLabelError = null,
+                                  );
+                                }
+                              },
+                            ),
+                          ],
+                          if (_verdict != null) ...[
+                            const SizedBox(height: FwSpacing.s3),
+                            FwTextField(
+                              fieldKey: ReferralReplyScreen.correctionNoteKey,
+                              label: l10n.e03CorrectionNote,
+                              hint: '',
+                              controller: _correctionNote,
+                              enabled: !_submitting,
+                              minLines: 2,
+                              maxLines: 3,
+                              keyboardType: TextInputType.multiline,
+                              helper: l10n.e03CorrectionNoteHelper,
+                            ),
+                          ],
                           const SizedBox(height: FwSpacing.s3),
                           FwTextField(
                             fieldKey: ReferralReplyScreen.messageKey,

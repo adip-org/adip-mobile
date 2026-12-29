@@ -1356,4 +1356,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pushChannelDescription =>
       'When an expert answers your crop report.';
+
+  @override
+  String get e03CorrectAiTitle => 'Correct AI feedback';
+
+  @override
+  String get e03CorrectAiQuestion => 'Is the AI feedback right?';
+
+  @override
+  String get e03VerdictCorrect => 'Correct';
+
+  @override
+  String get e03VerdictPartly => 'Partly correct';
+
+  @override
+  String get e03VerdictIncorrect => 'Incorrect';
+
+  @override
+  String get e03CorrectedLabel => 'Correct issue';
+
+  @override
+  String get e03CorrectedLabelHint => 'Name the correct issue';
+
+  @override
+  String get e03CorrectedLabelRequired => 'Enter the correct issue.';
+
+  @override
+  String get e03CorrectionNote => 'Note for the project team (optional)';
+
+  @override
+  String get e03CorrectionNoteHelper => 'The farmer sees your reply, not this note.';
+
+  @override
+  String e03CorrectionSaved(String label) {
+    return 'Corrected issue saved with the case: $label';
+  }
+
+  @override
+  String get f04CorrectedIssue => 'Corrected issue';
+
+  @override
+  String get f04CorrectedByWorker => 'The extension worker corrected the preliminary AI feedback.';
+
 }

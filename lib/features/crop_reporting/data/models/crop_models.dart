@@ -130,7 +130,22 @@ enum ReplyAction {
   );
 }
 
-/// OpenAPI `Reply`: `{id, action, message, createdAt, caseId}`.
+/// E03 verdict on the preliminary AI label (CR-009).
+enum CorrectionVerdict {
+  correct('correct'),
+  partlyCorrect('partly_correct'),
+  incorrect('incorrect');
+
+  const CorrectionVerdict(this.wire);
+  final String wire;
+
+  static CorrectionVerdict? fromWire(Object? value) =>
+      CorrectionVerdict.values.where((v) => v.wire == value).firstOrNull;
+}
+
+/// OpenAPI `Reply`: `{id, action, message, createdAt, caseId}` plus the
+/// optional CR-009 correction (`correctionVerdict`, `correctedLabel`).
+/// Older snapshots without the correction fields parse as no correction.
 class WorkerReplySnapshot {
   const WorkerReplySnapshot({
     required this.id,
@@ -138,6 +153,8 @@ class WorkerReplySnapshot {
     required this.message,
     required this.createdAt,
     required this.caseId,
+    this.correctionVerdict,
+    this.correctedLabel,
   });
 
   factory WorkerReplySnapshot.fromJson(Map<String, dynamic> json) =>
@@ -147,6 +164,10 @@ class WorkerReplySnapshot {
         message: json['message'] as String,
         createdAt: DateTime.parse(json['createdAt'] as String),
         caseId: json['caseId'] as String,
+        correctionVerdict: CorrectionVerdict.fromWire(
+          json['correctionVerdict'],
+        ),
+        correctedLabel: json['correctedLabel'] as String?,
       );
 
   final String id;
@@ -154,6 +175,8 @@ class WorkerReplySnapshot {
   final String message;
   final DateTime createdAt;
   final String caseId;
+  final CorrectionVerdict? correctionVerdict;
+  final String? correctedLabel;
 }
 
 /// OpenAPI `Case`.

@@ -74,6 +74,8 @@ class WorkerReply {
     required this.message,
     required this.createdAt,
     required this.caseId,
+    this.correctionVerdict,
+    this.correctedLabel,
   });
 
   factory WorkerReply.fromJson(Map<String, dynamic> json) => WorkerReply(
@@ -85,6 +87,8 @@ class WorkerReply {
     message: json['message'] as String,
     createdAt: DateTime.parse(json['createdAt'] as String).toUtc(),
     caseId: json['caseId'] as String,
+    correctionVerdict: CorrectionVerdict.fromWire(json['correctionVerdict']),
+    correctedLabel: json['correctedLabel'] as String?,
   );
 
   final String id;
@@ -92,6 +96,8 @@ class WorkerReply {
   final String message;
   final DateTime createdAt;
   final String caseId;
+  final CorrectionVerdict? correctionVerdict;
+  final String? correctedLabel;
 }
 
 enum ReferralCaseStatus {

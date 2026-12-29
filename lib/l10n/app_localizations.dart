@@ -2634,6 +2634,85 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When an expert answers your crop report.'**
   String get pushChannelDescription;
+
+  /// No description provided for @e03CorrectAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct AI feedback'**
+  String get e03CorrectAiTitle;
+
+  /// No description provided for @e03CorrectAiQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the AI feedback right?'**
+  String get e03CorrectAiQuestion;
+
+  /// No description provided for @e03VerdictCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get e03VerdictCorrect;
+
+  /// No description provided for @e03VerdictPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly correct'**
+  String get e03VerdictPartly;
+
+  /// No description provided for @e03VerdictIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get e03VerdictIncorrect;
+
+  /// No description provided for @e03CorrectedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct issue'**
+  String get e03CorrectedLabel;
+
+  /// No description provided for @e03CorrectedLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the correct issue'**
+  String get e03CorrectedLabelHint;
+
+  /// No description provided for @e03CorrectedLabelRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the correct issue.'**
+  String get e03CorrectedLabelRequired;
+
+  /// No description provided for @e03CorrectionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the project team (optional)'**
+  String get e03CorrectionNote;
+
+  /// No description provided for @e03CorrectionNoteHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer sees your reply, not this note.'**
+  String get e03CorrectionNoteHelper;
+
+  /// No description provided for @e03CorrectionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected issue saved with the case: {label}'**
+  String e03CorrectionSaved(String label);
+
+  /// No description provided for @f04CorrectedIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected issue'**
+  String get f04CorrectedIssue;
+
+  /// No description provided for @f04CorrectedByWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'The extension worker corrected the preliminary AI feedback.'**
+  String get f04CorrectedByWorker;
+
 }
 
 class _AppLocalizationsDelegate
