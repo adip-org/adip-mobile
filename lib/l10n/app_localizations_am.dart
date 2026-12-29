@@ -1308,4 +1308,10 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get f09Save => 'አስቀምጥ';
+
+  @override
+  String get listLoadMore => 'ተጨማሪ ጫን';
+
+  @override
+  String get listLoadMoreError => 'ተጨማሪ መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
 }

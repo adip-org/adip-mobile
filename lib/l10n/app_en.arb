@@ -516,5 +516,7 @@
   "f08SameAsCurrent": "Choose a password you have not used here.",
   "f08Error": "Couldn't update your password. Check your connection and try again.",
   "f09Title": "Language",
-  "f09Save": "Save"
+  "f09Save": "Save",
+  "listLoadMore": "Load more",
+  "listLoadMoreError": "Couldn't load more. Check your connection and try again."
 }

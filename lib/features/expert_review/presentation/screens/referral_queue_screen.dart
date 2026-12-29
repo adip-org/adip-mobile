@@ -8,6 +8,7 @@ import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/widgets/fw_expert_bottom_nav.dart';
 import '../../../../core/widgets/fw_state_card.dart';
+import '../../../../core/widgets/fw_load_more.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../providers/referral_queue_provider.dart';
 import '../widgets/referral_card.dart';
@@ -104,7 +105,8 @@ class _ReferralQueueScreenState extends ConsumerState<ReferralQueueScreen> {
                           : item.isAnswered;
                     }).toList();
 
-                    if (items.isEmpty) {
+                    final hasMore = page.nextCursor?.isNotEmpty ?? false;
+                    if (items.isEmpty && !hasMore) {
                       return _EmptyQueueView(
                         isPendingTab: _tab == _QueueFilterTab.pending,
                         onRefresh: () =>
@@ -120,15 +122,23 @@ class _ReferralQueueScreenState extends ConsumerState<ReferralQueueScreen> {
                         FwSpacing.page,
                         FwSpacing.s6,
                       ),
-                      itemCount: items.length,
+                      itemCount: items.length + (hasMore ? 1 : 0),
                       separatorBuilder: (_, _) =>
                           const SizedBox(height: FwSpacing.s3),
-                      itemBuilder: (context, index) => ReferralCard(
-                        item: items[index],
-                        onTap: () => context.push(
-                          Routes.expertReferralPath(items[index].id),
-                        ),
-                      ),
+                      itemBuilder: (context, index) => index == items.length
+                          ? FwLoadMore(
+                              onLoadMore: ref
+                                  .read(referralQueueProvider.notifier)
+                                  .loadMore,
+                              label: l10n.listLoadMore,
+                              errorLabel: l10n.listLoadMoreError,
+                            )
+                          : ReferralCard(
+                              item: items[index],
+                              onTap: () => context.push(
+                                Routes.expertReferralPath(items[index].id),
+                              ),
+                            ),
                     );
                   },
                 ),

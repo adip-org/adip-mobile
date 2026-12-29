@@ -530,5 +530,7 @@
   "f08SameAsCurrent": "Jecha icciitii as hin fayyadamne filadhaa.",
   "f08Error": "Jecha icciitii keessan haaromsuun hin danda'amne. Walqunnamtii mirkaneessaatii irra deebi'aa yaalaa.",
   "f09Title": "Afaan",
-  "f09Save": "Olkaa'i"
+  "f09Save": "Olkaa'i",
+  "listLoadMore": "Dabalata fe'i",
+  "listLoadMoreError": "Dabalata fe'uu hin dandeenye. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa."
 }

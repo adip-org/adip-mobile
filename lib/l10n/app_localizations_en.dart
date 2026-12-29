@@ -1343,4 +1343,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get f09Save => 'Save';
+
+  @override
+  String get listLoadMore => 'Load more';
+
+  @override
+  String get listLoadMoreError =>
+      'Couldn\'t load more. Check your connection and try again.';
 }

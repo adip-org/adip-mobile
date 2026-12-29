@@ -9,6 +9,7 @@ import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/widgets/fw_case_card.dart';
 import '../../../../core/widgets/fw_centered_empty_state.dart';
 import '../../../../core/widgets/fw_farmer_bottom_nav.dart';
+import '../../../../core/widgets/fw_load_more.dart';
 import '../../../../core/widgets/fw_logo_mark.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -119,6 +120,7 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
               );
             }
 
+            final hasMore = ref.read(farmerCasesProvider.notifier).hasMore;
             final filtered = switch (_filter) {
               _CaseFilter.all => cases,
               _CaseFilter.waiting => cases.where((c) => c.isWaiting).toList(),
@@ -158,7 +160,7 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
                   ],
                 ),
                 const SizedBox(height: FwSpacing.s3),
-                if (filtered.isEmpty)
+                if (filtered.isEmpty && !hasMore)
                   FwStateCard(
                     title: l10n.f03EmptyFiltered,
                     body: l10n.f01EmptyBody,
@@ -169,6 +171,12 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
                     if (i < filtered.length - 1)
                       const SizedBox(height: FwSpacing.s2),
                   ],
+                if (hasMore)
+                  FwLoadMore(
+                    onLoadMore: ref.read(farmerCasesProvider.notifier).loadMore,
+                    label: l10n.listLoadMore,
+                    errorLabel: l10n.listLoadMoreError,
+                  ),
               ],
             );
           },

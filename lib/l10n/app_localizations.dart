@@ -2610,6 +2610,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get f09Save;
+
+  /// No description provided for @listLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get listLoadMore;
+
+  /// No description provided for @listLoadMoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more. Check your connection and try again.'**
+  String get listLoadMoreError;
 }
 
 class _AppLocalizationsDelegate

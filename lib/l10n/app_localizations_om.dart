@@ -1366,4 +1366,11 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get f09Save => 'Olkaa\'i';
+
+  @override
+  String get listLoadMore => 'Dabalata fe\'i';
+
+  @override
+  String get listLoadMoreError =>
+      'Dabalata fe\'uu hin dandeenye. Walqunnamtii keessan mirkaneessaatii irra deebi\'aa yaalaa.';
 }
