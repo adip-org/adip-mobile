@@ -19,6 +19,7 @@ import '../../../crop_reporting/data/models/crop_models.dart';
 import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
 import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
+import '../widgets/ai_result_tips.dart';
 
 enum _DetailTab { overview, aiFeedback, expert }
 
@@ -735,6 +736,10 @@ class _AiFeedbackSection extends StatelessWidget {
           ),
         ),
         if (assessment.outcome == AssessmentOutcome.successful) ...[
+          const SizedBox(height: FwSpacing.s3),
+          // D5: static per-label tips, labelled preliminary and kept in
+          // the AI tab, apart from the expert reply section.
+          AiResultTips(label: assessment.label),
           const SizedBox(height: FwSpacing.s3),
           _SurfaceCard(
             child: Column(

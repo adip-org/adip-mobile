@@ -520,5 +520,15 @@
   "pushReplyTitle": "Expert replied",
   "pushReplyBody": "Your crop report has a reply.",
   "pushChannelName": "Expert replies",
-  "pushChannelDescription": "When an expert answers your crop report."
+  "pushChannelDescription": "When an expert answers your crop report.",
+  "f04AiTipsHeading": "Preliminary tips",
+  "f04AiTipsNote": "General tips for this preliminary result. They are not expert advice.",
+  "f04AiTipHealthy": "No clear problem was seen. Keep checking the crop and report again if signs appear.",
+  "f04AiTipBlight": "Remove badly affected leaves from the field, avoid moving from sick to healthy plants, and wash hands and tools after handling them.",
+  "f04AiTipRust": "Check the undersides of leaves for more spots, avoid wetting the leaves when watering, and keep space between plants for air.",
+  "f04AiTipWilt": "Check whether the soil is very dry or very wet, mark the wilting plants, and do not add extra water until an expert confirms.",
+  "f04AiTipLeafSpot": "Pick up fallen affected leaves, avoid watering over the leaves, and check whether spots are spreading to new leaves.",
+  "f04AiTipPest": "Look under the leaves for insects or eggs and note how many plants are affected. Avoid spraying until an expert confirms.",
+  "f04AiTipNutrient": "Note the yellowing pattern and recent rain or fertiliser use. Do not add fertiliser until an expert confirms.",
+  "f04AiTipGeneric": "Mark the affected plants, check nearby plants for the same signs, and take a new photo if it spreads."
 }

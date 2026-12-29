@@ -534,5 +534,15 @@
   "pushReplyTitle": "Ogeessi deebiseera",
   "pushReplyBody": "Gabaasni midhaan keessanii deebii qaba.",
   "pushChannelName": "Deebii ogeeyyii",
-  "pushChannelDescription": "Yeroo ogeessi gabaasa midhaan keessanii deebisu."
+  "pushChannelDescription": "Yeroo ogeessi gabaasa midhaan keessanii deebisu.",
+  "f04AiTipsHeading": "Gorsa jalqabaa",
+  "f04AiTipsNote": "Gorsa waliigalaa bu'aa jalqabaa kanaaf. Gorsa ogeessaa miti.",
+  "f04AiTipHealthy": "Rakkoon ifa ta'e hin mul'anne. Midhaan ilaaluu itti fufaa, mallattoon yoo mul'ate deebisaa gabaasaa.",
+  "f04AiTipBlight": "Baala baay'ee miidhame lafa irraa balleessaa, biqiltuu dhukkubsataa irraa gara fayyaatti deemuu dhiisaa, erga tuqtanii booda harkaafi meeshaa dhiqadhaa.",
+  "f04AiTipRust": "Tuqaa dabalataaf jala baalaa ilaalaa, yeroo bishaan obaaftan baala jiisuu dhiisaa, qilleensaaf biqiltoota gidduu iddoo dhiisaa.",
+  "f04AiTipWilt": "Biyyoon baay'ee gogaa ykn baay'ee jiidhaa ta'uu isaa ilaalaa, biqiltuu coollagu mallatteessaa, ogeessi hanga mirkaneessutti bishaan dabalataa hin dabaliinaa.",
+  "f04AiTipLeafSpot": "Baala miidhamee kufe funaanaa, baala irratti bishaan obaasu dhiisaa, tuqaan gara baala haaraatti babal'achaa jiraachuu isaa ilaalaa.",
+  "f04AiTipPest": "Jala baalaa ilbiisa ykn hanqaaquu ilaalaa, biqiltoonni meeqa miidhaman galmeessaa. Ogeessi hanga mirkaneessutti facaasuu dhiisaa.",
+  "f04AiTipNutrient": "Haala keelloo ta'uu fi rooba ykn xaa'oo dhiyeenya fayyadamtan galmeessaa. Ogeessi hanga mirkaneessutti xaa'oo hin dabaliinaa.",
+  "f04AiTipGeneric": "Biqiltuu miidhame mallatteessaa, biqiltuu dhihoo mallattoo walfakkaatuuf ilaalaa, yoo babal'ate suuraa haaraa kaafadhaa."
 }
