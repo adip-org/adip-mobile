@@ -39,6 +39,40 @@ void main() {
     expect(page.items.first.readAt, isNull);
   });
 
+  test('registerDeviceToken PUTs the token and platform', () async {
+    adapter.onPut(
+      '/notifications/device-tokens',
+      (server) => server.reply(204, null),
+      data: {'token': 'fcm:abc/1', 'platform': 'android'},
+    );
+    await repo.registerDeviceToken('fcm:abc/1', platform: 'android');
+  });
+
+  test('unregisterDeviceToken DELETEs the URL-encoded token', () async {
+    adapter.onDelete(
+      '/notifications/device-tokens/fcm%3Aabc%2F1',
+      (server) => server.reply(204, null),
+    );
+    await repo.unregisterDeviceToken('fcm:abc/1');
+  });
+
+  test('a device-token failure becomes an AppFailure', () async {
+    adapter.onPut(
+      '/notifications/device-tokens',
+      (server) => server.reply(503, {
+        'statusCode': 503,
+        'code': 'SERVICE_UNAVAILABLE',
+        'message': 'x',
+        'requestId': 'r',
+      }),
+      data: Matchers.any,
+    );
+    await expectLater(
+      repo.registerDeviceToken('t', platform: 'android'),
+      throwsA(isA<AppFailure>()),
+    );
+  });
+
   test('markRead posts to the notification read route', () async {
     adapter.onPost(
       '/notifications/40000000-0000-4000-8000-000000000001/read',

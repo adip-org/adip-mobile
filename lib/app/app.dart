@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/config/app_config.dart';
 import '../core/l10n/locale_provider.dart';
 import '../core/widgets/fw_mock_banner.dart';
+import '../features/notifications/presentation/providers/push_notification_service.dart';
 import '../features/notifications/presentation/providers/unread_badge_provider.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/om_fallback_localizations.dart';
@@ -23,6 +24,8 @@ class _FarmWiseAppState extends ConsumerState<FarmWiseApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // OS push: a no-op unless Firebase started in main().
+    ref.read(pushNotificationServiceProvider).start();
   }
 
   @override

@@ -1308,4 +1308,16 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get f09Save => 'አስቀምጥ';
+
+  @override
+  String get pushReplyTitle => 'ባለሙያ መልስ ሰጥቷል';
+
+  @override
+  String get pushReplyBody => 'ለሰብል ሪፖርትዎ መልስ አለ።';
+
+  @override
+  String get pushChannelName => 'የባለሙያ መልሶች';
+
+  @override
+  String get pushChannelDescription => 'ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።';
 }

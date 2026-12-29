@@ -530,5 +530,9 @@
   "f08SameAsCurrent": "እዚህ ያልተጠቀሙበትን የይለፍ ቃል ይምረጡ።",
   "f08Error": "የይለፍ ቃልዎን ማዘመን አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።",
   "f09Title": "ቋንቋ",
-  "f09Save": "አስቀምጥ"
+  "f09Save": "አስቀምጥ",
+  "pushReplyTitle": "ባለሙያ መልስ ሰጥቷል",
+  "pushReplyBody": "ለሰብል ሪፖርትዎ መልስ አለ።",
+  "pushChannelName": "የባለሙያ መልሶች",
+  "pushChannelDescription": "ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።"
 }

@@ -516,5 +516,9 @@
   "f08SameAsCurrent": "Choose a password you have not used here.",
   "f08Error": "Couldn't update your password. Check your connection and try again.",
   "f09Title": "Language",
-  "f09Save": "Save"
+  "f09Save": "Save",
+  "pushReplyTitle": "Expert replied",
+  "pushReplyBody": "Your crop report has a reply.",
+  "pushChannelName": "Expert replies",
+  "pushChannelDescription": "When an expert answers your crop report."
 }

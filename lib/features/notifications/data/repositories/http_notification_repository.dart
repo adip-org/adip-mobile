@@ -23,6 +23,32 @@ class HttpNotificationRepository implements NotificationRepository {
   }
 
   @override
+  Future<void> registerDeviceToken(
+    String token, {
+    required String platform,
+  }) async {
+    try {
+      await _dio.put<void>(
+        '/notifications/device-tokens',
+        data: {'token': token, 'platform': platform},
+      );
+    } on Object catch (e) {
+      throw mapDioError(e);
+    }
+  }
+
+  @override
+  Future<void> unregisterDeviceToken(String token) async {
+    try {
+      await _dio.delete<void>(
+        '/notifications/device-tokens/${Uri.encodeComponent(token)}',
+      );
+    } on Object catch (e) {
+      throw mapDioError(e);
+    }
+  }
+
+  @override
   Future<FarmerNotification> markRead(String notificationId) async {
     try {
       final res = await _dio.post<Map<String, dynamic>>(
