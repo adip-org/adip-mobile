@@ -534,5 +534,8 @@
   "pushReplyTitle": "ባለሙያ መልስ ሰጥቷል",
   "pushReplyBody": "ለሰብል ሪፖርትዎ መልስ አለ።",
   "pushChannelName": "የባለሙያ መልሶች",
-  "pushChannelDescription": "ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።"
+  "pushChannelDescription": "ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።",
+  "e04SummaryChartHeading": "የጉዳዮች ማጠቃለያ",
+  "e04SummaryChartNote": "በዚህ ጊዜ ውስጥ በመጠበቅ ላይ ያሉ እና የተመለሱ ጉዳዮች ድርሻ።",
+  "e04AvgReplyScale": "የአማካይ ምላሽ አሞሌ እስከ 2 ቀናት ተመዝኗል።"
 }

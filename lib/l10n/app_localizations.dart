@@ -2634,6 +2634,17 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When an expert answers your crop report.'**
   String get pushChannelDescription;
+
+  /// No description provided for @e04SummaryChartHeading.
+  String get e04SummaryChartHeading;
+
+
+  /// No description provided for @e04SummaryChartNote.
+  String get e04SummaryChartNote;
+
+
+  /// No description provided for @e04AvgReplyScale.
+  String get e04AvgReplyScale;
 }
 
 class _AppLocalizationsDelegate

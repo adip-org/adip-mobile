@@ -520,5 +520,8 @@
   "pushReplyTitle": "Expert replied",
   "pushReplyBody": "Your crop report has a reply.",
   "pushChannelName": "Expert replies",
-  "pushChannelDescription": "When an expert answers your crop report."
+  "pushChannelDescription": "When an expert answers your crop report.",
+  "e04SummaryChartHeading": "Case summary",
+  "e04SummaryChartNote": "Pending and answered share of cases in this period.",
+  "e04AvgReplyScale": "Average reply bar is scaled to 2 days."
 }
