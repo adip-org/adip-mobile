@@ -1,6 +1,6 @@
 # ADIP frontend developer handbook
 
-Start here after reading the repository [README](../README.md) and [CONTRIBUTING](../CONTRIBUTING.md). This handbook supplements those files; it does not replace them or the backend's canonical OpenAPI. The course version uses one Flutter app for farmers and extension workers, not Next.js. All business authorization remains server-side.
+Start here after reading the repository [README](../README.md), [TECHNICAL.md](TECHNICAL.md), and [CONTRIBUTING](CONTRIBUTING.md). This handbook supplements those files; it does not replace them or the backend's canonical OpenAPI. The course version uses one Flutter app for farmers and extension workers, not Next.js. All business authorization remains server-side.
 
 ## Read in order
 
