@@ -2,7 +2,8 @@
 
 FarmWise is a **Flutter** mobile (and web-capable) application for Ethiopian farmers and agricultural extension workers. Farmers report crop problems with a photo to receive preliminary AI feedback and expert advice; extension workers review assigned-woreda referrals, reply, and export reports. Powered by the [FarmWise Backend (NestJS)](https://github.com/adip-org/adip-backend).
 
-> For architecture rules, routing, localization internals, theme tokens, and ownership, read [docs/TECHNICAL.md](docs/TECHNICAL.md).
+> For architecture rules, routing, localization internals, theme tokens, and ownership, read [docs/TECHNICAL.md](docs/TECHNICAL.md).  
+> Project documentation PDF: [FarmWise_SCD_Project_Documentation_Final.pdf](FarmWise_SCD_Project_Documentation_Final.pdf) (also in [docs/FarmWise_SCD_Project_Documentation_Final.pdf](docs/FarmWise_SCD_Project_Documentation_Final.pdf)).
 
 ## 🌐 Live Demo
 
