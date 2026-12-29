@@ -71,6 +71,15 @@ class FarmerCasesController extends AsyncNotifier<List<CropCase>> {
     await future;
   }
 
+  void removeCase(String caseId) {
+    final current = state.asData?.value;
+    if (current == null) return;
+    state = AsyncData([
+      for (final c in current)
+        if (c.id != caseId) c,
+    ]);
+  }
+
   void upsertCase(CropCase updated) {
     final current = state.asData?.value;
     if (current == null) return;

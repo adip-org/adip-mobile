@@ -142,6 +142,32 @@ class FakeCropRepository implements CropRepository {
   }
 
   @override
+  Future<CropCase> updateSymptoms(String caseId, String symptoms) async {
+    final idx = _cases.indexWhere((c) => c.id == caseId);
+    if (idx < 0) throw const AppFailure(FailureKind.notFound);
+    final current = _cases[idx];
+    // CR-007: the fake has no referral-opened state; answered is its
+    // boundary, matching the server rule's outer limit.
+    if (!current.canEditOrDelete) {
+      throw const AppFailure(FailureKind.conflict);
+    }
+    final updated = current.copyWith(symptoms: symptoms.trim());
+    _cases[idx] = updated;
+    return updated;
+  }
+
+  @override
+  Future<void> deleteCase(String caseId) async {
+    final idx = _cases.indexWhere((c) => c.id == caseId);
+    if (idx < 0) throw const AppFailure(FailureKind.notFound);
+    if (!_cases[idx].canEditOrDelete) {
+      throw const AppFailure(FailureKind.conflict);
+    }
+    _cases.removeAt(idx);
+    _photos.removeWhere((key, _) => key.startsWith('$caseId:'));
+  }
+
+  @override
   Future<CropCase> uploadPhoto(
     String caseId,
     PhotoSelection photo,

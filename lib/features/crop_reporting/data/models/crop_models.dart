@@ -222,7 +222,14 @@ class CropCase {
   bool get canRequestReview =>
       status == CaseStatus.assessed && !referralPending;
 
+  /// CR-007: edit/delete is offered until a worker replies. The server is
+  /// authoritative about the earlier boundary (worker opened the
+  /// referral) and answers 409, which the screen surfaces.
+  bool get canEditOrDelete =>
+      status != CaseStatus.answered && workerReply == null;
+
   CropCase copyWith({
+    String? symptoms,
     CaseStatus? status,
     String? photoId,
     bool? referralPending,
@@ -232,7 +239,7 @@ class CropCase {
   }) => CropCase(
     id: id,
     cropName: cropName,
-    symptoms: symptoms,
+    symptoms: symptoms ?? this.symptoms,
     status: status ?? this.status,
     photoId: photoId ?? this.photoId,
     referralPending: referralPending ?? this.referralPending,

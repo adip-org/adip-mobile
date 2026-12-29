@@ -746,6 +746,33 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f04NextStepExpert => 'በወረዳዎ ያለ ባለሙያ እንዲያረጋግጥ ይጠይቁ።';
 
   @override
+  String get f04EditDescription => 'መግለጫውን አርትዕ';
+
+  @override
+  String get f04DeleteReport => 'ሪፖርቱን ሰርዝ';
+
+  @override
+  String get f04DeleteTitle => 'ይህን ሪፖርት መሰረዝ ይፈልጋሉ?';
+
+  @override
+  String get f04DeleteBody => 'ሪፖርቱ እና ፎቶው ይወገዳሉ። ይህ መመለስ አይቻልም።';
+
+  @override
+  String get f04DeleteConfirm => 'ሰርዝ';
+
+  @override
+  String get f04SaveDescription => 'አስቀምጥ';
+
+  @override
+  String get f04EditDeleteLocked => 'የግብርና ባለሙያ ሪፖርቱን ከፍቷል፣ ስለዚህ መቀየር ወይም መሰረዝ አይቻልም።';
+
+  @override
+  String get f04EditDeleteFailed => 'አልተሳካም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።';
+
+  @override
+  String get f04EditDeleteHint => 'የግብርና ባለሙያ እስኪከፍተው ድረስ ሪፖርቱን ማርትዕ ወይም መሰረዝ ይችላሉ።';
+
+  @override
   String get signOutStaySignedIn => 'እንደገቡ ይቆዩ';
 
   @override
