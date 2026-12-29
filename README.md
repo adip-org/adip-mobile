@@ -1,45 +1,109 @@
-# FarmWise Mobile (ADIP)
+# FarmWise — ADIP Mobile
 
-FarmWise is the Crop Health Reporting and Expert Review System built by the
-ADIP team. This repository is the Flutter app: one app for two roles.
+FarmWise is a **Flutter** mobile (and web-capable) application for Ethiopian farmers and agricultural extension workers. Farmers report crop problems with a photo to receive preliminary AI feedback and expert advice; extension workers review assigned-woreda referrals, reply, and export reports. Powered by the [FarmWise Backend (NestJS)](https://github.com/adip-org/adip-backend).
 
-- **Farmers** (`farmer`) report sick crops with a photo and symptoms, get a
-  preliminary AI assessment, and follow the case until an expert replies.
-- **Extension workers** (`extension_worker`) review referred cases and reply
-  to the farmer.
+> For architecture rules, routing, localization internals, theme tokens, and ownership, read [docs/TECHNICAL.md](docs/TECHNICAL.md).  
+> Project documentation PDF: [FarmWise_SCD_Project_Documentation_Final.pdf](FarmWise_SCD_Project_Documentation_Final.pdf) (also in [docs/FarmWise_SCD_Project_Documentation_Final.pdf](docs/FarmWise_SCD_Project_Documentation_Final.pdf)).
 
-The role comes from the backend (`GET /me`); the app never decides it.
-Sign-in is phone-number based. The app is localised in English, Amharic and
-Afaan Oromo (`lib/l10n/`).
+## 🌐 Live Demo
 
-The backend is a separate repository:
-[adip-org/adip-backend](https://github.com/adip-org/adip-backend) — six
-NestJS services. This app talks to five of them (auth 3001, crop-reporting
-3002, expert-review 3004, notifications 3005, report-management 3006);
-ai-assessment (3003) is internal to the backend and is never called by the
-app.
+- 🔗 [Mobile App / Web Demo](Coming%20soon) *(Coming soon)*
+- 🔗 [Backend API Docs](Coming%20soon) *(Coming soon)*
 
-## Prerequisites
+---
 
-- Flutter 3.50 (the Dart SDK constraint in `pubspec.yaml` is `^3.12.2`)
-- Android SDK / an Android emulator or device. The Android compile SDK
-  follows Flutter's default (`compileSdk = flutter.compileSdkVersion` in
-  `android/app/build.gradle.kts`); Java/Kotlin target version 17.
+## 🧰 Tech Stack
 
-## Setup
+### 📱 Frontend (Mobile & Web)
+- **Flutter** & **Dart** (`^3.12.2`)
+- **Riverpod 3** (`flutter_riverpod`) for state management & session isolation
+- **GoRouter 18** (`go_router`) for role-based navigation
+- **Dio 5** (`dio`) with per-service clients, Bearer auth interceptor, and error mapping
+- **Flutter Secure Storage** (`flutter_secure_storage`) for tokens, onboarding flag, and locale
+- **Localization:** `flutter_localizations` + `intl` (`flutter gen-l10n`) — **English**, **አማርኛ (Amharic)**, and **Afaan Oromoo**
+- **Camera & Media:** `camera`, `camera_windows`, Android native `photo_picker` channel, `video_player`, image resizing
 
-```bash
-flutter pub get
-cp config/dev.example.json config/dev.json   # PowerShell: Copy-Item config/dev.example.json config/dev.json
+---
+
+## 📂 Project Structure
+
+```text
+adip_mobile/
+├── android/                   # Android shell (photo_picker & report_export channels)
+├── ios/ web/ windows/ linux/ macos/
+├── assets/
+│   ├── brand/                 # Logo marks, onboarding media, sign-in loop
+│   └── fonts/                 # Outfit (400/500/600) + OFL.txt
+├── docs/                      # TECHNICAL.md, DESIGN.md, PRODUCT.md, contracts, guides
+├── lib/
+│   ├── main.dart
+│   ├── app/                   # app.dart, router.dart, theme/ tokens
+│   ├── core/                  # config, network, storage, camera, image_processing, l10n, widgets
+│   ├── features/
+│   │   ├── account/           # F06–F09 & E05–E08 profile, password, woreda, language
+│   │   ├── auth/              # A00–A05, L00 language picker, O1–O3 onboarding
+│   │   ├── case_history/      # F03 My cases, F04 Case details
+│   │   ├── crop_reporting/    # F02 New report, FakeCropRepository & HttpCropRepository
+│   │   ├── expert_dashboard/  # E01 Expert home
+│   │   ├── expert_review/     # E02 Referral queue, E03 Review & reply
+│   │   ├── farmer_dashboard/  # F01 Farmer home
+│   │   ├── notifications/     # F05 Inbox & unread badge
+│   │   └── report_management/ # E04 Reports, filters, Excel export & share
+│   └── l10n/                  # app_en.arb, app_am.arb, app_om.arb, om fallbacks
+├── native/                    # Optional native image ops
+├── test/                      # Unit & widget tests
+├── l10n.yaml
+├── pubspec.yaml
+├── pubspec.lock
+├── LICENSE
+└── README.md
 ```
 
-`config/dev.json` is git-ignored and holds the per-service base URLs. The
-example file points at the Android emulator host (`10.0.2.2`) with mocks on:
+---
+
+## ⚙️ Installation & Setup
+
+### 🔧 Prerequisites
+
+- **Flutter SDK** (Dart `^3.12.2`)
+- **Android Studio / VS Code** with Flutter & Dart extensions
+- Chrome (for web testing) or Android emulator / device
+
+### 💻 Running the App
+
+```bash
+git clone https://github.com/adip-org/adip-mobile.git
+cd adip-mobile
+git checkout develop
+
+flutter pub get
+flutter gen-l10n
+
+# Option 1: Mock mode (no backend required)
+flutter run --dart-define=USE_MOCKS=true
+
+# Option 2: Real backend via local config/dev.json (gitignored)
+flutter run --dart-define-from-file=config/dev.json
+
+# Option 3: Web (Chrome / local web server)
+flutter run -d chrome --web-port=8095 \
+  --dart-define=USE_MOCKS=false \
+  --dart-define=AUTH_BASE_URL=http://127.0.0.1:3001/v1 \
+  --dart-define=CROP_BASE_URL=http://127.0.0.1:3002/v1 \
+  --dart-define=REVIEW_BASE_URL=http://127.0.0.1:3004/v1 \
+  --dart-define=NOTIFICATION_BASE_URL=http://127.0.0.1:3005/v1 \
+  --dart-define=REPORT_BASE_URL=http://127.0.0.1:3006/v1
+```
+
+---
+
+## 🔐 Configuration (`--dart-define`)
+
+Create a local `config/dev.json` (**never commit**):
 
 ```json
 {
-  "APP_ENV": "dev",
-  "USE_MOCKS": "true",
+  "USE_MOCKS": "false",
   "AUTH_BASE_URL": "http://10.0.2.2:3001/v1",
   "CROP_BASE_URL": "http://10.0.2.2:3002/v1",
   "REVIEW_BASE_URL": "http://10.0.2.2:3004/v1",
@@ -48,59 +112,105 @@ example file points at the Android emulator host (`10.0.2.2`) with mocks on:
 }
 ```
 
-Each base URL already ends in `/v1`; do not add it again. For a phone on USB,
-use `127.0.0.1` as the host after `adb reverse tcp:3001 tcp:3001` (repeat for
-3002, 3004, 3005, 3006). For a phone on Wi-Fi, use the PC's LAN IP.
+- Release builds reject `USE_MOCKS=true` and non-HTTPS URLs automatically.
 
-## Run
+---
 
-Mock mode (fake repositories with fixture data, no backend needed):
+## 🧪 Testing
 
 ```bash
-flutter run --dart-define-from-file=config/dev.json --dart-define=USE_MOCKS=true
+flutter gen-l10n
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test
 ```
 
-Against the real backend (start it first — see the
-[backend README](https://github.com/adip-org/adip-backend); set
-`"USE_MOCKS": "false"` in `config/dev.json`):
+---
+
+## 🚀 Features
+
+- 🌍 **Multilingual First Launch** — Language picker (`English`, `አማርኛ`, `Afaan Oromoo`) persisted on device, followed by 3-step onboarding and auth
+- 🔐 **Role-Based Auth & Registration** — Sign in, session expiry recovery, farmer & invite-gated extension-worker registration
+- 👤 **Account & Profile (`F06–F09`, `E05–E08`)** — View/edit profile, change password, assigned woreda path, runtime language switch, sign out
+- 🌾 **Crop Reporting (`F01–F04`)** — Capture/select crop photo, submit with symptoms, track status, view preliminary AI feedback, request expert review
+- 👨‍🌾 **Expert Review (`E01–E03`)** — Dashboard KPIs, woreda referral queue, photo + AI + referral reason view, reply with advice or request clearer photo
+- 🔔 **In-App Notifications (`F05`)** — Unread badge, inbox list, mark-as-read, deep link to the answered case
+- 📊 **Reports & Excel Export (`E04`)** — Date/status filters, crop breakdown bars, paginated matching cases, `.xlsx` download & share
+
+---
+
+## 🔑 Core Functionalities
+
+### 1. 🌍 Language Selection & Onboarding (`L00`, `O1–O3`)
+- On first launch: `A00 Startup` → `LanguageScreen` (live preview across `en` / `am` / `om`) → `Onboarding` → `Login`.
+- Subsequent launches skip directly to Login (or home if a valid session exists).
+
+### 2. 👥 Authentication & Accounts (`A01–A05`, `F06–F09`, `E05–E08`)
+- Phone (`+2519` / `+2517`) + password sign-in; server role routes farmers and extension workers to separate shells.
+- Private caches (cases, queue, photos, inbox, reports, exports) are cleared on logout, `401` expiry, and account switch.
+
+### 3. 🌾 Farmer Crop Reporting & Case History (`F01–F04`)
+- Searchable region/zone/woreda and crop pickers, image optimization before upload, and `Idempotency-Key` safety.
+- Clearly separates **preliminary AI feedback** from authoritative **extension worker replies**.
+
+### 4. 👨‍🌾 Expert Review & Reporting (`E01–E04`)
+- Shared `FwExpertBottomNav` across Home, Review, and Reports.
+- `E03` hides the reply form once answered and shows the saved reply; `E04` exports filtered woreda cases as Excel spreadsheets.
+
+### 5. 🔔 Notifications (`F05`)
+- Unread badge refreshes on sign-in, app resume, and mark-as-read; tapping an alert opens its linked case (`/cases/:id`).
+
+*(Out of scope for current v1: OS push notifications, SMS/OTP, email alerts, payments, offline sync, OAuth, and farmer–expert chat.)*
+
+---
+
+## 🧱 Technical Highlights
+
+- **Dual Mode:** Every feature repository has both `Http*` and `Fake*` implementations behind `USE_MOCKS=true`.
+- **Localization:** 419 keys across `app_en.arb`, `app_am.arb`, and `app_om.arb` with custom English Material/Cupertino/Widgets fallback delegates for `om`.
+- **Design System:** Light theme only, `Outfit` typography, `FwColors` / `FwSpacing` / `FwRadius` tokens, ≥48dp touch targets, accessible status pills (never color alone).
+
+---
+
+## 📸 Screenshots
+
+| First-Launch Language | Farmer Home | Expert Review (E03) |
+| --- | --- | --- |
+| *Coming soon* | *Coming soon* | *Coming soon* |
+
+---
+
+## 🛡️ License
+
+This project is licensed under the [MIT License](./LICENSE).
+
+---
+
+## 👥 Team & Contributing
+
+| Contributor | Area |
+| --- | --- |
+| **Habib** | `auth`, `account`, `core/storage` |
+| **Henok** | `app/`, `core/`, `farmer_dashboard`, `crop_reporting`, `case_history` |
+| **Daniel** | AI presentation guidance, CI, Android build |
+| **Eyobed** | `expert_dashboard`, `expert_review`, report integration |
+| **Dureti** | `notifications` |
+| **Robel** | `report_management` |
+
+See [docs/CONTRIBUTING.md](./docs/CONTRIBUTING.md) and [docs/TECHNICAL.md](./docs/TECHNICAL.md) before opening a pull request.
 
 ```bash
-flutter run --dart-define-from-file=config/dev.json
+git clone https://github.com/adip-org/adip-mobile.git
+git checkout develop
+git checkout -b feature/feature-name
 ```
 
-Every repository has an HTTP implementation (Dio) and a fake implementation
-behind the same interface; `USE_MOCKS=true` picks the fake one. The screens
-are the same in both modes.
+---
 
-## Test and check
+## 🙏 Acknowledgments
 
-```bash
-dart format lib test
-flutter analyze    # must show: No issues found!
-flutter test       # must show: All tests passed!
-```
-
-## Layout
-
-```text
-lib/
-  app/        app.dart, router.dart, theme/
-  core/       config/, network/, storage/, models/, widgets/
-  features/<feature>/
-    data/models/         JSON <-> Dart
-    data/repositories/   interface + http_ (Dio) + fake_ implementations
-    presentation/providers/
-    presentation/screens/
-    presentation/widgets/
-  l10n/       app_en.arb, app_am.arb, app_om.arb
-test/         mirrors lib/ exactly
-```
-
-Data flows screen → Riverpod provider → repository interface → Dio; screens
-never call Dio directly.
-
-Read [AGENTS.md](AGENTS.md) before changing anything — it is the authority on
-rules, ownership and commands. More detail: [docs/README.md](docs/README.md)
-(documentation index), `docs/PRODUCT.md`, `docs/DESIGN.md`,
-`docs/CONTRIBUTING.md`. The API contract lives in the backend repo at
-`docs/contracts/openapi.draft.yaml`.
+- [Flutter](https://flutter.dev/)
+- [Riverpod](https://riverpod.dev/)
+- [GoRouter](https://pub.dev/packages/go_router)
+- [Dio](https://pub.dev/packages/dio)
+- [Outfit Font](https://fonts.google.com/specimen/Outfit)
