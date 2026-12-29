@@ -2634,6 +2634,91 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When an expert answers your crop report.'**
   String get pushChannelDescription;
+
+  /// No description provided for @a01ForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get a01ForgotPassword;
+
+  /// No description provided for @a06Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get a06Title;
+
+  /// No description provided for @a06Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a 6-digit code by SMS if this phone number is registered.'**
+  String get a06Subtitle;
+
+  /// No description provided for @a06SendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get a06SendCode;
+
+  /// No description provided for @a06CodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If this phone number is registered, a code has been sent by SMS. Enter it below.'**
+  String get a06CodeSent;
+
+  /// No description provided for @a06CodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS code'**
+  String get a06CodeLabel;
+
+  /// No description provided for @a06CodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get a06CodeHint;
+
+  /// No description provided for @a06CodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code.'**
+  String get a06CodeRequired;
+
+  /// No description provided for @a06Submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set new password'**
+  String get a06Submit;
+
+  /// No description provided for @a06Done.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated. Sign in with your new password.'**
+  String get a06Done;
+
+  /// No description provided for @a06InvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not valid. Request a new code and try again.'**
+  String get a06InvalidCode;
+
+  /// No description provided for @a06Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn't reset your password. Check your connection and try again.'**
+  String get a06Error;
+
+  /// No description provided for @a06Resend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get a06Resend;
+
+  /// No description provided for @a06BackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get a06BackToSignIn;
+
 }
 
 class _AppLocalizationsDelegate

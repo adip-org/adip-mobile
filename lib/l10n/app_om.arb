@@ -534,5 +534,19 @@
   "pushReplyTitle": "Ogeessi deebiseera",
   "pushReplyBody": "Gabaasni midhaan keessanii deebii qaba.",
   "pushChannelName": "Deebii ogeeyyii",
-  "pushChannelDescription": "Yeroo ogeessi gabaasa midhaan keessanii deebisu."
+  "pushChannelDescription": "Yeroo ogeessi gabaasa midhaan keessanii deebisu.",
+  "a01ForgotPassword": "Jecha iccitii dagatteettaa?",
+  "a06Title": "Jecha iccitii kee haaromsi",
+  "a06Subtitle": "Lakkoofsi bilbilaa kun galmaa'ee yoo jiraate koodii lakkoofsa 6 SMS'n ergina.",
+  "a06SendCode": "Koodii ergi",
+  "a06CodeSent": "Lakkoofsi bilbilaa kun galmaa'ee yoo jiraate koodiin SMS'n ergameera. Asii gaditti galchi.",
+  "a06CodeLabel": "Koodii SMS",
+  "a06CodeHint": "Koodii lakkoofsa 6",
+  "a06CodeRequired": "Koodii lakkoofsa 6 galchi.",
+  "a06Submit": "Jecha iccitii haaraa kaa'i",
+  "a06Done": "Jechi iccitii haaromfameera. Jecha iccitii haaraa keetiin seeni.",
+  "a06InvalidCode": "Koodiin sun sirrii miti. Koodii haaraa gaafadhuu irra deebi'ii yaali.",
+  "a06Error": "Jecha iccitii kee haaromsuun hin danda'amne. Walqunnamtii kee mirkaneessii irra deebi'ii yaali.",
+  "a06Resend": "Koodii haaraa ergi",
+  "a06BackToSignIn": "Gara seensaa deebi'i"
 }

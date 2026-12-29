@@ -520,5 +520,19 @@
   "pushReplyTitle": "Expert replied",
   "pushReplyBody": "Your crop report has a reply.",
   "pushChannelName": "Expert replies",
-  "pushChannelDescription": "When an expert answers your crop report."
+  "pushChannelDescription": "When an expert answers your crop report.",
+  "a01ForgotPassword": "Forgot password?",
+  "a06Title": "Reset your password",
+  "a06Subtitle": "We will send a 6-digit code by SMS if this phone number is registered.",
+  "a06SendCode": "Send code",
+  "a06CodeSent": "If this phone number is registered, a code has been sent by SMS. Enter it below.",
+  "a06CodeLabel": "SMS code",
+  "a06CodeHint": "6-digit code",
+  "a06CodeRequired": "Enter the 6-digit code.",
+  "a06Submit": "Set new password",
+  "a06Done": "Password updated. Sign in with your new password.",
+  "a06InvalidCode": "That code is not valid. Request a new code and try again.",
+  "a06Error": "Couldn't reset your password. Check your connection and try again.",
+  "a06Resend": "Send a new code",
+  "a06BackToSignIn": "Back to sign in"
 }

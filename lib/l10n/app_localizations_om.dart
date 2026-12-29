@@ -1379,4 +1379,47 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get pushChannelDescription =>
       'Yeroo ogeessi gabaasa midhaan keessanii deebisu.';
+
+  @override
+  String get a01ForgotPassword => 'Jecha iccitii dagatteettaa?';
+
+  @override
+  String get a06Title => 'Jecha iccitii kee haaromsi';
+
+  @override
+  String get a06Subtitle => 'Lakkoofsi bilbilaa kun galmaa\'ee yoo jiraate koodii lakkoofsa 6 SMS\'n ergina.';
+
+  @override
+  String get a06SendCode => 'Koodii ergi';
+
+  @override
+  String get a06CodeSent => 'Lakkoofsi bilbilaa kun galmaa\'ee yoo jiraate koodiin SMS\'n ergameera. Asii gaditti galchi.';
+
+  @override
+  String get a06CodeLabel => 'Koodii SMS';
+
+  @override
+  String get a06CodeHint => 'Koodii lakkoofsa 6';
+
+  @override
+  String get a06CodeRequired => 'Koodii lakkoofsa 6 galchi.';
+
+  @override
+  String get a06Submit => 'Jecha iccitii haaraa kaa\'i';
+
+  @override
+  String get a06Done => 'Jechi iccitii haaromfameera. Jecha iccitii haaraa keetiin seeni.';
+
+  @override
+  String get a06InvalidCode => 'Koodiin sun sirrii miti. Koodii haaraa gaafadhuu irra deebi\'ii yaali.';
+
+  @override
+  String get a06Error => 'Jecha iccitii kee haaromsuun hin danda\'amne. Walqunnamtii kee mirkaneessii irra deebi\'ii yaali.';
+
+  @override
+  String get a06Resend => 'Koodii haaraa ergi';
+
+  @override
+  String get a06BackToSignIn => 'Gara seensaa deebi\'i';
+
 }

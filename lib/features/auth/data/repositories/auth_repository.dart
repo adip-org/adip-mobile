@@ -23,4 +23,16 @@ abstract interface class AuthRepository {
 
   /// POST /auth/register/extension-worker → account waits for approval (A05).
   Future<void> registerExtensionWorker(SignUpInput input);
+
+  /// POST /auth/password-reset/request (CR-010). The server always answers
+  /// generically; this never reveals whether the phone is registered.
+  Future<void> requestPasswordReset({required String phone});
+
+  /// POST /auth/password-reset/confirm (CR-010). A wrong/expired code →
+  /// AppFailure(unauthorized, code: INVALID_RESET_CODE).
+  Future<void> confirmPasswordReset({
+    required String phone,
+    required String code,
+    required String newPassword,
+  });
 }

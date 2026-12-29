@@ -90,4 +90,34 @@ class HttpAuthRepository implements AuthRepository {
       throw mapDioError(e);
     }
   }
+
+  @override
+  Future<void> requestPasswordReset({required String phone}) async {
+    try {
+      await _dio.post<Map<String, dynamic>>(
+        '/auth/password-reset/request',
+        data: {'phone': phone},
+        options: publicRequest(),
+      );
+    } catch (e) {
+      throw mapDioError(e);
+    }
+  }
+
+  @override
+  Future<void> confirmPasswordReset({
+    required String phone,
+    required String code,
+    required String newPassword,
+  }) async {
+    try {
+      await _dio.post<void>(
+        '/auth/password-reset/confirm',
+        data: {'phone': phone, 'code': code, 'newPassword': newPassword},
+        options: publicRequest(),
+      );
+    } catch (e) {
+      throw mapDioError(e);
+    }
+  }
 }
