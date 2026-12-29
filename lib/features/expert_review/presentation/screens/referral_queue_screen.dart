@@ -7,6 +7,7 @@ import '../../../../app/theme/fw_colors.dart';
 import '../../../../app/theme/fw_radius.dart';
 import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/widgets/fw_expert_bottom_nav.dart';
+import '../../../../core/widgets/fw_search_field.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../providers/referral_queue_provider.dart';
@@ -25,6 +26,14 @@ class ReferralQueueScreen extends ConsumerStatefulWidget {
 
 class _ReferralQueueScreenState extends ConsumerState<ReferralQueueScreen> {
   _QueueFilterTab _tab = _QueueFilterTab.pending;
+  final _searchController = TextEditingController();
+  String _searchQuery = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +86,20 @@ class _ReferralQueueScreenState extends ConsumerState<ReferralQueueScreen> {
                     answeredLabel: l10n.e01Answered,
                     onChanged: (next) => setState(() => _tab = next),
                   ),
+                  const SizedBox(height: FwSpacing.s3),
+                  // Client-side search by crop name over the loaded
+                  // referrals only, combined with the tab above. It stays
+                  // in the header so the query can be cleared even when
+                  // nothing matches. When load more lands (PR #12), keep
+                  // its button visible below a no-matches card while more
+                  // pages exist.
+                  FwSearchField(
+                    controller: _searchController,
+                    hint: l10n.listSearchHint,
+                    clearLabel: l10n.listSearchClear,
+                    onChanged: (value) =>
+                        setState(() => _searchQuery = value),
+                  ),
                 ],
               ),
             ),
@@ -99,10 +122,26 @@ class _ReferralQueueScreenState extends ConsumerState<ReferralQueueScreen> {
                       return _errorList(context, ref, l10n);
                     }
                     final items = page.items.where((item) {
-                      return _tab == _QueueFilterTab.pending
+                      final inTab = _tab == _QueueFilterTab.pending
                           ? !item.isAnswered
                           : item.isAnswered;
+                      return inTab &&
+                          matchesCropNameSearch(item.cropName, _searchQuery);
                     }).toList();
+
+                    if (items.isEmpty && _searchQuery.trim().isNotEmpty) {
+                      return ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.all(FwSpacing.page),
+                        children: [
+                          FwStateCard(
+                            title: l10n.listSearchNoMatches,
+                            body: l10n.listSearchNoMatchesBody,
+                            icon: Icons.search_off_outlined,
+                          ),
+                        ],
+                      );
+                    }
 
                     if (items.isEmpty) {
                       return _EmptyQueueView(

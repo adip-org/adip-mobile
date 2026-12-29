@@ -535,6 +535,20 @@ class AppLocalizationsOm extends AppLocalizations {
   String get f03StatusLabel => 'Haala';
 
   @override
+  String get listSearchHint => 'Maqaa midhaaniin barbaadi';
+
+  @override
+  String get listSearchClear => 'Barbaacha haqi';
+
+  @override
+  String get listSearchNoMatches =>
+      'Barbaacha keessaniif kan wal simu hin jiru.';
+
+  @override
+  String get listSearchNoMatchesBody =>
+      'Maqaa midhaan biraa yaalaa. Barbaachi dhimmoota duraan fe\'aman qofa ilaala.';
+
+  @override
   String get f02Title => 'Gabaasa midhaanii haaraa';
 
   @override

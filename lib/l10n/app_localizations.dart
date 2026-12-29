@@ -1057,6 +1057,30 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get f03StatusLabel;
 
+  /// No description provided for @listSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by crop name'**
+  String get listSearchHint;
+
+  /// No description provided for @listSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get listSearchClear;
+
+  /// No description provided for @listSearchNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches for your search.'**
+  String get listSearchNoMatches;
+
+  /// No description provided for @listSearchNoMatchesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different crop name. Search only looks at cases already loaded.'**
+  String get listSearchNoMatchesBody;
+
   /// No description provided for @f02Title.
   ///
   /// In en, this message translates to:

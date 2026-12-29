@@ -527,6 +527,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f03StatusLabel => 'Status';
 
   @override
+  String get listSearchHint => 'Search by crop name';
+
+  @override
+  String get listSearchClear => 'Clear search';
+
+  @override
+  String get listSearchNoMatches => 'No matches for your search.';
+
+  @override
+  String get listSearchNoMatchesBody =>
+      'Try a different crop name. Search only looks at cases already loaded.';
+
+  @override
   String get f02Title => 'New crop report';
 
   @override
