@@ -1402,6 +1402,15 @@ class AppLocalizationsAm extends AppLocalizations {
   String get pushChannelDescription => 'ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።';
 
   @override
+  String get e04SummaryChartHeading => 'የጉዳዮች ማጠቃለያ';
+
+  @override
+  String get e04SummaryChartNote => 'በዚህ ጊዜ ውስጥ በመጠበቅ ላይ ያሉ እና የተመለሱ ጉዳዮች ድርሻ።';
+
+  @override
+  String get e04AvgReplyScale => 'የአማካይ ምላሽ አሞሌ እስከ 2 ቀናት ተመዝኗል።';
+
+  @override
   String get f04PhotoZoom => 'ፎቶውን አጉላ';
 
   @override

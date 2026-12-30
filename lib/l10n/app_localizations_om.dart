@@ -1467,6 +1467,17 @@ class AppLocalizationsOm extends AppLocalizations {
       'Yeroo ogeessi gabaasa midhaan keessanii deebisu.';
 
   @override
+  String get e04SummaryChartHeading => 'Cuunfaa dhimmootaa';
+
+  @override
+  String get e04SummaryChartNote =>
+      'Qooda dhimmoota eeggachaa jiranii fi deebii argatanii yeroo kana keessatti.';
+
+  @override
+  String get e04AvgReplyScale =>
+      'Sararri deebii giddu galeessaa guyyaa 2tti safarameera.';
+
+  @override
   String get f04PhotoZoom => 'Suuraa guddisuu';
 
   @override

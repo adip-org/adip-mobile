@@ -1442,6 +1442,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'When an expert answers your crop report.';
 
   @override
+  String get e04SummaryChartHeading => 'Case summary';
+
+  @override
+  String get e04SummaryChartNote =>
+      'Pending and answered share of cases in this period.';
+
+  @override
+  String get e04AvgReplyScale => 'Average reply bar is scaled to 2 days.';
+
+  @override
   String get f04PhotoZoom => 'Zoom photo';
 
   @override

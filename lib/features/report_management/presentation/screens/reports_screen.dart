@@ -23,6 +23,7 @@ import '../../data/models/report_models.dart';
 import '../providers/report_providers.dart';
 import '../widgets/report_export_ready_sheet.dart';
 import '../widgets/report_filter_sheet.dart';
+import '../widgets/report_summary_chart.dart';
 import '../widgets/report_summary_tiles.dart';
 
 /// E04 Reports screen (owner: Robel): worker woreda KPI summary, crop breakdown,
@@ -194,6 +195,10 @@ class ReportsScreen extends ConsumerWidget {
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            if (data.summary.hasCases) ...[
+                              ReportSummaryChart(summary: data.summary),
+                              const SizedBox(height: FwSpacing.s4),
+                            ],
                             if (data.cropBreakdown.isNotEmpty) ...[
                               _CropBreakdownCard(
                                 breakdown: data.cropBreakdown,

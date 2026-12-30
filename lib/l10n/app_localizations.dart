@@ -2785,6 +2785,24 @@ abstract class AppLocalizations {
   /// **'When an expert answers your crop report.'**
   String get pushChannelDescription;
 
+  /// No description provided for @e04SummaryChartHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Case summary'**
+  String get e04SummaryChartHeading;
+
+  /// No description provided for @e04SummaryChartNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending and answered share of cases in this period.'**
+  String get e04SummaryChartNote;
+
+  /// No description provided for @e04AvgReplyScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Average reply bar is scaled to 2 days.'**
+  String get e04AvgReplyScale;
+
   /// No description provided for @f04PhotoZoom.
   ///
   /// In en, this message translates to:
