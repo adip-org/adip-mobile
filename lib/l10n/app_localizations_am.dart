@@ -1324,10 +1324,8 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String get e04SummaryChartHeading => 'የጉዳዮች ማጠቃለያ';
 
-
   @override
   String get e04SummaryChartNote => 'በዚህ ጊዜ ውስጥ በመጠበቅ ላይ ያሉ እና የተመለሱ ጉዳዮች ድርሻ።';
-
 
   @override
   String get e04AvgReplyScale => 'የአማካይ ምላሽ አሞሌ እስከ 2 ቀናት ተመዝኗል።';

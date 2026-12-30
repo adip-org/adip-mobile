@@ -121,12 +121,22 @@ void main() {
       ),
       findsNWidgets(2),
     );
-    expect(find.text('1h 5m'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(ReportSummaryTiles),
+        matching: find.text('1h 5m'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Cases by crop'), findsOneWidget);
     expect(find.text('Maize'), findsOneWidget);
     expect(find.text('Matching cases (6)'), findsOneWidget);
 
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
+    await tester.scrollUntilVisible(
+      _filledButtonWithText('Export Excel'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     final exportButtonFinder = _filledButtonWithText('Export Excel');
     final exportButton = tester.widget<FilledButton>(exportButtonFinder);
@@ -181,7 +191,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
+    await tester.scrollUntilVisible(
+      _filledButtonWithText('Export Excel'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(_filledButtonWithText('Export Excel'));
     await tester.pumpAndSettle();
@@ -258,7 +272,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Expert dashboard'), findsOneWidget);
-    expect(find.text('1h 5m'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(ReportSummaryTiles),
+        matching: find.text('1h 5m'),
+      ),
+      findsOneWidget,
+    );
 
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
     await tester.pumpAndSettle();
@@ -317,6 +337,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Maize, #000021'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Maize, #000021'));
     await tester.pumpAndSettle();
     expect(

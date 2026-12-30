@@ -1383,11 +1383,11 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get e04SummaryChartHeading => 'Cuunfaa dhimmootaa';
 
+  @override
+  String get e04SummaryChartNote =>
+      'Qooda dhimmoota eeggachaa jiranii fi deebii argatanii yeroo kana keessatti.';
 
   @override
-  String get e04SummaryChartNote => 'Qooda dhimmoota eeggachaa jiranii fi deebii argatanii yeroo kana keessatti.';
-
-
-  @override
-  String get e04AvgReplyScale => 'Sararri deebii giddu galeessaa guyyaa 2tti safarameera.';
+  String get e04AvgReplyScale =>
+      'Sararri deebii giddu galeessaa guyyaa 2tti safarameera.';
 }

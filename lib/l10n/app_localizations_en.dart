@@ -1360,10 +1360,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get e04SummaryChartHeading => 'Case summary';
 
-
   @override
-  String get e04SummaryChartNote => 'Pending and answered share of cases in this period.';
-
+  String get e04SummaryChartNote =>
+      'Pending and answered share of cases in this period.';
 
   @override
   String get e04AvgReplyScale => 'Average reply bar is scaled to 2 days.';
