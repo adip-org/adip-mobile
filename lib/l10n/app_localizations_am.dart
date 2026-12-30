@@ -781,7 +781,8 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f04AddPhoto => 'ፎቶ ጨምር';
 
   @override
-  String get f04PhotoCount => 'እስከ 5 ፎቶዎች መጨመር ይችላሉ። የመጀመሪያው ፎቶ በAI ይፈተሻል፤ ተጨማሪ ፎቶዎች ለግብርና ባለሙያው ይረዳሉ።';
+  String get f04PhotoCount =>
+      'እስከ 5 ፎቶዎች መጨመር ይችላሉ። የመጀመሪያው ፎቶ በAI ይፈተሻል፤ ተጨማሪ ፎቶዎች ለግብርና ባለሙያው ይረዳሉ።';
 
   @override
   String get f04AddPhotoFailed => 'ፎቶውን መጨመር አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።';
@@ -1370,6 +1371,49 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get pushChannelDescription => 'ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።';
+
+  @override
+  String get a01ForgotPassword => 'የይለፍ ቃል ረስተዋል?';
+
+  @override
+  String get a06Title => 'የይለፍ ቃልዎን እንደገና ያዘጋጁ';
+
+  @override
+  String get a06Subtitle => 'ይህ ስልክ ቁጥር ከተመዘገበ የ6 አሃዝ ኮድ በSMS እንልካለን።';
+
+  @override
+  String get a06SendCode => 'ኮድ ላክ';
+
+  @override
+  String get a06CodeSent => 'ይህ ስልክ ቁጥር ከተመዘገበ ኮድ በSMS ተልኳል። ከታች ያስገቡት።';
+
+  @override
+  String get a06CodeLabel => 'የSMS ኮድ';
+
+  @override
+  String get a06CodeHint => 'የ6 አሃዝ ኮድ';
+
+  @override
+  String get a06CodeRequired => 'የ6 አሃዝ ኮዱን ያስገቡ።';
+
+  @override
+  String get a06Submit => 'አዲስ የይለፍ ቃል አዘጋጅ';
+
+  @override
+  String get a06Done => 'የይለፍ ቃል ተዘምኗል። በአዲሱ የይለፍ ቃልዎ ይግቡ።';
+
+  @override
+  String get a06InvalidCode => 'ኮዱ ትክክል አይደለም። አዲስ ኮድ ጠይቀው እንደገና ይሞክሩ።';
+
+  @override
+  String get a06Error =>
+      'የይለፍ ቃልዎን እንደገና ማዘጋጀት አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።';
+
+  @override
+  String get a06Resend => 'አዲስ ኮድ ላክ';
+
+  @override
+  String get a06BackToSignIn => 'ወደ መግቢያ ተመለስ';
 
   @override
   String get e03CorrectAiTitle => 'የAI ግብረ መልስ አርም';
