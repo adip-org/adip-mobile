@@ -41,6 +41,39 @@ class InboxController extends AsyncNotifier<NotificationPage> {
     state = await AsyncValue.guard(() => _load(generation, user!.id));
   }
 
+  static const pageSize = 20;
+
+  /// Appends the next page of the inbox. Throws on failure and keeps what is
+  /// loaded. A refresh or account change while loading drops the late page.
+  Future<void> loadMore() async {
+    final current = state.asData?.value;
+    final cursor = current?.nextCursor;
+    final userId = ref.read(activeUserProvider)?.id;
+    if (current == null || cursor == null || cursor.isEmpty || userId == null) {
+      return;
+    }
+    final generation = _generation;
+    final page = await ref
+        .read(notificationRepositoryProvider)
+        .list(cursor: cursor, limit: pageSize);
+    if (generation != _generation) return;
+    if (ref.read(activeUserProvider)?.id != userId) return;
+    final latest = state.asData?.value ?? current;
+    final seen = {for (final n in latest.items) n.id};
+    state = AsyncData(
+      NotificationPage(
+        items: [
+          ...latest.items,
+          for (final n in page.items)
+            if (!seen.contains(n.id)) n,
+        ],
+        nextCursor: page.nextCursor,
+        unreadCount: page.unreadCount,
+      ),
+    );
+    ref.read(unreadBadgeProvider.notifier).applyCount(page.unreadCount);
+  }
+
   Future<void> markRead(String notificationId) async {
     final current = state.asData?.value;
     final userId = ref.read(activeUserProvider)?.id;
@@ -72,7 +105,9 @@ class InboxController extends AsyncNotifier<NotificationPage> {
   }
 
   Future<NotificationPage> _load(int generation, String userId) async {
-    final page = await ref.read(notificationRepositoryProvider).list();
+    final page = await ref
+        .read(notificationRepositoryProvider)
+        .list(limit: pageSize);
     if (generation != _generation ||
         ref.read(activeUserProvider)?.id != userId) {
       return _empty;

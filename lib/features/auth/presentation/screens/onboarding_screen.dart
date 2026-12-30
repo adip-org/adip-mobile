@@ -10,7 +10,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../providers/session_provider.dart';
 
 /// O1–O3: shown once, on a device's first launch, before sign-in.
-/// Skip jumps to O3; O3 leads to sign-up (A02) or sign-in (A01).
+/// Skip ends onboarding and opens sign-in (A01); O3 leads to sign-up (A02)
+/// or sign-in (A01).
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -99,7 +100,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           itemBuilder: (context, i) => _PageScaffold(
             page: pages[i],
             showSkip: i < _pages - 1,
-            onSkip: () => _goTo(_pages - 1),
+            onSkip: () => _finish(Routes.login),
             actions: i < _pages - 1
                 ? [
                     FilledButton(

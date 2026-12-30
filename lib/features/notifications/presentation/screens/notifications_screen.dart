@@ -10,6 +10,7 @@ import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/widgets/fw_centered_empty_state.dart';
 import '../../../../core/widgets/fw_farmer_bottom_nav.dart';
 import '../../../../core/widgets/fw_state_card.dart';
+import '../../../../core/widgets/fw_load_more.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/notification_models.dart';
 import '../providers/inbox_provider.dart';
@@ -115,6 +116,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                   filter: _filter,
                   onFilter: (filter) => setState(() => _filter = filter),
                   onOpen: _open,
+                  onLoadMore: ref.read(inboxProvider.notifier).loadMore,
                 ),
         ),
       ),
@@ -147,9 +149,11 @@ class _InboxList extends StatelessWidget {
     required this.filter,
     required this.onFilter,
     required this.onOpen,
+    required this.onLoadMore,
   });
 
   final NotificationPage page;
+  final Future<void> Function() onLoadMore;
   final _InboxFilter filter;
   final ValueChanged<_InboxFilter> onFilter;
   final Future<void> Function(FarmerNotification item) onOpen;
@@ -196,6 +200,12 @@ class _InboxList extends StatelessWidget {
           _NotificationRow(item: item, onTap: () => onOpen(item)),
           const SizedBox(height: FwSpacing.s2),
         ],
+        if (page.nextCursor?.isNotEmpty ?? false)
+          FwLoadMore(
+            onLoadMore: onLoadMore,
+            label: l10n.listLoadMore,
+            errorLabel: l10n.listLoadMoreError,
+          ),
         Text(
           l10n.f05Footer,
           textAlign: TextAlign.center,

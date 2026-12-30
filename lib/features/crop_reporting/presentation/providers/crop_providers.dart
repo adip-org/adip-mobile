@@ -59,11 +59,44 @@ final farmerCasesProvider =
     );
 
 class FarmerCasesController extends AsyncNotifier<List<CropCase>> {
+  static const pageSize = 20;
+
+  String? _nextCursor;
+  int _generation = 0;
+
+  /// True while the server has more cases after the loaded ones.
+  bool get hasMore => _nextCursor != null && _nextCursor!.isNotEmpty;
+
   @override
   Future<List<CropCase>> build() async {
+    _generation++;
+    _nextCursor = null;
     if (ref.watch(activeUserProvider)?.role != UserRole.farmer) return [];
-    final page = await ref.watch(cropRepositoryProvider).listCases(limit: 50);
+    final page = await ref
+        .watch(cropRepositoryProvider)
+        .listCases(limit: pageSize);
+    _nextCursor = page.nextCursor;
     return page.items;
+  }
+
+  /// Appends the next page. Throws on failure and keeps the loaded cases.
+  /// A refresh or sign-out while loading drops the late page.
+  Future<void> loadMore() async {
+    final current = state.asData?.value;
+    final cursor = _nextCursor;
+    if (current == null || !hasMore) return;
+    final generation = _generation;
+    final page = await ref
+        .read(cropRepositoryProvider)
+        .listCases(cursor: cursor, limit: pageSize);
+    if (generation != _generation) return;
+    final seen = {for (final c in current) c.id};
+    _nextCursor = page.nextCursor;
+    state = AsyncData([
+      ...current,
+      for (final c in page.items)
+        if (!seen.contains(c.id)) c,
+    ]);
   }
 
   Future<void> refresh() async {

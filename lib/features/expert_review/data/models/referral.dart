@@ -99,6 +99,7 @@ enum ReferralCaseStatus {
   assessed('assessed'),
   referred('referred'),
   answered('answered'),
+  photoRequested('photo_requested'),
   unknown('unknown');
 
   const ReferralCaseStatus(this.wire);
