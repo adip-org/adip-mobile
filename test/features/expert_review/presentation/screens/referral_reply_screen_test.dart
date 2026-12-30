@@ -201,6 +201,7 @@ void main() {
       idempotencyKey: 'k1',
     );
     expect(first.caseId, FakeReferralRepository.referralA.caseId);
+    expect(first.correctionVerdict, isNull);
     await expectLater(
       repo.sendReply(
         '00000000-0000-4000-8000-000000000099',
@@ -211,6 +212,26 @@ void main() {
       throwsA(
         isA<AppFailure>().having((e) => e.kind, 'kind', FailureKind.notFound),
       ),
+    );
+  });
+  test('FakeReferralRepository stores the E03 correction (CR-009)', () async {
+    final repo = FakeReferralRepository.withReferrals();
+    final reply = await repo.sendReply(
+      referralId,
+      action: ReviewReplyAction.advise,
+      message: 'It is streak virus, not leaf blight.',
+      idempotencyKey: 'k-correction',
+      correctionVerdict: CorrectionVerdict.incorrect,
+      correctedLabel: 'Maize streak virus',
+      correctionNote: 'Internal only.',
+    );
+    expect(reply.correctionVerdict, CorrectionVerdict.incorrect);
+    expect(reply.correctedLabel, 'Maize streak virus');
+    final saved = await repo.getReferral(referralId);
+    expect(saved.workerReply?.correctedLabel, 'Maize streak virus');
+    expect(
+      saved.workerReply?.correctionVerdict,
+      CorrectionVerdict.incorrect,
     );
   });
 }
@@ -237,6 +258,9 @@ class _FailingSendRepo implements ReferralRepository {
     required ReviewReplyAction action,
     required String message,
     required String idempotencyKey,
+    CorrectionVerdict? correctionVerdict,
+    String? correctedLabel,
+    String? correctionNote,
   }) async {
     throw failure;
   }

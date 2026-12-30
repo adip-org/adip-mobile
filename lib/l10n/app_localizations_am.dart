@@ -663,7 +663,8 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f04SendClearerPhoto => 'ግልጽ ፎቶ ይላኩ';
 
   @override
-  String get f04ClearerPhotoBody => 'ባለሙያው ችግሩን በግልጽ ማየት አልቻለም። የቀረበና ግልጽ ፎቶ ይላኩ፤ ወደ ባለሙያው ይመለሳል።';
+  String get f04ClearerPhotoBody =>
+      'ባለሙያው ችግሩን በግልጽ ማየት አልቻለም። የቀረበና ግልጽ ፎቶ ይላኩ፤ ወደ ባለሙያው ይመለሳል።';
 
   @override
   String get f04SendingClearerPhoto => 'ፎቶ እየተላከ ነው…';
@@ -801,6 +802,22 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String get f04EditDeleteHint =>
       'የግብርና ባለሙያ እስኪከፍተው ድረስ ሪፖርቱን ማርትዕ ወይም መሰረዝ ይችላሉ።';
+
+  @override
+  String get f04PhotosHeading => 'ፎቶዎች';
+
+  @override
+  String get f04AddPhoto => 'ፎቶ ጨምር';
+
+  @override
+  String get f04PhotoCount =>
+      'እስከ 5 ፎቶዎች መጨመር ይችላሉ። የመጀመሪያው ፎቶ በAI ይፈተሻል፤ ተጨማሪ ፎቶዎች ለግብርና ባለሙያው ይረዳሉ።';
+
+  @override
+  String get f04AddPhotoFailed => 'ፎቶውን መጨመር አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።';
+
+  @override
+  String get f04PhotoLimitReached => 'ሪፖርቱ አስቀድሞ 5 ፎቶዎች አሉት።';
 
   @override
   String get signOutStaySignedIn => 'እንደገቡ ይቆዩ';
@@ -1385,41 +1402,124 @@ class AppLocalizationsAm extends AppLocalizations {
   String get pushChannelDescription => 'ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።';
 
   @override
-  String get f04AiTipsHeading => 'ቀዳሚ ምክሮች';
+  String get a01ForgotPassword => 'የይለፍ ቃል ረስተዋል?';
 
+  @override
+  String get a06Title => 'የይለፍ ቃልዎን እንደገና ያዘጋጁ';
+
+  @override
+  String get a06Subtitle => 'ይህ ስልክ ቁጥር ከተመዘገበ የ6 አሃዝ ኮድ በSMS እንልካለን።';
+
+  @override
+  String get a06SendCode => 'ኮድ ላክ';
+
+  @override
+  String get a06CodeSent => 'ይህ ስልክ ቁጥር ከተመዘገበ ኮድ በSMS ተልኳል። ከታች ያስገቡት።';
+
+  @override
+  String get a06CodeLabel => 'የSMS ኮድ';
+
+  @override
+  String get a06CodeHint => 'የ6 አሃዝ ኮድ';
+
+  @override
+  String get a06CodeRequired => 'የ6 አሃዝ ኮዱን ያስገቡ።';
+
+  @override
+  String get a06Submit => 'አዲስ የይለፍ ቃል አዘጋጅ';
+
+  @override
+  String get a06Done => 'የይለፍ ቃል ተዘምኗል። በአዲሱ የይለፍ ቃልዎ ይግቡ።';
+
+  @override
+  String get a06InvalidCode => 'ኮዱ ትክክል አይደለም። አዲስ ኮድ ጠይቀው እንደገና ይሞክሩ።';
+
+  @override
+  String get a06Error =>
+      'የይለፍ ቃልዎን እንደገና ማዘጋጀት አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።';
+
+  @override
+  String get a06Resend => 'አዲስ ኮድ ላክ';
+
+  @override
+  String get a06BackToSignIn => 'ወደ መግቢያ ተመለስ';
+
+  @override
+  String get e03CorrectAiTitle => 'የAI ግብረ መልስ አርም';
+
+  @override
+  String get e03CorrectAiQuestion => 'የAI ግብረ መልስ ትክክል ነው?';
+
+  @override
+  String get e03VerdictCorrect => 'ትክክል ነው';
+
+  @override
+  String get e03VerdictPartly => 'በከፊል ትክክል ነው';
+
+  @override
+  String get e03VerdictIncorrect => 'ትክክል አይደለም';
+
+  @override
+  String get e03CorrectedLabel => 'ትክክለኛው ችግር';
+
+  @override
+  String get e03CorrectedLabelHint => 'ትክክለኛውን ችግር ይጻፉ';
+
+  @override
+  String get e03CorrectedLabelRequired => 'ትክክለኛውን ችግር ያስገቡ።';
+
+  @override
+  String get e03CorrectionNote => 'ለፕሮጀክት ቡድኑ ማስታወሻ (አማራጭ)';
+
+  @override
+  String get e03CorrectionNoteHelper => 'ገበሬው መልስዎን ያያል፣ ይህን ማስታወሻ አይደለም።';
+
+  @override
+  String e03CorrectionSaved(String label) {
+    return 'የተስተካከለው ችግር ከጉዳዩ ጋር ተቀምጧል፦ $label';
+  }
+
+  @override
+  String get f04CorrectedIssue => 'የተስተካከለ ችግር';
+
+  @override
+  String get f04CorrectedByWorker => 'የኤክስቴንሽን ሰራተኛው የቅድመ AI ግብረ መልስን አርምቷል።';
+
+  @override
+  String get f04AiTipsHeading => 'ቀዳሚ ምክሮች';
 
   @override
   String get f04AiTipsNote => 'ለዚህ ቀዳሚ ውጤት አጠቃላይ ምክሮች ናቸው። የባለሙያ ምክር አይደሉም።';
 
+  @override
+  String get f04AiTipHealthy =>
+      'ግልጽ ችግር አልታየም። ሰብሉን መከታተልዎን ይቀጥሉ እና ምልክቶች ከታዩ እንደገና ሪፖርት ያድርጉ።';
 
   @override
-  String get f04AiTipHealthy => 'ግልጽ ችግር አልታየም። ሰብሉን መከታተልዎን ይቀጥሉ እና ምልክቶች ከታዩ እንደገና ሪፖርት ያድርጉ።';
-
-
-  @override
-  String get f04AiTipBlight => 'በጣም የተጎዱ ቅጠሎችን ከእርሻው ያስወግዱ፣ ከታመሙ ወደ ጤናማ ተክሎች ከመሄድ ይቆጠቡ፣ ከነኩ በኋላ እጆችዎንና መሣሪያዎችን ይታጠቡ።';
-
+  String get f04AiTipBlight =>
+      'በጣም የተጎዱ ቅጠሎችን ከእርሻው ያስወግዱ፣ ከታመሙ ወደ ጤናማ ተክሎች ከመሄድ ይቆጠቡ፣ ከነኩ በኋላ እጆችዎንና መሣሪያዎችን ይታጠቡ።';
 
   @override
-  String get f04AiTipRust => 'ተጨማሪ ነጠብጣቦች እንዳሉ የቅጠሎቹን የታችኛው ክፍል ይፈትሹ፣ ሲያጠጡ ቅጠሎቹን ከማርጠብ ይቆጠቡ፣ ለአየር በተክሎች መካከል ቦታ ይተዉ።';
-
-
-  @override
-  String get f04AiTipWilt => 'አፈሩ በጣም ደረቅ ወይም በጣም እርጥብ መሆኑን ይፈትሹ፣ የሚጠወልጉ ተክሎችን ምልክት ያድርጉባቸው፣ ባለሙያ እስኪያረጋግጥ ድረስ ተጨማሪ ውሃ አይጨምሩ።';
-
+  String get f04AiTipRust =>
+      'ተጨማሪ ነጠብጣቦች እንዳሉ የቅጠሎቹን የታችኛው ክፍል ይፈትሹ፣ ሲያጠጡ ቅጠሎቹን ከማርጠብ ይቆጠቡ፣ ለአየር በተክሎች መካከል ቦታ ይተዉ።';
 
   @override
-  String get f04AiTipLeafSpot => 'የወደቁ የተጎዱ ቅጠሎችን ይሰብስቡ፣ በቅጠሎች ላይ ውሃ ከማፍሰስ ይቆጠቡ፣ ነጠብጣቦቹ ወደ አዳዲስ ቅጠሎች እየተሰራጩ መሆኑን ይፈትሹ።';
-
-
-  @override
-  String get f04AiTipPest => 'ከቅጠሎች በታች ነፍሳት ወይም እንቁላሎች እንዳሉ ይመልከቱ እና ስንት ተክሎች እንደተጎዱ ይመዝግቡ። ባለሙያ እስኪያረጋግጥ ድረስ ከመርጨት ይቆጠቡ።';
-
+  String get f04AiTipWilt =>
+      'አፈሩ በጣም ደረቅ ወይም በጣም እርጥብ መሆኑን ይፈትሹ፣ የሚጠወልጉ ተክሎችን ምልክት ያድርጉባቸው፣ ባለሙያ እስኪያረጋግጥ ድረስ ተጨማሪ ውሃ አይጨምሩ።';
 
   @override
-  String get f04AiTipNutrient => 'የቢጫነትን ቅርጽ እና የቅርብ ጊዜ ዝናብ ወይም ማዳበሪያ አጠቃቀም ይመዝግቡ። ባለሙያ እስኪያረጋግጥ ድረስ ማዳበሪያ አይጨምሩ።';
-
+  String get f04AiTipLeafSpot =>
+      'የወደቁ የተጎዱ ቅጠሎችን ይሰብስቡ፣ በቅጠሎች ላይ ውሃ ከማፍሰስ ይቆጠቡ፣ ነጠብጣቦቹ ወደ አዳዲስ ቅጠሎች እየተሰራጩ መሆኑን ይፈትሹ።';
 
   @override
-  String get f04AiTipGeneric => 'የተጎዱ ተክሎችን ምልክት ያድርጉባቸው፣ በአቅራቢያ ያሉ ተክሎችን ለተመሳሳይ ምልክቶች ይፈትሹ፣ ከተሰራጨ አዲስ ፎቶ ይውሰዱ።';
+  String get f04AiTipPest =>
+      'ከቅጠሎች በታች ነፍሳት ወይም እንቁላሎች እንዳሉ ይመልከቱ እና ስንት ተክሎች እንደተጎዱ ይመዝግቡ። ባለሙያ እስኪያረጋግጥ ድረስ ከመርጨት ይቆጠቡ።';
+
+  @override
+  String get f04AiTipNutrient =>
+      'የቢጫነትን ቅርጽ እና የቅርብ ጊዜ ዝናብ ወይም ማዳበሪያ አጠቃቀም ይመዝግቡ። ባለሙያ እስኪያረጋግጥ ድረስ ማዳበሪያ አይጨምሩ።';
+
+  @override
+  String get f04AiTipGeneric =>
+      'የተጎዱ ተክሎችን ምልክት ያድርጉባቸው፣ በአቅራቢያ ያሉ ተክሎችን ለተመሳሳይ ምልክቶች ይፈትሹ፣ ከተሰራጨ አዲስ ፎቶ ይውሰዱ።';
 }

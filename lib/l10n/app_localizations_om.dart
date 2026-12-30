@@ -698,13 +698,15 @@ class AppLocalizationsOm extends AppLocalizations {
   String get f04SendClearerPhoto => 'Suuraa ifaa ergaa';
 
   @override
-  String get f04ClearerPhotoBody => 'Ogeessi rakkoo sana ifatti arguun hin dandeenye. Suuraa dhihoo fi ifaa ergaa, gara ogeessaatti deebi\'a.';
+  String get f04ClearerPhotoBody =>
+      'Ogeessi rakkoo sana ifatti arguun hin dandeenye. Suuraa dhihoo fi ifaa ergaa, gara ogeessaatti deebi\'a.';
 
   @override
   String get f04SendingClearerPhoto => 'Suuraan ergamaa jira…';
 
   @override
-  String get f04ClearerPhotoError => 'Suuraan ergamuu hin dandeenye. Irra deebi\'ii yaali.';
+  String get f04ClearerPhotoError =>
+      'Suuraan ergamuu hin dandeenye. Irra deebi\'ii yaali.';
 
   @override
   String get f04CheckingPhotoBody =>
@@ -844,6 +846,23 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get f04EditDeleteHint =>
       'Hanga ogeessi qonnaa banutti gabaasa kana gulaaluu yookaan haquu dandeessa.';
+
+  @override
+  String get f04PhotosHeading => 'Suuraawwan';
+
+  @override
+  String get f04AddPhoto => 'Suuraa dabali';
+
+  @override
+  String get f04PhotoCount =>
+      'Suuraawwan hanga 5 dabaluu dandeessa. Suuraan jalqabaa AI dhaan ilaalama; suuraawwan dabalataa ogeessa qonnaa gargaaru.';
+
+  @override
+  String get f04AddPhotoFailed =>
+      'Suuraan sun dabalamuu hin dandeenye. Walqunnamtii kee ilaaliitii irra deebi\'ii yaali.';
+
+  @override
+  String get f04PhotoLimitReached => 'Gabaasni kun duraan suuraawwan 5 qaba.';
 
   @override
   String get signOutStaySignedIn => 'Akka seentanitti turaa';
@@ -1448,41 +1467,131 @@ class AppLocalizationsOm extends AppLocalizations {
       'Yeroo ogeessi gabaasa midhaan keessanii deebisu.';
 
   @override
+  String get a01ForgotPassword => 'Jecha iccitii dagatteettaa?';
+
+  @override
+  String get a06Title => 'Jecha iccitii kee haaromsi';
+
+  @override
+  String get a06Subtitle =>
+      'Lakkoofsi bilbilaa kun galmaa\'ee yoo jiraate koodii lakkoofsa 6 SMS\'n ergina.';
+
+  @override
+  String get a06SendCode => 'Koodii ergi';
+
+  @override
+  String get a06CodeSent =>
+      'Lakkoofsi bilbilaa kun galmaa\'ee yoo jiraate koodiin SMS\'n ergameera. Asii gaditti galchi.';
+
+  @override
+  String get a06CodeLabel => 'Koodii SMS';
+
+  @override
+  String get a06CodeHint => 'Koodii lakkoofsa 6';
+
+  @override
+  String get a06CodeRequired => 'Koodii lakkoofsa 6 galchi.';
+
+  @override
+  String get a06Submit => 'Jecha iccitii haaraa kaa\'i';
+
+  @override
+  String get a06Done =>
+      'Jechi iccitii haaromfameera. Jecha iccitii haaraa keetiin seeni.';
+
+  @override
+  String get a06InvalidCode =>
+      'Koodiin sun sirrii miti. Koodii haaraa gaafadhuu irra deebi\'ii yaali.';
+
+  @override
+  String get a06Error =>
+      'Jecha iccitii kee haaromsuun hin danda\'amne. Walqunnamtii kee mirkaneessii irra deebi\'ii yaali.';
+
+  @override
+  String get a06Resend => 'Koodii haaraa ergi';
+
+  @override
+  String get a06BackToSignIn => 'Gara seensaa deebi\'i';
+
+  @override
+  String get e03CorrectAiTitle => 'Yaada AI sirreessi';
+
+  @override
+  String get e03CorrectAiQuestion => 'Yaadni AI sirriidha?';
+
+  @override
+  String get e03VerdictCorrect => 'Sirriidha';
+
+  @override
+  String get e03VerdictPartly => 'Gartokkoon sirriidha';
+
+  @override
+  String get e03VerdictIncorrect => 'Sirrii miti';
+
+  @override
+  String get e03CorrectedLabel => 'Rakkoo sirrii';
+
+  @override
+  String get e03CorrectedLabelHint => 'Rakkoo sirrii barreessi';
+
+  @override
+  String get e03CorrectedLabelRequired => 'Rakkoo sirrii galchi.';
+
+  @override
+  String get e03CorrectionNote => 'Yaadannoo garee pirojektiitiif (filannoo)';
+
+  @override
+  String get e03CorrectionNoteHelper =>
+      'Qonnaan bulaan deebii kee arga, yaadannoo kana miti.';
+
+  @override
+  String e03CorrectionSaved(String label) {
+    return 'Rakkoon sirreeffame dhimma waliin kuufameera: $label';
+  }
+
+  @override
+  String get f04CorrectedIssue => 'Rakkoo sirreeffame';
+
+  @override
+  String get f04CorrectedByWorker =>
+      'Hojjetaan ekisteenshinii yaada AI duraa sirreesseera.';
+
+  @override
   String get f04AiTipsHeading => 'Gorsa jalqabaa';
 
+  @override
+  String get f04AiTipsNote =>
+      'Gorsa waliigalaa bu\'aa jalqabaa kanaaf. Gorsa ogeessaa miti.';
 
   @override
-  String get f04AiTipsNote => 'Gorsa waliigalaa bu\'aa jalqabaa kanaaf. Gorsa ogeessaa miti.';
-
-
-  @override
-  String get f04AiTipHealthy => 'Rakkoon ifa ta\'e hin mul\'anne. Midhaan ilaaluu itti fufaa, mallattoon yoo mul\'ate deebisaa gabaasaa.';
-
+  String get f04AiTipHealthy =>
+      'Rakkoon ifa ta\'e hin mul\'anne. Midhaan ilaaluu itti fufaa, mallattoon yoo mul\'ate deebisaa gabaasaa.';
 
   @override
-  String get f04AiTipBlight => 'Baala baay\'ee miidhame lafa irraa balleessaa, biqiltuu dhukkubsataa irraa gara fayyaatti deemuu dhiisaa, erga tuqtanii booda harkaafi meeshaa dhiqadhaa.';
-
-
-  @override
-  String get f04AiTipRust => 'Tuqaa dabalataaf jala baalaa ilaalaa, yeroo bishaan obaaftan baala jiisuu dhiisaa, qilleensaaf biqiltoota gidduu iddoo dhiisaa.';
-
+  String get f04AiTipBlight =>
+      'Baala baay\'ee miidhame lafa irraa balleessaa, biqiltuu dhukkubsataa irraa gara fayyaatti deemuu dhiisaa, erga tuqtanii booda harkaafi meeshaa dhiqadhaa.';
 
   @override
-  String get f04AiTipWilt => 'Biyyoon baay\'ee gogaa ykn baay\'ee jiidhaa ta\'uu isaa ilaalaa, biqiltuu coollagu mallatteessaa, ogeessi hanga mirkaneessutti bishaan dabalataa hin dabaliinaa.';
-
-
-  @override
-  String get f04AiTipLeafSpot => 'Baala miidhamee kufe funaanaa, baala irratti bishaan obaasu dhiisaa, tuqaan gara baala haaraatti babal\'achaa jiraachuu isaa ilaalaa.';
-
+  String get f04AiTipRust =>
+      'Tuqaa dabalataaf jala baalaa ilaalaa, yeroo bishaan obaaftan baala jiisuu dhiisaa, qilleensaaf biqiltoota gidduu iddoo dhiisaa.';
 
   @override
-  String get f04AiTipPest => 'Jala baalaa ilbiisa ykn hanqaaquu ilaalaa, biqiltoonni meeqa miidhaman galmeessaa. Ogeessi hanga mirkaneessutti facaasuu dhiisaa.';
-
-
-  @override
-  String get f04AiTipNutrient => 'Haala keelloo ta\'uu fi rooba ykn xaa\'oo dhiyeenya fayyadamtan galmeessaa. Ogeessi hanga mirkaneessutti xaa\'oo hin dabaliinaa.';
-
+  String get f04AiTipWilt =>
+      'Biyyoon baay\'ee gogaa ykn baay\'ee jiidhaa ta\'uu isaa ilaalaa, biqiltuu coollagu mallatteessaa, ogeessi hanga mirkaneessutti bishaan dabalataa hin dabaliinaa.';
 
   @override
-  String get f04AiTipGeneric => 'Biqiltuu miidhame mallatteessaa, biqiltuu dhihoo mallattoo walfakkaatuuf ilaalaa, yoo babal\'ate suuraa haaraa kaafadhaa.';
+  String get f04AiTipLeafSpot =>
+      'Baala miidhamee kufe funaanaa, baala irratti bishaan obaasu dhiisaa, tuqaan gara baala haaraatti babal\'achaa jiraachuu isaa ilaalaa.';
+
+  @override
+  String get f04AiTipPest =>
+      'Jala baalaa ilbiisa ykn hanqaaquu ilaalaa, biqiltoonni meeqa miidhaman galmeessaa. Ogeessi hanga mirkaneessutti facaasuu dhiisaa.';
+
+  @override
+  String get f04AiTipNutrient =>
+      'Haala keelloo ta\'uu fi rooba ykn xaa\'oo dhiyeenya fayyadamtan galmeessaa. Ogeessi hanga mirkaneessutti xaa\'oo hin dabaliinaa.';
+
+  @override
+  String get f04AiTipGeneric =>
+      'Biqiltuu miidhame mallatteessaa, biqiltuu dhihoo mallattoo walfakkaatuuf ilaalaa, yoo babal\'ate suuraa haaraa kaafadhaa.';
 }

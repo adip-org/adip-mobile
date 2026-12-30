@@ -42,6 +42,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: 'Yellow-brown spots on the lower leaves.',
       status: CaseStatus.answered,
       photoId: '00000000-0000-4000-8000-000000000201',
+      photoIds: const ['00000000-0000-4000-8000-000000000201'],
       referralPending: false,
       assessment: const AssessmentSnapshot(
         outcome: AssessmentOutcome.uncertain,
@@ -65,6 +66,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: 'Dark spots spreading along the stem.',
       status: CaseStatus.assessed,
       photoId: '00000000-0000-4000-8000-000000000202',
+      photoIds: const ['00000000-0000-4000-8000-000000000202'],
       referralPending: false,
       assessment: const AssessmentSnapshot(
         outcome: AssessmentOutcome.successful,
@@ -80,6 +82,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: 'Leaves are curling at the edges.',
       status: CaseStatus.photoRequested,
       photoId: '00000000-0000-4000-8000-000000000203',
+      photoIds: const ['00000000-0000-4000-8000-000000000203'],
       referralPending: false,
       assessment: const AssessmentSnapshot(
         outcome: AssessmentOutcome.uncertain,
@@ -155,6 +158,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: input.symptoms,
       status: current.status,
       photoId: current.photoId,
+      photoIds: current.photoIds,
       referralPending: current.referralPending,
       assessment: current.assessment,
       workerReply: current.workerReply,
@@ -202,29 +206,38 @@ class FakeCropRepository implements CropRepository {
     final idx = _cases.indexWhere((c) => c.id == caseId);
     if (idx < 0) throw const AppFailure(FailureKind.notFound);
     final current = _cases[idx];
-    // CR-006: a replacement photo is accepted only while the worker's
-    // clearer-photo request is open, mirroring the backend 409.
-    if (current.photoId != null && !current.needsClearerPhoto) {
+    // CR-013: at most CropCase.maxPhotos photos per case, like the backend.
+    if (current.photoIds.length >= CropCase.maxPhotos) {
       throw const AppFailure(FailureKind.conflict);
     }
-    final photoId = 'photo-$caseId-$idempotencyKey';
+    final photoId = 'photo-$caseId-${current.photoIds.length + 1}';
     _photos['$caseId:$photoId'] = photo.bytes;
+    final isFirstPhoto = current.photoIds.isEmpty;
+    // CR-006: a photo sent after the worker asked for a clearer one goes
+    // back to the expert and is re-assessed. CR-013: otherwise only the
+    // first photo is assessed; extra photos keep the current result.
+    final isResubmission = current.needsClearerPhoto;
+    final reassess = isFirstPhoto || isResubmission;
     final updated = CropCase(
       id: current.id,
       cropName: current.cropName,
       woredaName: current.woredaName,
       symptoms: current.symptoms,
-      // A resubmission goes back to the expert; a first photo is assessed.
-      status: current.needsClearerPhoto
+      status: isResubmission
           ? CaseStatus.referred
-          : CaseStatus.assessed,
+          : isFirstPhoto
+          ? CaseStatus.assessed
+          : current.status,
       photoId: photoId,
-      referralPending: false,
-      assessment: const AssessmentSnapshot(
-        outcome: AssessmentOutcome.successful,
-        label: 'Sample AI result',
-        confidence: 0.84,
-      ),
+      photoIds: [...current.photoIds, photoId],
+      referralPending: isResubmission ? false : current.referralPending,
+      assessment: reassess
+          ? const AssessmentSnapshot(
+              outcome: AssessmentOutcome.successful,
+              label: 'Sample AI result',
+              confidence: 0.84,
+            )
+          : current.assessment,
       workerReply: current.workerReply,
       createdAt: current.createdAt,
       referredAt: current.referredAt,
@@ -264,6 +277,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: current.symptoms,
       status: CaseStatus.referred,
       photoId: current.photoId,
+      photoIds: current.photoIds,
       referralPending: false,
       assessment: current.assessment,
       workerReply: current.workerReply,

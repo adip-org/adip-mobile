@@ -49,6 +49,10 @@ class ScriptedAuthRepository implements AuthRepository {
   AppFailure? registerFailure;
   SignUpInput? lastSignUp;
   String? lastSignUpRole;
+  AppFailure? resetFailure;
+  int resetRequestCalls = 0;
+  int resetConfirmCalls = 0;
+  String? lastResetPhone;
 
   @override
   Future<AuthSession> login({
@@ -98,6 +102,30 @@ class ScriptedAuthRepository implements AuthRepository {
     lastSignUp = input;
     lastSignUpRole = 'extension_worker';
     if (registerFailure != null) throw registerFailure!;
+  }
+
+  @override
+  Future<void> requestPasswordReset({required String phone}) async {
+    resetRequestCalls++;
+    lastResetPhone = phone;
+    if (resetFailure != null) throw resetFailure!;
+  }
+
+  @override
+  Future<void> confirmPasswordReset({
+    required String phone,
+    required String code,
+    required String newPassword,
+  }) async {
+    resetConfirmCalls++;
+    lastResetPhone = phone;
+    if (resetFailure != null) throw resetFailure!;
+    if (code != FakeAuthRepository.demoResetCode) {
+      throw const AppFailure(
+        FailureKind.unauthorized,
+        code: 'INVALID_RESET_CODE',
+      );
+    }
   }
 }
 
