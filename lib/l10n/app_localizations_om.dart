@@ -692,6 +692,21 @@ class AppLocalizationsOm extends AppLocalizations {
   String get f04StatusExpertReplied => 'Ogeessi deebiseera';
 
   @override
+  String get f04StatusPhotoRequested => 'Suuraa ifaan barbaachisa';
+
+  @override
+  String get f04SendClearerPhoto => 'Suuraa ifaa ergaa';
+
+  @override
+  String get f04ClearerPhotoBody => 'Ogeessi rakkoo sana ifatti arguun hin dandeenye. Suuraa dhihoo fi ifaa ergaa, gara ogeessaatti deebi\'a.';
+
+  @override
+  String get f04SendingClearerPhoto => 'Suuraan ergamaa jira…';
+
+  @override
+  String get f04ClearerPhotoError => 'Suuraan ergamuu hin dandeenye. Irra deebi\'ii yaali.';
+
+  @override
   String get f04CheckingPhotoBody =>
       'Gabaasni keessan kuufameera. Haaromsa arguuf deebi\'aa ilaalaa.';
 

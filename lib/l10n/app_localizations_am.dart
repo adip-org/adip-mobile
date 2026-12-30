@@ -657,6 +657,21 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f04StatusExpertReplied => 'ባለሙያ መልሷል';
 
   @override
+  String get f04StatusPhotoRequested => 'ግልጽ ፎቶ ያስፈልጋል';
+
+  @override
+  String get f04SendClearerPhoto => 'ግልጽ ፎቶ ይላኩ';
+
+  @override
+  String get f04ClearerPhotoBody => 'ባለሙያው ችግሩን በግልጽ ማየት አልቻለም። የቀረበና ግልጽ ፎቶ ይላኩ፤ ወደ ባለሙያው ይመለሳል።';
+
+  @override
+  String get f04SendingClearerPhoto => 'ፎቶ እየተላከ ነው…';
+
+  @override
+  String get f04ClearerPhotoError => 'ፎቶው መላክ አልተቻለም። እንደገና ይሞክሩ።';
+
+  @override
   String get f04CheckingPhotoBody => 'ሪፖርትዎ ተቀምጧል። ለአዲስ መረጃ እንደገና ይመልከቱ።';
 
   @override

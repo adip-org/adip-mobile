@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:adip_mobile/core/network/app_failure.dart';
 import 'package:adip_mobile/features/crop_reporting/data/models/crop_models.dart';
 import 'package:adip_mobile/features/crop_reporting/data/repositories/fake_crop_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,6 +43,54 @@ void main() {
 
       final referred = await repo.referCase(created.id, 'refer-key-1');
       expect(referred.status, CaseStatus.referred);
+    },
+  );
+
+  test('photo_requested status parses and needs a clearer photo', () {
+    expect(CaseStatus.fromWire('photo_requested'), CaseStatus.photoRequested);
+  });
+
+  test(
+    'FakeCropRepository accepts a clearer photo and re-refers the case',
+    () async {
+      final repo = FakeCropRepository();
+      final page = await repo.listCases();
+      final requested = page.items.firstWhere((c) => c.needsClearerPhoto);
+      expect(requested.workerReply?.action, ReplyAction.requestClearerPhoto);
+
+      final photo = PhotoSelection(
+        bytes: Uint8List.fromList([137, 80, 78, 71, 1]),
+        fileName: 'leaf-clear.png',
+        mimeType: 'image/png',
+      );
+      final updated = await repo.uploadPhoto(
+        requested.id,
+        photo,
+        'resubmit-key-1',
+      );
+      expect(updated.status, CaseStatus.referred);
+      expect(updated.photoId, isNot(requested.photoId));
+      expect(updated.needsClearerPhoto, isFalse);
+
+      // Same idempotency key replays instead of uploading again.
+      final replay = await repo.uploadPhoto(
+        requested.id,
+        photo,
+        'resubmit-key-1',
+      );
+      expect(replay.photoId, updated.photoId);
+
+      // A further replacement is a conflict once the request is closed.
+      await expectLater(
+        repo.uploadPhoto(requested.id, photo, 'resubmit-key-2'),
+        throwsA(
+          isA<AppFailure>().having(
+            (f) => f.kind,
+            'kind',
+            FailureKind.conflict,
+          ),
+        ),
+      );
     },
   );
 }
