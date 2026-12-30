@@ -527,6 +527,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f03StatusLabel => 'Status';
 
   @override
+  String get listSearchHint => 'Search by crop name';
+
+  @override
+  String get listSearchClear => 'Clear search';
+
+  @override
+  String get listSearchNoMatches => 'No matches for your search.';
+
+  @override
+  String get listSearchNoMatchesBody =>
+      'Try a different crop name. Search only looks at cases already loaded.';
+
+  @override
   String get f02Title => 'New crop report';
 
   @override
@@ -665,6 +678,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get f04StatusExpertReplied => 'Expert replied';
+
+  @override
+  String get f04StatusPhotoRequested => 'Clearer photo needed';
+
+  @override
+  String get f04SendClearerPhoto => 'Send a clearer photo';
+
+  @override
+  String get f04ClearerPhotoBody =>
+      'The expert could not see the problem clearly. Send a closer, sharper photo and it will go back to the expert.';
+
+  @override
+  String get f04SendingClearerPhoto => 'Sending photo…';
+
+  @override
+  String get f04ClearerPhotoError => 'The photo could not be sent. Try again.';
 
   @override
   String get f04CheckingPhotoBody =>
@@ -1035,6 +1064,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f05Unread => 'Unread';
 
   @override
+  String get listLoadMore => 'Load more';
+
+  @override
+  String get listLoadMoreError =>
+      'Couldn\'t load more. Check your connection and try again.';
+
+  @override
   String get languageLabel => 'Language';
 
   @override
@@ -1366,4 +1402,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get e04AvgReplyScale => 'Average reply bar is scaled to 2 days.';
+
+  @override
+  String get f04AiTipsHeading => 'Preliminary tips';
+
+  @override
+  String get f04AiTipsNote =>
+      'General tips for this preliminary result. They are not expert advice.';
+
+  @override
+  String get f04AiTipHealthy =>
+      'No clear problem was seen. Keep checking the crop and report again if signs appear.';
+
+  @override
+  String get f04AiTipBlight =>
+      'Remove badly affected leaves from the field, avoid moving from sick to healthy plants, and wash hands and tools after handling them.';
+
+  @override
+  String get f04AiTipRust =>
+      'Check the undersides of leaves for more spots, avoid wetting the leaves when watering, and keep space between plants for air.';
+
+  @override
+  String get f04AiTipWilt =>
+      'Check whether the soil is very dry or very wet, mark the wilting plants, and do not add extra water until an expert confirms.';
+
+  @override
+  String get f04AiTipLeafSpot =>
+      'Pick up fallen affected leaves, avoid watering over the leaves, and check whether spots are spreading to new leaves.';
+
+  @override
+  String get f04AiTipPest =>
+      'Look under the leaves for insects or eggs and note how many plants are affected. Avoid spraying until an expert confirms.';
+
+  @override
+  String get f04AiTipNutrient =>
+      'Note the yellowing pattern and recent rain or fertiliser use. Do not add fertiliser until an expert confirms.';
+
+  @override
+  String get f04AiTipGeneric =>
+      'Mark the affected plants, check nearby plants for the same signs, and take a new photo if it spreads.';
 }

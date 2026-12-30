@@ -506,6 +506,19 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f03StatusLabel => 'ሁኔታ';
 
   @override
+  String get listSearchHint => 'በሰብል ስም ፈልግ';
+
+  @override
+  String get listSearchClear => 'ፍለጋውን አጽዳ';
+
+  @override
+  String get listSearchNoMatches => 'ለፍለጋዎ የሚዛመድ የለም።';
+
+  @override
+  String get listSearchNoMatchesBody =>
+      'ሌላ የሰብል ስም ይሞክሩ። ፍለጋው የሚመለከተው አስቀድሞ የተጫኑ ጉዳዮችን ብቻ ነው።';
+
+  @override
   String get f02Title => 'አዲስ የሰብል ሪፖርት';
 
   @override
@@ -642,6 +655,22 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get f04StatusExpertReplied => 'ባለሙያ መልሷል';
+
+  @override
+  String get f04StatusPhotoRequested => 'ግልጽ ፎቶ ያስፈልጋል';
+
+  @override
+  String get f04SendClearerPhoto => 'ግልጽ ፎቶ ይላኩ';
+
+  @override
+  String get f04ClearerPhotoBody =>
+      'ባለሙያው ችግሩን በግልጽ ማየት አልቻለም። የቀረበና ግልጽ ፎቶ ይላኩ፤ ወደ ባለሙያው ይመለሳል።';
+
+  @override
+  String get f04SendingClearerPhoto => 'ፎቶ እየተላከ ነው…';
+
+  @override
+  String get f04ClearerPhotoError => 'ፎቶው መላክ አልተቻለም። እንደገና ይሞክሩ።';
 
   @override
   String get f04CheckingPhotoBody => 'ሪፖርትዎ ተቀምጧል። ለአዲስ መረጃ እንደገና ይመልከቱ።';
@@ -1005,6 +1034,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f05Unread => 'ያልተነበበ';
 
   @override
+  String get listLoadMore => 'ተጨማሪ ጫን';
+
+  @override
+  String get listLoadMoreError => 'ተጨማሪ መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
   String get languageLabel => 'ቋንቋ';
 
   @override
@@ -1329,4 +1364,42 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get e04AvgReplyScale => 'የአማካይ ምላሽ አሞሌ እስከ 2 ቀናት ተመዝኗል።';
+
+  @override
+  String get f04AiTipsHeading => 'ቀዳሚ ምክሮች';
+
+  @override
+  String get f04AiTipsNote => 'ለዚህ ቀዳሚ ውጤት አጠቃላይ ምክሮች ናቸው። የባለሙያ ምክር አይደሉም።';
+
+  @override
+  String get f04AiTipHealthy =>
+      'ግልጽ ችግር አልታየም። ሰብሉን መከታተልዎን ይቀጥሉ እና ምልክቶች ከታዩ እንደገና ሪፖርት ያድርጉ።';
+
+  @override
+  String get f04AiTipBlight =>
+      'በጣም የተጎዱ ቅጠሎችን ከእርሻው ያስወግዱ፣ ከታመሙ ወደ ጤናማ ተክሎች ከመሄድ ይቆጠቡ፣ ከነኩ በኋላ እጆችዎንና መሣሪያዎችን ይታጠቡ።';
+
+  @override
+  String get f04AiTipRust =>
+      'ተጨማሪ ነጠብጣቦች እንዳሉ የቅጠሎቹን የታችኛው ክፍል ይፈትሹ፣ ሲያጠጡ ቅጠሎቹን ከማርጠብ ይቆጠቡ፣ ለአየር በተክሎች መካከል ቦታ ይተዉ።';
+
+  @override
+  String get f04AiTipWilt =>
+      'አፈሩ በጣም ደረቅ ወይም በጣም እርጥብ መሆኑን ይፈትሹ፣ የሚጠወልጉ ተክሎችን ምልክት ያድርጉባቸው፣ ባለሙያ እስኪያረጋግጥ ድረስ ተጨማሪ ውሃ አይጨምሩ።';
+
+  @override
+  String get f04AiTipLeafSpot =>
+      'የወደቁ የተጎዱ ቅጠሎችን ይሰብስቡ፣ በቅጠሎች ላይ ውሃ ከማፍሰስ ይቆጠቡ፣ ነጠብጣቦቹ ወደ አዳዲስ ቅጠሎች እየተሰራጩ መሆኑን ይፈትሹ።';
+
+  @override
+  String get f04AiTipPest =>
+      'ከቅጠሎች በታች ነፍሳት ወይም እንቁላሎች እንዳሉ ይመልከቱ እና ስንት ተክሎች እንደተጎዱ ይመዝግቡ። ባለሙያ እስኪያረጋግጥ ድረስ ከመርጨት ይቆጠቡ።';
+
+  @override
+  String get f04AiTipNutrient =>
+      'የቢጫነትን ቅርጽ እና የቅርብ ጊዜ ዝናብ ወይም ማዳበሪያ አጠቃቀም ይመዝግቡ። ባለሙያ እስኪያረጋግጥ ድረስ ማዳበሪያ አይጨምሩ።';
+
+  @override
+  String get f04AiTipGeneric =>
+      'የተጎዱ ተክሎችን ምልክት ያድርጉባቸው፣ በአቅራቢያ ያሉ ተክሎችን ለተመሳሳይ ምልክቶች ይፈትሹ፣ ከተሰራጨ አዲስ ፎቶ ይውሰዱ።';
 }
