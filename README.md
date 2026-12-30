@@ -2,7 +2,7 @@
 
 FarmWise is a **Flutter** mobile (and web-capable) application for Ethiopian farmers and agricultural extension workers. Farmers report crop problems with a photo to receive preliminary AI feedback and expert advice; extension workers review assigned-woreda referrals, reply, and export reports. Powered by the [FarmWise Backend (NestJS)](https://github.com/adip-org/adip-backend).
 
-> For architecture rules, routing, localization internals, theme tokens, and ownership, read [docs/TECHNICAL.md](docs/TECHNICAL.md).  
+> Read [AGENTS.md](AGENTS.md) before changing anything — it is the authority on rules, ownership and commands. For architecture rules, routing, localization internals, theme tokens, and ownership, read [docs/TECHNICAL.md](docs/TECHNICAL.md).  
 > Project documentation PDF: [FarmWise_SCD_Project_Documentation_Final.pdf](FarmWise_SCD_Project_Documentation_Final.pdf) (also in [docs/FarmWise_SCD_Project_Documentation_Final.pdf](docs/FarmWise_SCD_Project_Documentation_Final.pdf)).
 
 ## 🌐 Live Demo
@@ -68,6 +68,7 @@ adip_mobile/
 - **Flutter SDK** (Dart `^3.12.2`)
 - **Android Studio / VS Code** with Flutter & Dart extensions
 - Chrome (for web testing) or Android emulator / device
+- Android compile SDK 37 (`compileSdk = 37` in `android/app/build.gradle.kts`); Java/Kotlin target version 17
 
 ### 💻 Running the App
 
@@ -99,19 +100,43 @@ flutter run -d chrome --web-port=8095 \
 
 ## 🔐 Configuration (`--dart-define`)
 
-Create a local `config/dev.json` (**never commit**):
+Start from the checked-in example (it points at the Android emulator host
+`10.0.2.2`, with mocks on):
+
+```bash
+cp config/dev.example.json config/dev.json   # PowerShell: Copy-Item config/dev.example.json config/dev.json
+```
+
+`config/dev.json` is git-ignored — **never commit it**. Its full shape:
 
 ```json
 {
-  "USE_MOCKS": "false",
+  "APP_ENV": "dev",
+  "USE_MOCKS": "true",
   "AUTH_BASE_URL": "http://10.0.2.2:3001/v1",
   "CROP_BASE_URL": "http://10.0.2.2:3002/v1",
   "REVIEW_BASE_URL": "http://10.0.2.2:3004/v1",
   "NOTIFICATION_BASE_URL": "http://10.0.2.2:3005/v1",
-  "REPORT_BASE_URL": "http://10.0.2.2:3006/v1"
+  "REPORT_BASE_URL": "http://10.0.2.2:3006/v1",
+  "FIREBASE_API_KEY": "",
+  "FIREBASE_APP_ID": "",
+  "FIREBASE_PROJECT_ID": "",
+  "FIREBASE_MESSAGING_SENDER_ID": ""
 }
 ```
 
+- The app calls five backend services (auth 3001, crop-reporting 3002,
+  expert-review 3004, notifications 3005, report-management 3006);
+  ai-assessment (3003) is internal to the backend and is never called by
+  the app. Each base URL already ends in `/v1`; do not add it again.
+- For a phone on USB, use `127.0.0.1` as the host after
+  `adb reverse tcp:3001 tcp:3001` (repeat for 3002, 3004, 3005, 3006).
+  For a phone on Wi-Fi, use the PC's LAN IP.
+- Against the real backend, set `"USE_MOCKS": "false"` in `config/dev.json`
+  and start the backend first (see the
+  [backend README](https://github.com/adip-org/adip-backend)).
+- The `FIREBASE_*` values enable OS push notifications for expert replies
+  (CR-004); left empty, push is a no-op and the in-app inbox still works.
 - Release builds reject `USE_MOCKS=true` and non-HTTPS URLs automatically.
 
 ---
@@ -134,7 +159,7 @@ flutter test
 - 👤 **Account & Profile (`F06–F09`, `E05–E08`)** — View/edit profile, change password, assigned woreda path, runtime language switch, sign out
 - 🌾 **Crop Reporting (`F01–F04`)** — Capture/select crop photo, submit with symptoms, track status, view preliminary AI feedback, request expert review
 - 👨‍🌾 **Expert Review (`E01–E03`)** — Dashboard KPIs, woreda referral queue, photo + AI + referral reason view, reply with advice or request clearer photo
-- 🔔 **In-App Notifications (`F05`)** — Unread badge, inbox list, mark-as-read, deep link to the answered case
+- 🔔 **Notifications (`F05`)** — Unread badge, inbox list, mark-as-read, deep link to the answered case, plus OS push notifications for expert replies (CR-004)
 - 📊 **Reports & Excel Export (`E04`)** — Date/status filters, crop breakdown bars, paginated matching cases, `.xlsx` download & share
 
 ---
@@ -160,14 +185,14 @@ flutter test
 ### 5. 🔔 Notifications (`F05`)
 - Unread badge refreshes on sign-in, app resume, and mark-as-read; tapping an alert opens its linked case (`/cases/:id`).
 
-*(Out of scope for current v1: OS push notifications, SMS/OTP, email alerts, payments, offline sync, OAuth, and farmer–expert chat.)*
+*(Out of scope for current v1: OTP, email alerts, payments, offline sync, OAuth, and farmer–expert chat. SMS fallback for expert replies is server-side only, CR-005.)*
 
 ---
 
 ## 🧱 Technical Highlights
 
 - **Dual Mode:** Every feature repository has both `Http*` and `Fake*` implementations behind `USE_MOCKS=true`.
-- **Localization:** 419 keys across `app_en.arb`, `app_am.arb`, and `app_om.arb` with custom English Material/Cupertino/Widgets fallback delegates for `om`.
+- **Localization:** 423 keys across `app_en.arb`, `app_am.arb`, and `app_om.arb` with custom English Material/Cupertino/Widgets fallback delegates for `om`.
 - **Design System:** Light theme only, `Outfit` typography, `FwColors` / `FwSpacing` / `FwRadius` tokens, ≥48dp touch targets, accessible status pills (never color alone).
 
 ---
