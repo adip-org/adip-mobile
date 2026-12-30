@@ -1057,6 +1057,30 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get f03StatusLabel;
 
+  /// No description provided for @listSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by crop name'**
+  String get listSearchHint;
+
+  /// No description provided for @listSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get listSearchClear;
+
+  /// No description provided for @listSearchNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches for your search.'**
+  String get listSearchNoMatches;
+
+  /// No description provided for @listSearchNoMatchesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different crop name. Search only looks at cases already loaded.'**
+  String get listSearchNoMatchesBody;
+
   /// No description provided for @f02Title.
   ///
   /// In en, this message translates to:
@@ -1333,6 +1357,36 @@ abstract class AppLocalizations {
   /// **'Expert replied'**
   String get f04StatusExpertReplied;
 
+  /// No description provided for @f04StatusPhotoRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Clearer photo needed'**
+  String get f04StatusPhotoRequested;
+
+  /// No description provided for @f04SendClearerPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a clearer photo'**
+  String get f04SendClearerPhoto;
+
+  /// No description provided for @f04ClearerPhotoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The expert could not see the problem clearly. Send a closer, sharper photo and it will go back to the expert.'**
+  String get f04ClearerPhotoBody;
+
+  /// No description provided for @f04SendingClearerPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending photo…'**
+  String get f04SendingClearerPhoto;
+
+  /// No description provided for @f04ClearerPhotoError.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be sent. Try again.'**
+  String get f04ClearerPhotoError;
+
   /// No description provided for @f04CheckingPhotoBody.
   ///
   /// In en, this message translates to:
@@ -1530,6 +1584,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask an expert in your woreda to confirm.'**
   String get f04NextStepExpert;
+
+  /// No description provided for @f04PhotosHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get f04PhotosHeading;
+
+  /// No description provided for @f04AddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get f04AddPhoto;
+
+  /// No description provided for @f04PhotoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 5 photos. The first photo is checked by the AI; extra photos help the extension worker.'**
+  String get f04PhotoCount;
+
+  /// No description provided for @f04AddPhotoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo could not be added. Check your connection and try again.'**
+  String get f04AddPhotoFailed;
+
+  /// No description provided for @f04PhotoLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'This report already has 5 photos.'**
+  String get f04PhotoLimitReached;
 
   /// No description provided for @signOutStaySignedIn.
   ///
@@ -2016,6 +2100,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unread'**
   String get f05Unread;
+
+  /// No description provided for @listLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get listLoadMore;
+
+  /// No description provided for @listLoadMoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more. Check your connection and try again.'**
+  String get listLoadMoreError;
 
   /// No description provided for @languageLabel.
   ///
@@ -2718,6 +2814,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to sign in'**
   String get a06BackToSignIn;
+
+  /// No description provided for @e03CorrectAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct AI feedback'**
+  String get e03CorrectAiTitle;
+
+  /// No description provided for @e03CorrectAiQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the AI feedback right?'**
+  String get e03CorrectAiQuestion;
+
+  /// No description provided for @e03VerdictCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get e03VerdictCorrect;
+
+  /// No description provided for @e03VerdictPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly correct'**
+  String get e03VerdictPartly;
+
+  /// No description provided for @e03VerdictIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get e03VerdictIncorrect;
+
+  /// No description provided for @e03CorrectedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct issue'**
+  String get e03CorrectedLabel;
+
+  /// No description provided for @e03CorrectedLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the correct issue'**
+  String get e03CorrectedLabelHint;
+
+  /// No description provided for @e03CorrectedLabelRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the correct issue.'**
+  String get e03CorrectedLabelRequired;
+
+  /// No description provided for @e03CorrectionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the project team (optional)'**
+  String get e03CorrectionNote;
+
+  /// No description provided for @e03CorrectionNoteHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer sees your reply, not this note.'**
+  String get e03CorrectionNoteHelper;
+
+  /// No description provided for @e03CorrectionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected issue saved with the case: {label}'**
+  String e03CorrectionSaved(String label);
+
+  /// No description provided for @f04CorrectedIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected issue'**
+  String get f04CorrectedIssue;
+
+  /// No description provided for @f04CorrectedByWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'The extension worker corrected the preliminary AI feedback.'**
+  String get f04CorrectedByWorker;
+
+  /// No description provided for @f04AiTipsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Preliminary tips'**
+  String get f04AiTipsHeading;
+
+  /// No description provided for @f04AiTipsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'General tips for this preliminary result. They are not expert advice.'**
+  String get f04AiTipsNote;
+
+  /// No description provided for @f04AiTipHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear problem was seen. Keep checking the crop and report again if signs appear.'**
+  String get f04AiTipHealthy;
+
+  /// No description provided for @f04AiTipBlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove badly affected leaves from the field, avoid moving from sick to healthy plants, and wash hands and tools after handling them.'**
+  String get f04AiTipBlight;
+
+  /// No description provided for @f04AiTipRust.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the undersides of leaves for more spots, avoid wetting the leaves when watering, and keep space between plants for air.'**
+  String get f04AiTipRust;
+
+  /// No description provided for @f04AiTipWilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Check whether the soil is very dry or very wet, mark the wilting plants, and do not add extra water until an expert confirms.'**
+  String get f04AiTipWilt;
+
+  /// No description provided for @f04AiTipLeafSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up fallen affected leaves, avoid watering over the leaves, and check whether spots are spreading to new leaves.'**
+  String get f04AiTipLeafSpot;
+
+  /// No description provided for @f04AiTipPest.
+  ///
+  /// In en, this message translates to:
+  /// **'Look under the leaves for insects or eggs and note how many plants are affected. Avoid spraying until an expert confirms.'**
+  String get f04AiTipPest;
+
+  /// No description provided for @f04AiTipNutrient.
+  ///
+  /// In en, this message translates to:
+  /// **'Note the yellowing pattern and recent rain or fertiliser use. Do not add fertiliser until an expert confirms.'**
+  String get f04AiTipNutrient;
+
+  /// No description provided for @f04AiTipGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the affected plants, check nearby plants for the same signs, and take a new photo if it spreads.'**
+  String get f04AiTipGeneric;
 }
 
 class _AppLocalizationsDelegate

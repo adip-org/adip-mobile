@@ -42,6 +42,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: 'Yellow-brown spots on the lower leaves.',
       status: CaseStatus.answered,
       photoId: '00000000-0000-4000-8000-000000000201',
+      photoIds: const ['00000000-0000-4000-8000-000000000201'],
       referralPending: false,
       assessment: const AssessmentSnapshot(
         outcome: AssessmentOutcome.uncertain,
@@ -65,6 +66,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: 'Dark spots spreading along the stem.',
       status: CaseStatus.assessed,
       photoId: '00000000-0000-4000-8000-000000000202',
+      photoIds: const ['00000000-0000-4000-8000-000000000202'],
       referralPending: false,
       assessment: const AssessmentSnapshot(
         outcome: AssessmentOutcome.successful,
@@ -73,9 +75,34 @@ class FakeCropRepository implements CropRepository {
       ),
       createdAt: _now().subtract(const Duration(hours: 6)),
     ),
+    CropCase(
+      id: '00000000-0000-4000-8000-000000000023',
+      cropName: 'Maize',
+      woredaName: "Ada'a",
+      symptoms: 'Leaves are curling at the edges.',
+      status: CaseStatus.photoRequested,
+      photoId: '00000000-0000-4000-8000-000000000203',
+      photoIds: const ['00000000-0000-4000-8000-000000000203'],
+      referralPending: false,
+      assessment: const AssessmentSnapshot(
+        outcome: AssessmentOutcome.uncertain,
+        label: 'Leaf discoloration',
+        confidence: 0.38,
+      ),
+      workerReply: WorkerReplySnapshot(
+        id: '00000000-0000-4000-8000-000000000052',
+        caseId: '00000000-0000-4000-8000-000000000023',
+        action: ReplyAction.requestClearerPhoto,
+        message: 'Please send a closer photo of one affected leaf.',
+        createdAt: _now().subtract(const Duration(hours: 1)),
+      ),
+      createdAt: _now().subtract(const Duration(days: 2)),
+      referredAt: _now().subtract(const Duration(days: 1)),
+    ),
   ];
 
   final Map<String, Uint8List> _photos = {};
+  final Map<String, CropCase> _photoUploadsByKey = {};
 
   @override
   Future<LookupPage> listAdminAreas({String? cursor, int limit = 20}) async =>
@@ -131,6 +158,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: input.symptoms,
       status: current.status,
       photoId: current.photoId,
+      photoIds: current.photoIds,
       referralPending: current.referralPending,
       assessment: current.assessment,
       workerReply: current.workerReply,
@@ -147,33 +175,62 @@ class FakeCropRepository implements CropRepository {
     PhotoSelection photo,
     String idempotencyKey,
   ) async {
+    final replay = _photoUploadsByKey['$caseId:$idempotencyKey'];
+    if (replay != null) return replay;
     final idx = _cases.indexWhere((c) => c.id == caseId);
     if (idx < 0) throw const AppFailure(FailureKind.notFound);
-    final photoId = 'photo-$caseId';
-    _photos['$caseId:$photoId'] = photo.bytes;
     final current = _cases[idx];
+    // CR-013: at most CropCase.maxPhotos photos per case, like the backend.
+    if (current.photoIds.length >= CropCase.maxPhotos) {
+      throw const AppFailure(FailureKind.conflict);
+    }
+    final photoId = 'photo-$caseId-${current.photoIds.length + 1}';
+    _photos['$caseId:$photoId'] = photo.bytes;
+    final isFirstPhoto = current.photoIds.isEmpty;
+    // CR-006: a photo sent after the worker asked for a clearer one goes
+    // back to the expert and is re-assessed. CR-013: otherwise only the
+    // first photo is assessed; extra photos keep the current result.
+    final isResubmission = current.needsClearerPhoto;
+    final reassess = isFirstPhoto || isResubmission;
     final updated = CropCase(
       id: current.id,
       cropName: current.cropName,
       woredaName: current.woredaName,
       symptoms: current.symptoms,
-      status: CaseStatus.assessed,
+      status: isResubmission
+          ? CaseStatus.referred
+          : isFirstPhoto
+          ? CaseStatus.assessed
+          : current.status,
       photoId: photoId,
-      referralPending: false,
-      assessment: const AssessmentSnapshot(
-        outcome: AssessmentOutcome.successful,
-        label: 'Sample AI result',
-        confidence: 0.84,
-      ),
+      photoIds: [...current.photoIds, photoId],
+      referralPending: isResubmission ? false : current.referralPending,
+      assessment: reassess
+          ? const AssessmentSnapshot(
+              outcome: AssessmentOutcome.successful,
+              label: 'Sample AI result',
+              confidence: 0.84,
+            )
+          : current.assessment,
+      workerReply: current.workerReply,
       createdAt: current.createdAt,
+      referredAt: current.referredAt,
     );
     _cases[idx] = updated;
+    _photoUploadsByKey['$caseId:$idempotencyKey'] = updated;
     return updated;
   }
 
   @override
-  Future<CasePage> listCases({String? cursor, int limit = 20}) async =>
-      CasePage(items: List.unmodifiable(_cases));
+  Future<CasePage> listCases({String? cursor, int limit = 20}) async {
+    // Offset cursor, like the server's opaque one: newest first, [limit] each.
+    final start = int.tryParse(cursor ?? '') ?? 0;
+    final end = (start + limit).clamp(0, _cases.length);
+    return CasePage(
+      items: List.unmodifiable(_cases.sublist(start.clamp(0, end), end)),
+      nextCursor: end < _cases.length ? '$end' : null,
+    );
+  }
 
   @override
   Future<CropCase> getCase(String caseId) async {
@@ -194,6 +251,7 @@ class FakeCropRepository implements CropRepository {
       symptoms: current.symptoms,
       status: CaseStatus.referred,
       photoId: current.photoId,
+      photoIds: current.photoIds,
       referralPending: false,
       assessment: current.assessment,
       workerReply: current.workerReply,
