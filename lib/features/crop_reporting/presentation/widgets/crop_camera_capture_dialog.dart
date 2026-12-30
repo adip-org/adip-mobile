@@ -94,7 +94,7 @@ class _CropCameraCaptureDialogState
         actions: [
           if (_camera.canSwitchCamera)
             IconButton(
-              tooltip: 'Switch camera',
+              tooltip: l10n.f02SwitchCamera,
               onPressed: _capturing ? null : _switchCamera,
               icon: const Icon(Icons.cameraswitch_outlined),
             ),

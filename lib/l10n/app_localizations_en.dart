@@ -1411,6 +1411,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'When an expert answers your crop report.';
 
   @override
+  String get f04PhotoZoom => 'Zoom photo';
+
+  @override
+  String get f04PhotoZoomHint => 'Pinch or double-tap to zoom';
+
+  @override
+  String get f02SwitchCamera => 'Switch camera';
+
+  @override
   String get a01ForgotPassword => 'Forgot password?';
 
   @override

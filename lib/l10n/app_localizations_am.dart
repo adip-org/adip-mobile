@@ -1373,6 +1373,15 @@ class AppLocalizationsAm extends AppLocalizations {
   String get pushChannelDescription => 'ባለሙያ ለሰብል ሪፖርትዎ ሲመልስ።';
 
   @override
+  String get f04PhotoZoom => 'ፎቶውን አጉላ';
+
+  @override
+  String get f04PhotoZoomHint => 'ለማጉላት ጣቶችዎን ይለያዩ ወይም ሁለት ጊዜ ይንኩ';
+
+  @override
+  String get f02SwitchCamera => 'ካሜራ ቀይር';
+
+  @override
   String get a01ForgotPassword => 'የይለፍ ቃል ረስተዋል?';
 
   @override

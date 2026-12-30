@@ -22,6 +22,7 @@ import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
 import '../../../crop_reporting/presentation/widgets/crop_camera_capture_dialog.dart';
 import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
+import '../../../crop_reporting/presentation/widgets/zoomable_case_photo.dart';
 import '../widgets/ai_result_tips.dart';
 
 enum _DetailTab { overview, aiFeedback, expert }
@@ -458,7 +459,20 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
                                     ],
                                   ),
                                 ),
-                                const SizedBox(width: FwSpacing.touchTarget),
+                                if (c.photoId != null)
+                                  IconButton(
+                                    tooltip: l10n.f04PhotoZoom,
+                                    onPressed: () =>
+                                        showCasePhotoZoom(context, c),
+                                    style: IconButton.styleFrom(
+                                      backgroundColor: FwColors.forest
+                                          .withValues(alpha: 0.65),
+                                      foregroundColor: FwColors.surface,
+                                    ),
+                                    icon: const Icon(Icons.zoom_in),
+                                  )
+                                else
+                                  const SizedBox(width: FwSpacing.touchTarget),
                               ],
                             ),
                             const Spacer(),

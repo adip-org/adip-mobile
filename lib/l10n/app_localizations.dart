@@ -2731,6 +2731,24 @@ abstract class AppLocalizations {
   /// **'When an expert answers your crop report.'**
   String get pushChannelDescription;
 
+  /// No description provided for @f04PhotoZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom photo'**
+  String get f04PhotoZoom;
+
+  /// No description provided for @f04PhotoZoomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinch or double-tap to zoom'**
+  String get f04PhotoZoomHint;
+
+  /// No description provided for @f02SwitchCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch camera'**
+  String get f02SwitchCamera;
+
   /// No description provided for @a01ForgotPassword.
   ///
   /// In en, this message translates to:
