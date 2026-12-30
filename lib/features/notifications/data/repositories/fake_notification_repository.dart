@@ -64,9 +64,11 @@ class FakeNotificationRepository implements NotificationRepository {
     await Future<void>.delayed(delay);
     if (failure != null) throw failure!;
     final unread = _items.where((item) => item.isUnread).length;
+    final start = (int.tryParse(cursor ?? '') ?? 0).clamp(0, _items.length);
+    final end = (start + limit).clamp(0, _items.length);
     return NotificationPage(
-      items: List<FarmerNotification>.unmodifiable(_items.take(limit)),
-      nextCursor: null,
+      items: List<FarmerNotification>.unmodifiable(_items.sublist(start, end)),
+      nextCursor: end < _items.length ? '$end' : null,
       unreadCount: unread,
     );
   }

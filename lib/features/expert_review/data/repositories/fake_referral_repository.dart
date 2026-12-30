@@ -53,7 +53,13 @@ class FakeReferralRepository implements ReferralRepository {
     await Future<void>.delayed(const Duration(milliseconds: 300));
     final failure = _failure;
     if (failure != null) throw failure;
-    return _page;
+    final all = _page.items;
+    final start = (int.tryParse(cursor ?? '') ?? 0).clamp(0, all.length);
+    final end = (start + limit).clamp(0, all.length);
+    return ReferralPage(
+      items: all.sublist(start, end),
+      nextCursor: end < all.length ? '$end' : null,
+    );
   }
 
   @override
