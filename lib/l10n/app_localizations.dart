@@ -2731,43 +2731,142 @@ abstract class AppLocalizations {
   /// **'When an expert answers your crop report.'**
   String get pushChannelDescription;
 
+  /// No description provided for @e03CorrectAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct AI feedback'**
+  String get e03CorrectAiTitle;
+
+  /// No description provided for @e03CorrectAiQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the AI feedback right?'**
+  String get e03CorrectAiQuestion;
+
+  /// No description provided for @e03VerdictCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get e03VerdictCorrect;
+
+  /// No description provided for @e03VerdictPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly correct'**
+  String get e03VerdictPartly;
+
+  /// No description provided for @e03VerdictIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get e03VerdictIncorrect;
+
+  /// No description provided for @e03CorrectedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct issue'**
+  String get e03CorrectedLabel;
+
+  /// No description provided for @e03CorrectedLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the correct issue'**
+  String get e03CorrectedLabelHint;
+
+  /// No description provided for @e03CorrectedLabelRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the correct issue.'**
+  String get e03CorrectedLabelRequired;
+
+  /// No description provided for @e03CorrectionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the project team (optional)'**
+  String get e03CorrectionNote;
+
+  /// No description provided for @e03CorrectionNoteHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer sees your reply, not this note.'**
+  String get e03CorrectionNoteHelper;
+
+  /// No description provided for @e03CorrectionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected issue saved with the case: {label}'**
+  String e03CorrectionSaved(String label);
+
+  /// No description provided for @f04CorrectedIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected issue'**
+  String get f04CorrectedIssue;
+
+  /// No description provided for @f04CorrectedByWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'The extension worker corrected the preliminary AI feedback.'**
+  String get f04CorrectedByWorker;
+
   /// No description provided for @f04AiTipsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Preliminary tips'**
   String get f04AiTipsHeading;
 
-
   /// No description provided for @f04AiTipsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'General tips for this preliminary result. They are not expert advice.'**
   String get f04AiTipsNote;
 
-
   /// No description provided for @f04AiTipHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear problem was seen. Keep checking the crop and report again if signs appear.'**
   String get f04AiTipHealthy;
 
-
   /// No description provided for @f04AiTipBlight.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove badly affected leaves from the field, avoid moving from sick to healthy plants, and wash hands and tools after handling them.'**
   String get f04AiTipBlight;
 
-
   /// No description provided for @f04AiTipRust.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the undersides of leaves for more spots, avoid wetting the leaves when watering, and keep space between plants for air.'**
   String get f04AiTipRust;
 
-
   /// No description provided for @f04AiTipWilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Check whether the soil is very dry or very wet, mark the wilting plants, and do not add extra water until an expert confirms.'**
   String get f04AiTipWilt;
 
-
   /// No description provided for @f04AiTipLeafSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up fallen affected leaves, avoid watering over the leaves, and check whether spots are spreading to new leaves.'**
   String get f04AiTipLeafSpot;
 
-
   /// No description provided for @f04AiTipPest.
+  ///
+  /// In en, this message translates to:
+  /// **'Look under the leaves for insects or eggs and note how many plants are affected. Avoid spraying until an expert confirms.'**
   String get f04AiTipPest;
 
-
   /// No description provided for @f04AiTipNutrient.
+  ///
+  /// In en, this message translates to:
+  /// **'Note the yellowing pattern and recent rain or fertiliser use. Do not add fertiliser until an expert confirms.'**
   String get f04AiTipNutrient;
 
-
   /// No description provided for @f04AiTipGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the affected plants, check nearby plants for the same signs, and take a new photo if it spreads.'**
   String get f04AiTipGeneric;
 }
 

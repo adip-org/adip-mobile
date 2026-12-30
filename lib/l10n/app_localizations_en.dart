@@ -686,7 +686,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f04SendClearerPhoto => 'Send a clearer photo';
 
   @override
-  String get f04ClearerPhotoBody => 'The expert could not see the problem clearly. Send a closer, sharper photo and it will go back to the expert.';
+  String get f04ClearerPhotoBody =>
+      'The expert could not see the problem clearly. Send a closer, sharper photo and it will go back to the expert.';
 
   @override
   String get f04SendingClearerPhoto => 'Sending photo…';
@@ -1408,41 +1409,84 @@ class AppLocalizationsEn extends AppLocalizations {
       'When an expert answers your crop report.';
 
   @override
+  String get e03CorrectAiTitle => 'Correct AI feedback';
+
+  @override
+  String get e03CorrectAiQuestion => 'Is the AI feedback right?';
+
+  @override
+  String get e03VerdictCorrect => 'Correct';
+
+  @override
+  String get e03VerdictPartly => 'Partly correct';
+
+  @override
+  String get e03VerdictIncorrect => 'Incorrect';
+
+  @override
+  String get e03CorrectedLabel => 'Correct issue';
+
+  @override
+  String get e03CorrectedLabelHint => 'Name the correct issue';
+
+  @override
+  String get e03CorrectedLabelRequired => 'Enter the correct issue.';
+
+  @override
+  String get e03CorrectionNote => 'Note for the project team (optional)';
+
+  @override
+  String get e03CorrectionNoteHelper =>
+      'The farmer sees your reply, not this note.';
+
+  @override
+  String e03CorrectionSaved(String label) {
+    return 'Corrected issue saved with the case: $label';
+  }
+
+  @override
+  String get f04CorrectedIssue => 'Corrected issue';
+
+  @override
+  String get f04CorrectedByWorker =>
+      'The extension worker corrected the preliminary AI feedback.';
+
+  @override
   String get f04AiTipsHeading => 'Preliminary tips';
 
+  @override
+  String get f04AiTipsNote =>
+      'General tips for this preliminary result. They are not expert advice.';
 
   @override
-  String get f04AiTipsNote => 'General tips for this preliminary result. They are not expert advice.';
-
-
-  @override
-  String get f04AiTipHealthy => 'No clear problem was seen. Keep checking the crop and report again if signs appear.';
-
+  String get f04AiTipHealthy =>
+      'No clear problem was seen. Keep checking the crop and report again if signs appear.';
 
   @override
-  String get f04AiTipBlight => 'Remove badly affected leaves from the field, avoid moving from sick to healthy plants, and wash hands and tools after handling them.';
-
-
-  @override
-  String get f04AiTipRust => 'Check the undersides of leaves for more spots, avoid wetting the leaves when watering, and keep space between plants for air.';
-
+  String get f04AiTipBlight =>
+      'Remove badly affected leaves from the field, avoid moving from sick to healthy plants, and wash hands and tools after handling them.';
 
   @override
-  String get f04AiTipWilt => 'Check whether the soil is very dry or very wet, mark the wilting plants, and do not add extra water until an expert confirms.';
-
-
-  @override
-  String get f04AiTipLeafSpot => 'Pick up fallen affected leaves, avoid watering over the leaves, and check whether spots are spreading to new leaves.';
-
+  String get f04AiTipRust =>
+      'Check the undersides of leaves for more spots, avoid wetting the leaves when watering, and keep space between plants for air.';
 
   @override
-  String get f04AiTipPest => 'Look under the leaves for insects or eggs and note how many plants are affected. Avoid spraying until an expert confirms.';
-
-
-  @override
-  String get f04AiTipNutrient => 'Note the yellowing pattern and recent rain or fertiliser use. Do not add fertiliser until an expert confirms.';
-
+  String get f04AiTipWilt =>
+      'Check whether the soil is very dry or very wet, mark the wilting plants, and do not add extra water until an expert confirms.';
 
   @override
-  String get f04AiTipGeneric => 'Mark the affected plants, check nearby plants for the same signs, and take a new photo if it spreads.';
+  String get f04AiTipLeafSpot =>
+      'Pick up fallen affected leaves, avoid watering over the leaves, and check whether spots are spreading to new leaves.';
+
+  @override
+  String get f04AiTipPest =>
+      'Look under the leaves for insects or eggs and note how many plants are affected. Avoid spraying until an expert confirms.';
+
+  @override
+  String get f04AiTipNutrient =>
+      'Note the yellowing pattern and recent rain or fertiliser use. Do not add fertiliser until an expert confirms.';
+
+  @override
+  String get f04AiTipGeneric =>
+      'Mark the affected plants, check nearby plants for the same signs, and take a new photo if it spreads.';
 }

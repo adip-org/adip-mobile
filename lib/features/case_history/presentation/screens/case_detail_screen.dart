@@ -1289,6 +1289,20 @@ class _ExpertReplyCard extends StatelessWidget {
           ),
           const SizedBox(height: FwSpacing.s3),
           Text(reply.message, style: textTheme.bodyLarge),
+          if (reply.correctedLabel case final corrected?) ...[
+            const SizedBox(height: FwSpacing.s3),
+            Text(
+              l10n.f04CorrectedIssue,
+              style: textTheme.labelSmall?.copyWith(color: FwColors.inkSoft),
+            ),
+            const SizedBox(height: FwSpacing.s1),
+            Text(corrected, style: textTheme.titleMedium),
+            const SizedBox(height: FwSpacing.s1),
+            Text(
+              l10n.f04CorrectedByWorker,
+              style: textTheme.bodySmall?.copyWith(color: FwColors.inkMuted),
+            ),
+          ],
         ],
       ),
     );
