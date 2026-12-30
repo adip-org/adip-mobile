@@ -1585,6 +1585,60 @@ abstract class AppLocalizations {
   /// **'Ask an expert in your woreda to confirm.'**
   String get f04NextStepExpert;
 
+  /// No description provided for @f04EditDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit description'**
+  String get f04EditDescription;
+
+  /// No description provided for @f04DeleteReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete report'**
+  String get f04DeleteReport;
+
+  /// No description provided for @f04DeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this report?'**
+  String get f04DeleteTitle;
+
+  /// No description provided for @f04DeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The report and its photo will be removed. This cannot be undone.'**
+  String get f04DeleteBody;
+
+  /// No description provided for @f04DeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get f04DeleteConfirm;
+
+  /// No description provided for @f04SaveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get f04SaveDescription;
+
+  /// No description provided for @f04EditDeleteLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'An extension worker has already opened this report, so it can no longer be changed or deleted.'**
+  String get f04EditDeleteLocked;
+
+  /// No description provided for @f04EditDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Check your connection and try again.'**
+  String get f04EditDeleteFailed;
+
+  /// No description provided for @f04EditDeleteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can edit or delete this report until an extension worker opens it.'**
+  String get f04EditDeleteHint;
+
   /// No description provided for @f04PhotosHeading.
   ///
   /// In en, this message translates to:

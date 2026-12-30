@@ -207,9 +207,7 @@ class CropCase {
     // CR-013: older payloads without photoIds fall back to the one photo.
     photoIds: json['photoIds'] is List
         ? [for (final id in json['photoIds'] as List) id as String]
-        : [
-            if (json['photoId'] is String) json['photoId'] as String,
-          ],
+        : [if (json['photoId'] is String) json['photoId'] as String],
     referralPending: json['referralPending'] as bool? ?? false,
     assessment: json['assessment'] is Map<String, dynamic>
         ? AssessmentSnapshot.fromJson(
@@ -262,6 +260,12 @@ class CropCase {
   bool get canRequestReview =>
       status == CaseStatus.assessed && !referralPending;
 
+  /// CR-007: edit/delete is offered until a worker replies. The server is
+  /// authoritative about the earlier boundary (worker opened the
+  /// referral) and answers 409, which the screen surfaces.
+  bool get canEditOrDelete =>
+      status != CaseStatus.answered && workerReply == null;
+
   /// CR-013: maximum photos per case, matching the backend cap.
   static const int maxPhotos = 5;
 
@@ -269,6 +273,7 @@ class CropCase {
       status != CaseStatus.answered && photoIds.length < maxPhotos;
 
   CropCase copyWith({
+    String? symptoms,
     CaseStatus? status,
     String? photoId,
     List<String>? photoIds,
@@ -279,7 +284,7 @@ class CropCase {
   }) => CropCase(
     id: id,
     cropName: cropName,
-    symptoms: symptoms,
+    symptoms: symptoms ?? this.symptoms,
     status: status ?? this.status,
     photoId: photoId ?? this.photoId,
     photoIds: photoIds ?? this.photoIds,

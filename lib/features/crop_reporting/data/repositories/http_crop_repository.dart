@@ -84,6 +84,29 @@ class HttpCropRepository implements CropRepository {
   }
 
   @override
+  Future<CropCase> updateSymptoms(String caseId, String symptoms) async {
+    try {
+      final res = await _dio.patch<Map<String, dynamic>>(
+        '/cases/$caseId',
+        data: {'symptoms': symptoms.trim()},
+      );
+      return CropCase.fromJson(res.data!);
+    } on Object catch (e) {
+      throw mapDioError(e);
+    }
+  }
+
+  @override
+  Future<void> deleteCase(String caseId) async {
+    try {
+      await _dio.delete<void>('/cases/$caseId');
+      _photoCache.removeWhere((key, _) => key.startsWith('$caseId:'));
+    } on Object catch (e) {
+      throw mapDioError(e);
+    }
+  }
+
+  @override
   Future<CropCase> uploadPhoto(
     String caseId,
     PhotoSelection photo,

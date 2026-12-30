@@ -46,6 +46,53 @@ void main() {
     },
   );
 
+  test('edit and delete a report before a worker reply (CR-007)', () async {
+    final repo = FakeCropRepository();
+    final created = await repo.createCase(
+      const CaseInput(
+        cropId: '00000000-0000-4000-8000-000000000101',
+        symptoms: 'Yellow spots',
+        woredaId: '00000000-0000-4000-8000-000000000011',
+      ),
+      idempotencyKey: 'case-mock-edit',
+    );
+    expect(created.canEditOrDelete, isTrue);
+
+    final edited = await repo.updateSymptoms(created.id, '  Brown spots  ');
+    expect(edited.symptoms, 'Brown spots');
+    expect((await repo.getCase(created.id)).symptoms, 'Brown spots');
+
+    await repo.deleteCase(created.id);
+    await expectLater(
+      repo.getCase(created.id),
+      throwsA(
+        isA<AppFailure>().having((e) => e.kind, 'kind', FailureKind.notFound),
+      ),
+    );
+    final page = await repo.listCases();
+    expect(page.items.where((c) => c.id == created.id), isEmpty);
+  });
+
+  test('answered fixture cannot be edited or deleted (CR-007)', () async {
+    final repo = FakeCropRepository();
+    final answered = (await repo.listCases()).items.firstWhere(
+      (c) => c.status == CaseStatus.answered,
+    );
+    expect(answered.canEditOrDelete, isFalse);
+    await expectLater(
+      repo.updateSymptoms(answered.id, 'Changed'),
+      throwsA(
+        isA<AppFailure>().having((e) => e.kind, 'kind', FailureKind.conflict),
+      ),
+    );
+    await expectLater(
+      repo.deleteCase(answered.id),
+      throwsA(
+        isA<AppFailure>().having((e) => e.kind, 'kind', FailureKind.conflict),
+      ),
+    );
+  });
+
   test('multiple photos per case up to 5, AI on first only (CR-013)', () async {
     final repo = FakeCropRepository();
     final created = await repo.createCase(
