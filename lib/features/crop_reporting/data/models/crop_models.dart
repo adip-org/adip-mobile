@@ -167,6 +167,7 @@ class CropCase {
     required this.referralPending,
     required this.createdAt,
     this.photoId,
+    this.photoIds = const [],
     this.assessment,
     this.workerReply,
     this.referredAt,
@@ -180,6 +181,12 @@ class CropCase {
     symptoms: json['symptoms'] as String,
     status: CaseStatus.fromWire(json['status']),
     photoId: json['photoId'] as String?,
+    // CR-013: older payloads without photoIds fall back to the one photo.
+    photoIds: json['photoIds'] is List
+        ? [for (final id in json['photoIds'] as List) id as String]
+        : [
+            if (json['photoId'] is String) json['photoId'] as String,
+          ],
     referralPending: json['referralPending'] as bool? ?? false,
     assessment: json['assessment'] is Map<String, dynamic>
         ? AssessmentSnapshot.fromJson(
@@ -204,6 +211,10 @@ class CropCase {
   final String symptoms;
   final CaseStatus status;
   final String? photoId;
+
+  /// CR-013: every photo on the case, oldest first (maximum 5).
+  /// [photoId] is the newest of these.
+  final List<String> photoIds;
   final bool referralPending;
   final AssessmentSnapshot? assessment;
   final WorkerReplySnapshot? workerReply;
@@ -228,9 +239,16 @@ class CropCase {
   bool get canRequestReview =>
       status == CaseStatus.assessed && !referralPending;
 
+  /// CR-013: maximum photos per case, matching the backend cap.
+  static const int maxPhotos = 5;
+
+  bool get canAddPhoto =>
+      status != CaseStatus.answered && photoIds.length < maxPhotos;
+
   CropCase copyWith({
     CaseStatus? status,
     String? photoId,
+    List<String>? photoIds,
     bool? referralPending,
     AssessmentSnapshot? assessment,
     WorkerReplySnapshot? workerReply,
@@ -241,6 +259,7 @@ class CropCase {
     symptoms: symptoms,
     status: status ?? this.status,
     photoId: photoId ?? this.photoId,
+    photoIds: photoIds ?? this.photoIds,
     referralPending: referralPending ?? this.referralPending,
     assessment: assessment ?? this.assessment,
     workerReply: workerReply ?? this.workerReply,

@@ -47,6 +47,9 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
   bool _photoFailure = false;
   PhotoSelection? _pendingPhoto;
   String? _resubmitKey;
+  bool _addingPhoto = false;
+  String? _addPhotoKey;
+  AppFailure? _addPhotoFailure;
   Timer? _pollTimer;
 
   int _pollAttempt = 0;
@@ -111,7 +114,10 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
     final l10n = AppLocalizations.of(context);
     var photo = _pendingPhoto;
     if (photo == null) {
-      photo = await _pickReplacementPhoto(l10n);
+      photo = await _pickPhoto(
+        title: l10n.f04SendClearerPhoto,
+        onError: (_) => _photoFailure = true,
+      );
       if (photo == null || !mounted) return;
       _pendingPhoto = photo;
       _resubmitKey = _uuid.v4();
@@ -142,9 +148,15 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
     }
   }
 
-  Future<PhotoSelection?> _pickReplacementPhoto(
-    AppLocalizations l10n,
-  ) async {
+  /// Shared camera/gallery sheet for CR-006 (clearer photo) and CR-013
+  /// (add photo). Returns an optimized, size-checked photo, or null when
+  /// the farmer cancels or the photo cannot be used (onError is called).
+  Future<PhotoSelection?> _pickPhoto({
+    required String title,
+    String? subtitle,
+    required void Function(AppFailure failure) onError,
+  }) async {
+    final l10n = AppLocalizations.of(context);
     final source = await showModalBottomSheet<PhotoPickSource>(
       context: context,
       backgroundColor: FwColors.surface,
@@ -156,14 +168,14 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                l10n.f04SendClearerPhoto,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
+              Text(title, style: Theme.of(context).textTheme.titleLarge),
+              if (subtitle != null) ...[
+                const SizedBox(height: FwSpacing.s1),
+                Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
+              ],
               const SizedBox(height: FwSpacing.s4),
               FilledButton.icon(
-                onPressed: () =>
-                    Navigator.pop(context, PhotoPickSource.camera),
+                onPressed: () => Navigator.pop(context, PhotoPickSource.camera),
                 icon: const Icon(Icons.photo_camera_outlined),
                 label: Text(l10n.f02TakePhoto),
               ),
@@ -197,7 +209,9 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
       try {
         picked = await ref.read(photoPickerServiceProvider).pickPhoto(source);
       } on PhotoPickerUnavailableException {
-        if (mounted) setState(() => _photoFailure = true);
+        if (mounted) {
+          setState(() => onError(const AppFailure(FailureKind.unavailable)));
+        }
         return null;
       }
     }
@@ -205,7 +219,9 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
     final optimized = await CropImageOptimizer.optimize(picked);
     final mime = PhotoSelection.detectMime(optimized.bytes);
     if (mime == null || optimized.bytes.length > PhotoSelection.maxBytes) {
-      if (mounted) setState(() => _photoFailure = true);
+      if (mounted) {
+        setState(() => onError(const AppFailure(FailureKind.validation)));
+      }
       return null;
     }
     return PhotoSelection(
@@ -213,6 +229,40 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
       fileName: optimized.fileName,
       mimeType: mime,
     );
+  }
+
+  /// CR-013: add another photo (up to CropCase.maxPhotos). One idempotency
+  /// key per chosen photo, so retrying replays instead of adding it twice.
+  Future<void> _addPhoto(CropCase c) async {
+    if (_addingPhoto) return;
+    final l10n = AppLocalizations.of(context);
+    final photo = await _pickPhoto(
+      title: l10n.f04AddPhoto,
+      subtitle: l10n.f04PhotoCount,
+      onError: (failure) => _addPhotoFailure = failure,
+    );
+    if (photo == null || !mounted) return;
+    setState(() {
+      _addingPhoto = true;
+      _addPhotoFailure = null;
+      _addPhotoKey ??= _uuid.v4();
+    });
+    try {
+      final updated = await ref
+          .read(cropRepositoryProvider)
+          .uploadPhoto(c.id, photo, _addPhotoKey!);
+      _addPhotoKey = null;
+      ref.read(farmerCasesProvider.notifier).upsertCase(updated);
+      ref.invalidate(caseDetailProvider(widget.caseId));
+    } on AppFailure catch (e) {
+      if (e.kind == FailureKind.conflict) {
+        _addPhotoKey = null;
+        ref.invalidate(caseDetailProvider(widget.caseId));
+      }
+      if (mounted) setState(() => _addPhotoFailure = e);
+    } finally {
+      if (mounted) setState(() => _addingPhoto = false);
+    }
   }
 
   @override
@@ -455,6 +505,9 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
                   sendingPhoto: _sendingPhoto,
                   photoFailure: _photoFailure,
                   onSendClearerPhoto: () => _sendClearerPhoto(c),
+                  addingPhoto: _addingPhoto,
+                  addPhotoFailure: _addPhotoFailure,
+                  onAddPhoto: () => _addPhoto(c),
                   onRefresh: () =>
                       ref.invalidate(caseDetailProvider(widget.caseId)),
                 ),
@@ -574,6 +627,9 @@ class _TabbedBody extends StatelessWidget {
     required this.sendingPhoto,
     required this.photoFailure,
     required this.onSendClearerPhoto,
+    required this.addingPhoto,
+    required this.addPhotoFailure,
+    required this.onAddPhoto,
   });
 
   final CropCase cropCase;
@@ -586,6 +642,9 @@ class _TabbedBody extends StatelessWidget {
   final bool sendingPhoto;
   final bool photoFailure;
   final VoidCallback onSendClearerPhoto;
+  final bool addingPhoto;
+  final AppFailure? addPhotoFailure;
+  final VoidCallback onAddPhoto;
 
   @override
   Widget build(BuildContext context) {
@@ -686,6 +745,28 @@ class _TabbedBody extends StatelessWidget {
         ],
         if (cropCase.symptoms.trim().isNotEmpty)
           _DescriptionCard(symptoms: cropCase.symptoms),
+        if (cropCase.photoIds.isNotEmpty) ...[
+          const SizedBox(height: FwSpacing.s3),
+          _PhotoGridCard(cropCase: cropCase),
+        ],
+        // CR-013 add photo. Hidden while the worker has asked for a clearer
+        // photo: that request has its own "Send clearer photo" action.
+        if (cropCase.canAddPhoto && !cropCase.needsClearerPhoto) ...[
+          const SizedBox(height: FwSpacing.s3),
+          if (addPhotoFailure != null) ...[
+            FwMessageBanner(
+              message: addPhotoFailure!.kind == FailureKind.conflict
+                  ? l10n.f04PhotoLimitReached
+                  : l10n.f04AddPhotoFailed,
+            ),
+            const SizedBox(height: FwSpacing.s3),
+          ],
+          OutlinedButton.icon(
+            onPressed: addingPhoto ? null : onAddPhoto,
+            icon: const Icon(Icons.add_a_photo_outlined),
+            label: Text(l10n.f04AddPhoto),
+          ),
+        ],
         if (isChecking) ...[
           if (cropCase.symptoms.trim().isNotEmpty)
             const SizedBox(height: FwSpacing.s4),
@@ -1296,6 +1377,67 @@ class _SurfaceCard extends StatelessWidget {
         border: Border.all(color: FwColors.line),
       ),
       child: child,
+    );
+  }
+}
+
+/// CR-013: every photo on the case, oldest first. Tapping a photo opens
+/// it full-screen (zoom is D11, not included here).
+class _PhotoGridCard extends StatelessWidget {
+  const _PhotoGridCard({required this.cropCase});
+
+  final CropCase cropCase;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    return _SurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${l10n.f04PhotosHeading} (${cropCase.photoIds.length}/${CropCase.maxPhotos})',
+            style: textTheme.labelSmall?.copyWith(color: FwColors.inkSoft),
+          ),
+          const SizedBox(height: FwSpacing.s2),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: cropCase.photoIds.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              crossAxisSpacing: FwSpacing.s2,
+              mainAxisSpacing: FwSpacing.s2,
+            ),
+            itemBuilder: (context, index) {
+              final photoId = cropCase.photoIds[index];
+              return ClipRRect(
+                borderRadius: FwRadius.cardAll,
+                child: InkWell(
+                  onTap: () => showDialog<void>(
+                    context: context,
+                    builder: (dialogContext) => Dialog(
+                      child: CasePhotoImage.byId(
+                        caseId: cropCase.id,
+                        photoId: photoId,
+                        fit: BoxFit.contain,
+                        cacheWidth: 1024,
+                      ),
+                    ),
+                  ),
+                  child: CasePhotoImage.byId(
+                    caseId: cropCase.id,
+                    photoId: photoId,
+                    fit: BoxFit.cover,
+                    cacheWidth: 360,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 }

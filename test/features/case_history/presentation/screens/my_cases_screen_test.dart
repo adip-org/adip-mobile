@@ -87,7 +87,8 @@ void main() {
       ),
     );
 
-    // FakeCropRepository seeds Maize (answered) and Tomato (waiting).
+    // FakeCropRepository seeds Maize (answered), Tomato (waiting) and a
+    // second Maize waiting for a clearer photo (CR-006).
     Future<void> pumpCases(WidgetTester tester) async {
       await tester.pumpWidget(
         ProviderScope(
@@ -112,30 +113,30 @@ void main() {
 
     testWidgets('F03 search filters loaded cases by crop name', (tester) async {
       await pumpCases(tester);
-      expect(find.text('Maize'), findsOneWidget);
+      expect(find.text('Maize'), findsNWidgets(2));
       expect(find.text('Tomato'), findsOneWidget);
 
       await tester.enterText(find.byKey(FwSearchField.fieldKey), 'mai');
       await tester.pumpAndSettle();
-      expect(find.text('Maize'), findsOneWidget);
+      expect(find.text('Maize'), findsNWidgets(2));
       expect(find.text('Tomato'), findsNothing);
 
       await tester.tap(find.byKey(FwSearchField.clearKey));
       await tester.pumpAndSettle();
-      expect(find.text('Maize'), findsOneWidget);
+      expect(find.text('Maize'), findsNWidgets(2));
       expect(find.text('Tomato'), findsOneWidget);
     });
 
     testWidgets('F03 search combines with the status chip', (tester) async {
       await pumpCases(tester);
 
-      // Maize is answered, so Waiting + "maize" matches nothing.
-      await tester.tap(find.text('Waiting'));
+      // Only a Maize case is answered, so Answered + "tomato" matches nothing.
+      await tester.tap(find.text('Answered'));
       await tester.pumpAndSettle();
-      expect(find.text('Tomato'), findsOneWidget);
-      expect(find.text('Maize'), findsNothing);
+      expect(find.text('Maize'), findsOneWidget);
+      expect(find.text('Tomato'), findsNothing);
 
-      await tester.enterText(find.byKey(FwSearchField.fieldKey), 'maize');
+      await tester.enterText(find.byKey(FwSearchField.fieldKey), 'tomato');
       await tester.pumpAndSettle();
       expect(find.text('No matches for your search.'), findsOneWidget);
       expect(
@@ -146,9 +147,10 @@ void main() {
       );
 
       // Switching the chip keeps the query and now matches.
-      await tester.tap(find.text('Answered'));
+      await tester.tap(find.text('Waiting'));
       await tester.pumpAndSettle();
-      expect(find.text('Maize'), findsOneWidget);
+      expect(find.text('Tomato'), findsOneWidget);
+      expect(find.text('Maize'), findsNothing);
     });
 
     testWidgets('F03 search with no match shows the no-matches card', (

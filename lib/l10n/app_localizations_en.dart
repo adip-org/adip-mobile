@@ -801,6 +801,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f04NextStepExpert => 'Ask an expert in your woreda to confirm.';
 
   @override
+  String get f04PhotosHeading => 'Photos';
+
+  @override
+  String get f04AddPhoto => 'Add photo';
+
+  @override
+  String get f04PhotoCount => 'You can add up to 5 photos. The first photo is checked by the AI; extra photos help the extension worker.';
+
+  @override
+  String get f04AddPhotoFailed => 'That photo could not be added. Check your connection and try again.';
+
+  @override
+  String get f04PhotoLimitReached => 'This report already has 5 photos.';
+
+  @override
   String get signOutStaySignedIn => 'Stay signed in';
 
   @override
