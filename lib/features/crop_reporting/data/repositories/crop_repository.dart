@@ -14,6 +14,14 @@ abstract class CropRepository {
 
   Future<CropCase> updateCase(String caseId, CaseInput input);
 
+  /// CR-007: edit only the symptoms (PATCH). 409 once a worker has opened
+  /// the referral or replied.
+  Future<CropCase> updateSymptoms(String caseId, String symptoms);
+
+  /// CR-007: delete the report. 409 once a worker has opened the
+  /// referral or replied.
+  Future<void> deleteCase(String caseId);
+
   Future<CropCase> uploadPhoto(
     String caseId,
     PhotoSelection photo,

@@ -802,6 +802,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f04NextStepExpert => 'Ask an expert in your woreda to confirm.';
 
   @override
+  String get f04EditDescription => 'Edit description';
+
+  @override
+  String get f04DeleteReport => 'Delete report';
+
+  @override
+  String get f04DeleteTitle => 'Delete this report?';
+
+  @override
+  String get f04DeleteBody =>
+      'The report and its photo will be removed. This cannot be undone.';
+
+  @override
+  String get f04DeleteConfirm => 'Delete';
+
+  @override
+  String get f04SaveDescription => 'Save';
+
+  @override
+  String get f04EditDeleteLocked =>
+      'An extension worker has already opened this report, so it can no longer be changed or deleted.';
+
+  @override
+  String get f04EditDeleteFailed =>
+      'That did not work. Check your connection and try again.';
+
+  @override
+  String get f04EditDeleteHint =>
+      'You can edit or delete this report until an extension worker opens it.';
+
+  @override
   String get f04PhotosHeading => 'Photos';
 
   @override
@@ -1419,6 +1450,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get e04AvgReplyScale => 'Average reply bar is scaled to 2 days.';
+
+  @override
+  String get f04PhotoZoom => 'Zoom photo';
+
+  @override
+  String get f04PhotoZoomHint => 'Pinch or double-tap to zoom';
+
+  @override
+  String get f02SwitchCamera => 'Switch camera';
 
   @override
   String get a01ForgotPassword => 'Forgot password?';

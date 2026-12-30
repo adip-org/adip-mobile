@@ -775,6 +775,35 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f04NextStepExpert => 'በወረዳዎ ያለ ባለሙያ እንዲያረጋግጥ ይጠይቁ።';
 
   @override
+  String get f04EditDescription => 'መግለጫውን አርትዕ';
+
+  @override
+  String get f04DeleteReport => 'ሪፖርቱን ሰርዝ';
+
+  @override
+  String get f04DeleteTitle => 'ይህን ሪፖርት መሰረዝ ይፈልጋሉ?';
+
+  @override
+  String get f04DeleteBody => 'ሪፖርቱ እና ፎቶው ይወገዳሉ። ይህ መመለስ አይቻልም።';
+
+  @override
+  String get f04DeleteConfirm => 'ሰርዝ';
+
+  @override
+  String get f04SaveDescription => 'አስቀምጥ';
+
+  @override
+  String get f04EditDeleteLocked =>
+      'የግብርና ባለሙያ ሪፖርቱን ከፍቷል፣ ስለዚህ መቀየር ወይም መሰረዝ አይቻልም።';
+
+  @override
+  String get f04EditDeleteFailed => 'አልተሳካም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።';
+
+  @override
+  String get f04EditDeleteHint =>
+      'የግብርና ባለሙያ እስኪከፍተው ድረስ ሪፖርቱን ማርትዕ ወይም መሰረዝ ይችላሉ።';
+
+  @override
   String get f04PhotosHeading => 'ፎቶዎች';
 
   @override
@@ -1380,6 +1409,15 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get e04AvgReplyScale => 'የአማካይ ምላሽ አሞሌ እስከ 2 ቀናት ተመዝኗል።';
+
+  @override
+  String get f04PhotoZoom => 'ፎቶውን አጉላ';
+
+  @override
+  String get f04PhotoZoomHint => 'ለማጉላት ጣቶችዎን ይለያዩ ወይም ሁለት ጊዜ ይንኩ';
+
+  @override
+  String get f02SwitchCamera => 'ካሜራ ቀይር';
 
   @override
   String get a01ForgotPassword => 'የይለፍ ቃል ረስተዋል?';

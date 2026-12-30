@@ -22,6 +22,7 @@ import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
 import '../../../crop_reporting/presentation/widgets/crop_camera_capture_dialog.dart';
 import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
+import '../../../crop_reporting/presentation/widgets/zoomable_case_photo.dart';
 import '../widgets/ai_result_tips.dart';
 
 enum _DetailTab { overview, aiFeedback, expert }
@@ -43,6 +44,8 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
   bool _requestingReview = false;
   String? _referKey;
   AppFailure? _referFailure;
+  bool _editDeleteBusy = false;
+  AppFailure? _editDeleteFailure;
   bool _sendingPhoto = false;
   bool _photoFailure = false;
   PhotoSelection? _pendingPhoto;
@@ -103,6 +106,97 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
       if (mounted) setState(() => _referFailure = e);
     } finally {
       if (mounted) setState(() => _requestingReview = false);
+    }
+  }
+
+  Future<void> _editSymptoms(CropCase c) async {
+    final l10n = AppLocalizations.of(context);
+    final controller = TextEditingController(text: c.symptoms);
+    final symptoms = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.f04EditDescription),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          minLines: 3,
+          maxLines: 6,
+          maxLength: 2000,
+          decoration: InputDecoration(labelText: l10n.f04YourDescription),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () =>
+                Navigator.of(dialogContext).pop(controller.text.trim()),
+            child: Text(l10n.f04SaveDescription),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (symptoms == null || symptoms == c.symptoms.trim() || !mounted) return;
+    setState(() {
+      _editDeleteBusy = true;
+      _editDeleteFailure = null;
+    });
+    try {
+      final updated = await ref
+          .read(cropRepositoryProvider)
+          .updateSymptoms(c.id, symptoms);
+      ref.read(farmerCasesProvider.notifier).upsertCase(updated);
+      ref.invalidate(caseDetailProvider(widget.caseId));
+    } on AppFailure catch (e) {
+      if (e.kind == FailureKind.conflict) {
+        ref.invalidate(caseDetailProvider(widget.caseId));
+      }
+      if (mounted) setState(() => _editDeleteFailure = e);
+    } finally {
+      if (mounted) setState(() => _editDeleteBusy = false);
+    }
+  }
+
+  Future<void> _deleteReport(CropCase c) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.f04DeleteTitle),
+        content: Text(l10n.f04DeleteBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.f04DeleteConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() {
+      _editDeleteBusy = true;
+      _editDeleteFailure = null;
+    });
+    try {
+      await ref.read(cropRepositoryProvider).deleteCase(c.id);
+      ref.read(farmerCasesProvider.notifier).removeCase(c.id);
+      if (mounted) context.go(Routes.cases);
+    } on AppFailure catch (e) {
+      if (e.kind == FailureKind.conflict) {
+        ref.invalidate(caseDetailProvider(widget.caseId));
+      }
+      if (mounted) {
+        setState(() {
+          _editDeleteFailure = e;
+          _editDeleteBusy = false;
+        });
+      }
     }
   }
 
@@ -458,7 +552,20 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
                                     ],
                                   ),
                                 ),
-                                const SizedBox(width: FwSpacing.touchTarget),
+                                if (c.photoId != null)
+                                  IconButton(
+                                    tooltip: l10n.f04PhotoZoom,
+                                    onPressed: () =>
+                                        showCasePhotoZoom(context, c),
+                                    style: IconButton.styleFrom(
+                                      backgroundColor: FwColors.forest
+                                          .withValues(alpha: 0.65),
+                                      foregroundColor: FwColors.surface,
+                                    ),
+                                    icon: const Icon(Icons.zoom_in),
+                                  )
+                                else
+                                  const SizedBox(width: FwSpacing.touchTarget),
                               ],
                             ),
                             const Spacer(),
@@ -505,6 +612,10 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
                   sendingPhoto: _sendingPhoto,
                   photoFailure: _photoFailure,
                   onSendClearerPhoto: () => _sendClearerPhoto(c),
+                  editDeleteBusy: _editDeleteBusy,
+                  editDeleteFailure: _editDeleteFailure,
+                  onEditSymptoms: () => _editSymptoms(c),
+                  onDeleteReport: () => _deleteReport(c),
                   addingPhoto: _addingPhoto,
                   addPhotoFailure: _addPhotoFailure,
                   onAddPhoto: () => _addPhoto(c),
@@ -627,6 +738,10 @@ class _TabbedBody extends StatelessWidget {
     required this.sendingPhoto,
     required this.photoFailure,
     required this.onSendClearerPhoto,
+    required this.editDeleteBusy,
+    required this.editDeleteFailure,
+    required this.onEditSymptoms,
+    required this.onDeleteReport,
     required this.addingPhoto,
     required this.addPhotoFailure,
     required this.onAddPhoto,
@@ -642,6 +757,10 @@ class _TabbedBody extends StatelessWidget {
   final bool sendingPhoto;
   final bool photoFailure;
   final VoidCallback onSendClearerPhoto;
+  final bool editDeleteBusy;
+  final AppFailure? editDeleteFailure;
+  final VoidCallback onEditSymptoms;
+  final VoidCallback onDeleteReport;
   final bool addingPhoto;
   final AppFailure? addPhotoFailure;
   final VoidCallback onAddPhoto;
@@ -781,6 +900,43 @@ class _TabbedBody extends StatelessWidget {
                   ? l10n.f04RequestingReview
                   : l10n.f04RequestExpertReview,
             ),
+          ),
+        ],
+        if (cropCase.canEditOrDelete) ...[
+          const SizedBox(height: FwSpacing.s4),
+          if (editDeleteFailure != null) ...[
+            FwMessageBanner(
+              message: editDeleteFailure!.kind == FailureKind.conflict
+                  ? l10n.f04EditDeleteLocked
+                  : l10n.f04EditDeleteFailed,
+            ),
+            const SizedBox(height: FwSpacing.s3),
+          ],
+          Text(
+            l10n.f04EditDeleteHint,
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: FwColors.inkSoft),
+          ),
+          const SizedBox(height: FwSpacing.s2),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: editDeleteBusy ? null : onEditSymptoms,
+                  icon: const Icon(Icons.edit_outlined),
+                  label: Text(l10n.f04EditDescription),
+                ),
+              ),
+              const SizedBox(width: FwSpacing.s3),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: editDeleteBusy ? null : onDeleteReport,
+                  icon: const Icon(Icons.delete_outline),
+                  label: Text(l10n.f04DeleteReport),
+                ),
+              ),
+            ],
           ),
         ],
       ],
