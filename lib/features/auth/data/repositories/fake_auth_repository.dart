@@ -153,4 +153,30 @@ class FakeAuthRepository implements AuthRepository {
     await Future<void>.delayed(delay);
     if (failWith != null) throw failWith!;
   }
+
+  /// Mock reset code (CR-010). Requesting always succeeds generically,
+  /// like the real API; confirming needs this code.
+  static const demoResetCode = '123456';
+
+  @override
+  Future<void> requestPasswordReset({required String phone}) async {
+    await Future<void>.delayed(delay);
+    if (failWith != null) throw failWith!;
+  }
+
+  @override
+  Future<void> confirmPasswordReset({
+    required String phone,
+    required String code,
+    required String newPassword,
+  }) async {
+    await Future<void>.delayed(delay);
+    if (failWith != null) throw failWith!;
+    if (code != demoResetCode) {
+      throw const AppFailure(
+        FailureKind.unauthorized,
+        code: 'INVALID_RESET_CODE',
+      );
+    }
+  }
 }

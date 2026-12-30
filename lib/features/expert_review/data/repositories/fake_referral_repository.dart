@@ -80,6 +80,9 @@ class FakeReferralRepository implements ReferralRepository {
     required ReviewReplyAction action,
     required String message,
     required String idempotencyKey,
+    CorrectionVerdict? correctionVerdict,
+    String? correctedLabel,
+    String? correctionNote,
   }) async {
     replyCalls += 1;
     await Future<void>.delayed(const Duration(milliseconds: 300));
@@ -96,6 +99,8 @@ class FakeReferralRepository implements ReferralRepository {
       message: message,
       createdAt: DateTime.utc(2026, 12, 13, 12),
       caseId: item.caseId,
+      correctionVerdict: correctionVerdict,
+      correctedLabel: correctedLabel,
     );
     _page = ReferralPage(
       nextCursor: _page.nextCursor,
@@ -121,6 +126,8 @@ class FakeReferralRepository implements ReferralRepository {
                 action: ReplyAction.fromWire(reply.action.wire),
                 message: reply.message,
                 createdAt: reply.createdAt,
+                correctionVerdict: reply.correctionVerdict,
+                correctedLabel: reply.correctedLabel,
               ),
             ),
       ],

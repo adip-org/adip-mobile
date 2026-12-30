@@ -9,6 +9,7 @@ import '../features/auth/presentation/screens/account_type_screen.dart';
 import '../features/auth/presentation/screens/farmer_ready_screen.dart';
 import '../features/auth/presentation/screens/language_screen.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
+import '../features/auth/presentation/screens/password_reset_screen.dart';
 import '../features/auth/presentation/screens/onboarding_screen.dart';
 import '../features/auth/presentation/screens/sign_up_screen.dart';
 import '../features/auth/presentation/screens/startup_screen.dart';
@@ -30,6 +31,7 @@ abstract final class Routes {
   static const language = '/language'; // L00, first launch before onboarding
   static const onboarding = '/onboarding'; // O1–O3, first launch only
   static const login = '/login';
+  static const passwordReset = '/password-reset'; // A06, CR-010
   static const register = '/register'; // A02
   static const registerFarmer = '/register/farmer'; // A03
   static const registerWorker = '/register/worker'; // A03-worker
@@ -78,7 +80,9 @@ String? redirectFor(SessionState session, String location) {
     SignedOut(firstRun: true) =>
       location == Routes.onboarding ? null : Routes.onboarding,
     SignedOut() =>
-      location == Routes.login || location.startsWith(Routes.register)
+      location == Routes.login ||
+              location == Routes.passwordReset ||
+              location.startsWith(Routes.register)
           ? null
           : Routes.login,
     Authenticated(welcome: true) =>
@@ -115,6 +119,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const OnboardingScreen(),
       ),
       GoRoute(path: Routes.login, builder: (_, _) => const LoginScreen()),
+      GoRoute(
+        path: Routes.passwordReset,
+        builder: (_, _) => const PasswordResetScreen(),
+      ),
       GoRoute(
         path: Routes.register,
         builder: (_, _) => const AccountTypeScreen(),

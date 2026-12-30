@@ -1585,6 +1585,36 @@ abstract class AppLocalizations {
   /// **'Ask an expert in your woreda to confirm.'**
   String get f04NextStepExpert;
 
+  /// No description provided for @f04PhotosHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get f04PhotosHeading;
+
+  /// No description provided for @f04AddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get f04AddPhoto;
+
+  /// No description provided for @f04PhotoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 5 photos. The first photo is checked by the AI; extra photos help the extension worker.'**
+  String get f04PhotoCount;
+
+  /// No description provided for @f04AddPhotoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo could not be added. Check your connection and try again.'**
+  String get f04AddPhotoFailed;
+
+  /// No description provided for @f04PhotoLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'This report already has 5 photos.'**
+  String get f04PhotoLimitReached;
+
   /// No description provided for @signOutStaySignedIn.
   ///
   /// In en, this message translates to:
@@ -2718,6 +2748,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Average reply bar is scaled to 2 days.'**
   String get e04AvgReplyScale;
+
+  /// No description provided for @a01ForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get a01ForgotPassword;
+
+  /// No description provided for @a06Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get a06Title;
+
+  /// No description provided for @a06Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a 6-digit code by SMS if this phone number is registered.'**
+  String get a06Subtitle;
+
+  /// No description provided for @a06SendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get a06SendCode;
+
+  /// No description provided for @a06CodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If this phone number is registered, a code has been sent by SMS. Enter it below.'**
+  String get a06CodeSent;
+
+  /// No description provided for @a06CodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS code'**
+  String get a06CodeLabel;
+
+  /// No description provided for @a06CodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get a06CodeHint;
+
+  /// No description provided for @a06CodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code.'**
+  String get a06CodeRequired;
+
+  /// No description provided for @a06Submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set new password'**
+  String get a06Submit;
+
+  /// No description provided for @a06Done.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated. Sign in with your new password.'**
+  String get a06Done;
+
+  /// No description provided for @a06InvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not valid. Request a new code and try again.'**
+  String get a06InvalidCode;
+
+  /// No description provided for @a06Error.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reset your password. Check your connection and try again.'**
+  String get a06Error;
+
+  /// No description provided for @a06Resend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get a06Resend;
+
+  /// No description provided for @a06BackToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get a06BackToSignIn;
+
+  /// No description provided for @e03CorrectAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct AI feedback'**
+  String get e03CorrectAiTitle;
+
+  /// No description provided for @e03CorrectAiQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the AI feedback right?'**
+  String get e03CorrectAiQuestion;
+
+  /// No description provided for @e03VerdictCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get e03VerdictCorrect;
+
+  /// No description provided for @e03VerdictPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly correct'**
+  String get e03VerdictPartly;
+
+  /// No description provided for @e03VerdictIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect'**
+  String get e03VerdictIncorrect;
+
+  /// No description provided for @e03CorrectedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct issue'**
+  String get e03CorrectedLabel;
+
+  /// No description provided for @e03CorrectedLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the correct issue'**
+  String get e03CorrectedLabelHint;
+
+  /// No description provided for @e03CorrectedLabelRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the correct issue.'**
+  String get e03CorrectedLabelRequired;
+
+  /// No description provided for @e03CorrectionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the project team (optional)'**
+  String get e03CorrectionNote;
+
+  /// No description provided for @e03CorrectionNoteHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer sees your reply, not this note.'**
+  String get e03CorrectionNoteHelper;
+
+  /// No description provided for @e03CorrectionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected issue saved with the case: {label}'**
+  String e03CorrectionSaved(String label);
+
+  /// No description provided for @f04CorrectedIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected issue'**
+  String get f04CorrectedIssue;
+
+  /// No description provided for @f04CorrectedByWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'The extension worker corrected the preliminary AI feedback.'**
+  String get f04CorrectedByWorker;
 
   /// No description provided for @f04AiTipsHeading.
   ///

@@ -802,6 +802,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f04NextStepExpert => 'Ask an expert in your woreda to confirm.';
 
   @override
+  String get f04PhotosHeading => 'Photos';
+
+  @override
+  String get f04AddPhoto => 'Add photo';
+
+  @override
+  String get f04PhotoCount =>
+      'You can add up to 5 photos. The first photo is checked by the AI; extra photos help the extension worker.';
+
+  @override
+  String get f04AddPhotoFailed =>
+      'That photo could not be added. Check your connection and try again.';
+
+  @override
+  String get f04PhotoLimitReached => 'This report already has 5 photos.';
+
+  @override
   String get signOutStaySignedIn => 'Stay signed in';
 
   @override
@@ -1402,6 +1419,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get e04AvgReplyScale => 'Average reply bar is scaled to 2 days.';
+
+  @override
+  String get a01ForgotPassword => 'Forgot password?';
+
+  @override
+  String get a06Title => 'Reset your password';
+
+  @override
+  String get a06Subtitle =>
+      'We will send a 6-digit code by SMS if this phone number is registered.';
+
+  @override
+  String get a06SendCode => 'Send code';
+
+  @override
+  String get a06CodeSent =>
+      'If this phone number is registered, a code has been sent by SMS. Enter it below.';
+
+  @override
+  String get a06CodeLabel => 'SMS code';
+
+  @override
+  String get a06CodeHint => '6-digit code';
+
+  @override
+  String get a06CodeRequired => 'Enter the 6-digit code.';
+
+  @override
+  String get a06Submit => 'Set new password';
+
+  @override
+  String get a06Done => 'Password updated. Sign in with your new password.';
+
+  @override
+  String get a06InvalidCode =>
+      'That code is not valid. Request a new code and try again.';
+
+  @override
+  String get a06Error =>
+      'Couldn\'t reset your password. Check your connection and try again.';
+
+  @override
+  String get a06Resend => 'Send a new code';
+
+  @override
+  String get a06BackToSignIn => 'Back to sign in';
+
+  @override
+  String get e03CorrectAiTitle => 'Correct AI feedback';
+
+  @override
+  String get e03CorrectAiQuestion => 'Is the AI feedback right?';
+
+  @override
+  String get e03VerdictCorrect => 'Correct';
+
+  @override
+  String get e03VerdictPartly => 'Partly correct';
+
+  @override
+  String get e03VerdictIncorrect => 'Incorrect';
+
+  @override
+  String get e03CorrectedLabel => 'Correct issue';
+
+  @override
+  String get e03CorrectedLabelHint => 'Name the correct issue';
+
+  @override
+  String get e03CorrectedLabelRequired => 'Enter the correct issue.';
+
+  @override
+  String get e03CorrectionNote => 'Note for the project team (optional)';
+
+  @override
+  String get e03CorrectionNoteHelper =>
+      'The farmer sees your reply, not this note.';
+
+  @override
+  String e03CorrectionSaved(String label) {
+    return 'Corrected issue saved with the case: $label';
+  }
+
+  @override
+  String get f04CorrectedIssue => 'Corrected issue';
+
+  @override
+  String get f04CorrectedByWorker =>
+      'The extension worker corrected the preliminary AI feedback.';
 
   @override
   String get f04AiTipsHeading => 'Preliminary tips';
