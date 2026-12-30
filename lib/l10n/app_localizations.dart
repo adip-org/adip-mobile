@@ -1057,6 +1057,30 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get f03StatusLabel;
 
+  /// No description provided for @listSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by crop name'**
+  String get listSearchHint;
+
+  /// No description provided for @listSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get listSearchClear;
+
+  /// No description provided for @listSearchNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matches for your search.'**
+  String get listSearchNoMatches;
+
+  /// No description provided for @listSearchNoMatchesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different crop name. Search only looks at cases already loaded.'**
+  String get listSearchNoMatchesBody;
+
   /// No description provided for @f02Title.
   ///
   /// In en, this message translates to:
@@ -1332,6 +1356,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expert replied'**
   String get f04StatusExpertReplied;
+
+  /// No description provided for @f04StatusPhotoRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Clearer photo needed'**
+  String get f04StatusPhotoRequested;
+
+  /// No description provided for @f04SendClearerPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a clearer photo'**
+  String get f04SendClearerPhoto;
+
+  /// No description provided for @f04ClearerPhotoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The expert could not see the problem clearly. Send a closer, sharper photo and it will go back to the expert.'**
+  String get f04ClearerPhotoBody;
+
+  /// No description provided for @f04SendingClearerPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending photo…'**
+  String get f04SendingClearerPhoto;
+
+  /// No description provided for @f04ClearerPhotoError.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be sent. Try again.'**
+  String get f04ClearerPhotoError;
 
   /// No description provided for @f04CheckingPhotoBody.
   ///
@@ -2047,6 +2101,18 @@ abstract class AppLocalizations {
   /// **'Unread'**
   String get f05Unread;
 
+  /// No description provided for @listLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get listLoadMore;
+
+  /// No description provided for @listLoadMoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more. Check your connection and try again.'**
+  String get listLoadMoreError;
+
   /// No description provided for @languageLabel.
   ///
   /// In en, this message translates to:
@@ -2664,6 +2730,45 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When an expert answers your crop report.'**
   String get pushChannelDescription;
+
+  /// No description provided for @f04AiTipsHeading.
+  String get f04AiTipsHeading;
+
+
+  /// No description provided for @f04AiTipsNote.
+  String get f04AiTipsNote;
+
+
+  /// No description provided for @f04AiTipHealthy.
+  String get f04AiTipHealthy;
+
+
+  /// No description provided for @f04AiTipBlight.
+  String get f04AiTipBlight;
+
+
+  /// No description provided for @f04AiTipRust.
+  String get f04AiTipRust;
+
+
+  /// No description provided for @f04AiTipWilt.
+  String get f04AiTipWilt;
+
+
+  /// No description provided for @f04AiTipLeafSpot.
+  String get f04AiTipLeafSpot;
+
+
+  /// No description provided for @f04AiTipPest.
+  String get f04AiTipPest;
+
+
+  /// No description provided for @f04AiTipNutrient.
+  String get f04AiTipNutrient;
+
+
+  /// No description provided for @f04AiTipGeneric.
+  String get f04AiTipGeneric;
 }
 
 class _AppLocalizationsDelegate

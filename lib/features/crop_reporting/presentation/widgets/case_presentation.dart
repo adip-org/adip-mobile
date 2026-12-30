@@ -36,6 +36,11 @@ import '../../data/models/crop_models.dart';
       FwStatusTone.done,
       false,
     ),
+    CaseStatus.photoRequested => (
+      l10n.f04StatusPhotoRequested,
+      FwStatusTone.attention,
+      false,
+    ),
     CaseStatus.unknown => (
       l10n.f04StatusCheckingPhoto,
       FwStatusTone.neutral,

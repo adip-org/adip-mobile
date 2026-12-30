@@ -62,6 +62,7 @@ enum CaseStatus {
   assessed('assessed'),
   referred('referred'),
   answered('answered'),
+  photoRequested('photo_requested'),
   unknown('unknown');
 
   const CaseStatus(this.wire);
@@ -228,7 +229,12 @@ class CropCase {
   bool get isWaiting =>
       status == CaseStatus.submitted ||
       status == CaseStatus.assessed ||
-      status == CaseStatus.referred;
+      status == CaseStatus.referred ||
+      status == CaseStatus.photoRequested;
+
+  /// CR-006: the worker asked for a clearer photo and the case is
+  /// waiting on the farmer to send a replacement.
+  bool get needsClearerPhoto => status == CaseStatus.photoRequested;
 
   bool get canRequestReview =>
       status == CaseStatus.assessed && !referralPending;

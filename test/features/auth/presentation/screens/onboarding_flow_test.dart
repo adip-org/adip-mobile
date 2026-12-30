@@ -61,17 +61,30 @@ void main() {
     expect(find.byKey(OnboardingScreen.skipKey), findsNothing);
   });
 
-  testWidgets('Skip jumps straight to O3', (tester) async {
+  testWidgets('Skip goes straight to sign-in and remembers onboarding', (
+    tester,
+  ) async {
     await pumpApp(tester);
     await tapKey(tester, OnboardingScreen.skipKey);
-    expect(find.text('Hear from an expert near you'), findsOneWidget);
+
+    expect(find.byType(LoginScreen), findsOneWidget);
+    expect(onboarding.seen, isTrue);
+  });
+
+  testWidgets('Skip on O2 also goes to sign-in', (tester) async {
+    await pumpApp(tester);
+    await tapKey(tester, OnboardingScreen.nextKey);
+    await tapKey(tester, OnboardingScreen.skipKey);
+
+    expect(find.byType(LoginScreen), findsOneWidget);
   });
 
   testWidgets('O3 Create an account → A02, and onboarding is remembered', (
     tester,
   ) async {
     await pumpApp(tester);
-    await tapKey(tester, OnboardingScreen.skipKey);
+    await tapKey(tester, OnboardingScreen.nextKey);
+    await tapKey(tester, OnboardingScreen.nextKey);
     await tapKey(tester, OnboardingScreen.createAccountKey);
 
     expect(find.byType(AccountTypeScreen), findsOneWidget);
@@ -80,7 +93,8 @@ void main() {
 
   testWidgets('O3 I already have an account → A01', (tester) async {
     await pumpApp(tester);
-    await tapKey(tester, OnboardingScreen.skipKey);
+    await tapKey(tester, OnboardingScreen.nextKey);
+    await tapKey(tester, OnboardingScreen.nextKey);
     await tapKey(tester, OnboardingScreen.haveAccountKey);
 
     expect(find.byType(LoginScreen), findsOneWidget);

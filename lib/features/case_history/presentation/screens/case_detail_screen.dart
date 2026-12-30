@@ -22,6 +22,7 @@ import '../../../crop_reporting/presentation/providers/crop_providers.dart';
 import '../../../crop_reporting/presentation/widgets/case_photo_image.dart';
 import '../../../crop_reporting/presentation/widgets/crop_camera_capture_dialog.dart';
 import '../../../crop_reporting/presentation/widgets/case_presentation.dart';
+import '../widgets/ai_result_tips.dart';
 
 enum _DetailTab { overview, aiFeedback, expert }
 
@@ -42,6 +43,10 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
   bool _requestingReview = false;
   String? _referKey;
   AppFailure? _referFailure;
+  bool _sendingPhoto = false;
+  bool _photoFailure = false;
+  PhotoSelection? _pendingPhoto;
+  String? _resubmitKey;
   bool _addingPhoto = false;
   String? _addPhotoKey;
   AppFailure? _addPhotoFailure;
@@ -101,45 +106,89 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
     }
   }
 
-  Future<void> _addPhoto(CropCase c) async {
+  /// CR-006: pick a replacement photo and send it for a case the worker
+  /// marked photo_requested. A failed send keeps the picked photo and its
+  /// idempotency key, so retrying never uploads a duplicate.
+  Future<void> _sendClearerPhoto(CropCase c) async {
+    if (_sendingPhoto) return;
+    final l10n = AppLocalizations.of(context);
+    var photo = _pendingPhoto;
+    if (photo == null) {
+      photo = await _pickPhoto(
+        title: l10n.f04SendClearerPhoto,
+        onError: (_) => _photoFailure = true,
+      );
+      if (photo == null || !mounted) return;
+      _pendingPhoto = photo;
+      _resubmitKey = _uuid.v4();
+    }
+    setState(() {
+      _sendingPhoto = true;
+      _photoFailure = false;
+    });
+    try {
+      final updated = await ref
+          .read(cropRepositoryProvider)
+          .uploadPhoto(c.id, photo, _resubmitKey!);
+      _pendingPhoto = null;
+      _resubmitKey = null;
+      ref.read(farmerCasesProvider.notifier).upsertCase(updated);
+      ref.invalidate(caseDetailProvider(widget.caseId));
+    } on AppFailure catch (e) {
+      if (e.kind == FailureKind.conflict) {
+        // The case moved on (for example the photo already landed);
+        // reload instead of offering the same upload again.
+        _pendingPhoto = null;
+        _resubmitKey = null;
+        ref.invalidate(caseDetailProvider(widget.caseId));
+      }
+      if (mounted) setState(() => _photoFailure = true);
+    } finally {
+      if (mounted) setState(() => _sendingPhoto = false);
+    }
+  }
+
+  /// Shared camera/gallery sheet for CR-006 (clearer photo) and CR-013
+  /// (add photo). Returns an optimized, size-checked photo, or null when
+  /// the farmer cancels or the photo cannot be used (onError is called).
+  Future<PhotoSelection?> _pickPhoto({
+    required String title,
+    String? subtitle,
+    required void Function(AppFailure failure) onError,
+  }) async {
     final l10n = AppLocalizations.of(context);
     final source = await showModalBottomSheet<PhotoPickSource>(
       context: context,
       backgroundColor: FwColors.surface,
       shape: const RoundedRectangleBorder(borderRadius: FwRadius.sheetTop),
-      builder: (sheetContext) => SafeArea(
+      builder: (context) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(FwSpacing.page),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                l10n.f04AddPhoto,
-                style: Theme.of(sheetContext).textTheme.titleLarge,
-              ),
-              const SizedBox(height: FwSpacing.s1),
-              Text(
-                l10n.f04PhotoCount,
-                style: Theme.of(sheetContext).textTheme.bodyMedium,
-              ),
+              Text(title, style: Theme.of(context).textTheme.titleLarge),
+              if (subtitle != null) ...[
+                const SizedBox(height: FwSpacing.s1),
+                Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
+              ],
               const SizedBox(height: FwSpacing.s4),
               FilledButton.icon(
-                onPressed: () =>
-                    Navigator.pop(sheetContext, PhotoPickSource.camera),
+                onPressed: () => Navigator.pop(context, PhotoPickSource.camera),
                 icon: const Icon(Icons.photo_camera_outlined),
                 label: Text(l10n.f02TakePhoto),
               ),
               const SizedBox(height: FwSpacing.s2),
               OutlinedButton.icon(
                 onPressed: () =>
-                    Navigator.pop(sheetContext, PhotoPickSource.gallery),
+                    Navigator.pop(context, PhotoPickSource.gallery),
                 icon: const Icon(Icons.photo_library_outlined),
                 label: Text(l10n.f02ChooseGallery),
               ),
               const SizedBox(height: FwSpacing.s2),
               TextButton(
-                onPressed: () => Navigator.pop(sheetContext),
+                onPressed: () => Navigator.pop(context),
                 child: Text(l10n.cancel),
               ),
             ],
@@ -147,8 +196,7 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
         ),
       ),
     );
-    if (source == null || !mounted) return;
-
+    if (source == null || !mounted) return null;
     PhotoSelection? picked;
     if (source == PhotoPickSource.camera) {
       picked = await Navigator.of(context).push<PhotoSelection>(
@@ -162,44 +210,47 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
         picked = await ref.read(photoPickerServiceProvider).pickPhoto(source);
       } on PhotoPickerUnavailableException {
         if (mounted) {
-          setState(
-            () => _addPhotoFailure = const AppFailure(FailureKind.unavailable),
-          );
+          setState(() => onError(const AppFailure(FailureKind.unavailable)));
         }
-        return;
+        return null;
       }
     }
-    if (picked == null || !mounted) return;
+    if (picked == null) return null;
     final optimized = await CropImageOptimizer.optimize(picked);
     final mime = PhotoSelection.detectMime(optimized.bytes);
     if (mime == null || optimized.bytes.length > PhotoSelection.maxBytes) {
       if (mounted) {
-        setState(
-          () => _addPhotoFailure = const AppFailure(FailureKind.validation),
-        );
+        setState(() => onError(const AppFailure(FailureKind.validation)));
       }
-      return;
+      return null;
     }
+    return PhotoSelection(
+      bytes: optimized.bytes,
+      fileName: optimized.fileName,
+      mimeType: mime,
+    );
+  }
 
+  /// CR-013: add another photo (up to CropCase.maxPhotos). One idempotency
+  /// key per chosen photo, so retrying replays instead of adding it twice.
+  Future<void> _addPhoto(CropCase c) async {
+    if (_addingPhoto) return;
+    final l10n = AppLocalizations.of(context);
+    final photo = await _pickPhoto(
+      title: l10n.f04AddPhoto,
+      subtitle: l10n.f04PhotoCount,
+      onError: (failure) => _addPhotoFailure = failure,
+    );
+    if (photo == null || !mounted) return;
     setState(() {
       _addingPhoto = true;
       _addPhotoFailure = null;
-      // One key per chosen photo: retrying this upload replays instead of
-      // adding the same photo twice.
       _addPhotoKey ??= _uuid.v4();
     });
     try {
       final updated = await ref
           .read(cropRepositoryProvider)
-          .uploadPhoto(
-            c.id,
-            PhotoSelection(
-              bytes: optimized.bytes,
-              fileName: optimized.fileName,
-              mimeType: mime,
-            ),
-            _addPhotoKey!,
-          );
+          .uploadPhoto(c.id, photo, _addPhotoKey!);
       _addPhotoKey = null;
       ref.read(farmerCasesProvider.notifier).upsertCase(updated);
       ref.invalidate(caseDetailProvider(widget.caseId));
@@ -450,10 +501,13 @@ class _CaseDetailScreenState extends ConsumerState<CaseDetailScreen> {
                   onTabChanged: (t) => setState(() => _tab = t),
                   requestingReview: _requestingReview,
                   referFailure: _referFailure,
+                  onRequestReview: () => _requestReview(c),
+                  sendingPhoto: _sendingPhoto,
+                  photoFailure: _photoFailure,
+                  onSendClearerPhoto: () => _sendClearerPhoto(c),
                   addingPhoto: _addingPhoto,
                   addPhotoFailure: _addPhotoFailure,
                   onAddPhoto: () => _addPhoto(c),
-                  onRequestReview: () => _requestReview(c),
                   onRefresh: () =>
                       ref.invalidate(caseDetailProvider(widget.caseId)),
                 ),
@@ -568,11 +622,14 @@ class _TabbedBody extends StatelessWidget {
     required this.onTabChanged,
     required this.requestingReview,
     required this.referFailure,
+    required this.onRequestReview,
+    required this.onRefresh,
+    required this.sendingPhoto,
+    required this.photoFailure,
+    required this.onSendClearerPhoto,
     required this.addingPhoto,
     required this.addPhotoFailure,
     required this.onAddPhoto,
-    required this.onRequestReview,
-    required this.onRefresh,
   });
 
   final CropCase cropCase;
@@ -580,11 +637,14 @@ class _TabbedBody extends StatelessWidget {
   final ValueChanged<_DetailTab> onTabChanged;
   final bool requestingReview;
   final AppFailure? referFailure;
+  final VoidCallback onRequestReview;
+  final VoidCallback onRefresh;
+  final bool sendingPhoto;
+  final bool photoFailure;
+  final VoidCallback onSendClearerPhoto;
   final bool addingPhoto;
   final AppFailure? addPhotoFailure;
   final VoidCallback onAddPhoto;
-  final VoidCallback onRequestReview;
-  final VoidCallback onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -624,7 +684,31 @@ class _TabbedBody extends StatelessWidget {
             woredaName: cropCase.woredaName,
           ),
           const SizedBox(height: FwSpacing.s3),
-        ] else if (cropCase.referralPending) ...[
+        ],
+        if (cropCase.needsClearerPhoto) ...[
+          if (photoFailure) ...[
+            FwMessageBanner(message: l10n.f04ClearerPhotoError),
+            const SizedBox(height: FwSpacing.s3),
+          ],
+          _InfoHighlightCard(
+            icon: Icons.photo_camera_outlined,
+            title: l10n.f04StatusPhotoRequested,
+            body: l10n.f04ClearerPhotoBody,
+          ),
+          const SizedBox(height: FwSpacing.s3),
+          FilledButton.icon(
+            key: const Key('f04-send-clearer-photo'),
+            onPressed: sendingPhoto ? null : onSendClearerPhoto,
+            icon: const Icon(Icons.photo_camera_outlined),
+            label: Text(
+              sendingPhoto
+                  ? l10n.f04SendingClearerPhoto
+                  : l10n.f04SendClearerPhoto,
+            ),
+          ),
+          const SizedBox(height: FwSpacing.s3),
+        ] else if (cropCase.workerReply == null &&
+            cropCase.referralPending) ...[
           if (cropCase.assessment?.outcome == AssessmentOutcome.failed) ...[
             _FailedBannerCard(
               title: l10n.f04AiFailedTitle,
@@ -665,7 +749,9 @@ class _TabbedBody extends StatelessWidget {
           const SizedBox(height: FwSpacing.s3),
           _PhotoGridCard(cropCase: cropCase),
         ],
-        if (cropCase.canAddPhoto) ...[
+        // CR-013 add photo. Hidden while the worker has asked for a clearer
+        // photo: that request has its own "Send clearer photo" action.
+        if (cropCase.canAddPhoto && !cropCase.needsClearerPhoto) ...[
           const SizedBox(height: FwSpacing.s3),
           if (addPhotoFailure != null) ...[
             FwMessageBanner(
@@ -883,6 +969,10 @@ class _AiFeedbackSection extends StatelessWidget {
           ),
         ),
         if (assessment.outcome == AssessmentOutcome.successful) ...[
+          const SizedBox(height: FwSpacing.s3),
+          // D5: static per-label tips, labelled preliminary and kept in
+          // the AI tab, apart from the expert reply section.
+          AiResultTips(label: assessment.label),
           const SizedBox(height: FwSpacing.s3),
           _SurfaceCard(
             child: Column(
