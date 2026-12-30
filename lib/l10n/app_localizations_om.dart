@@ -1053,6 +1053,13 @@ class AppLocalizationsOm extends AppLocalizations {
   String get f05Unread => 'Hin dubbifamne';
 
   @override
+  String get listLoadMore => 'Dabalata fe\'i';
+
+  @override
+  String get listLoadMoreError =>
+      'Dabalata fe\'uu hin dandeenye. Walqunnamtii keessan mirkaneessaatii irra deebi\'aa yaalaa.';
+
+  @override
   String get languageLabel => 'Afaan';
 
   @override

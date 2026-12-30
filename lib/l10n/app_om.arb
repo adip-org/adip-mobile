@@ -410,6 +410,8 @@
   "f05LoadError": "Beeksisaalee fe'uu hin dandeenye. Quunnamtii keessan mirkaneessaa.",
   "f05Retry": "Irra deebi'i",
   "f05Unread": "Hin dubbifamne",
+  "listLoadMore": "Dabalata fe'i",
+  "listLoadMoreError": "Dabalata fe'uu hin dandeenye. Walqunnamtii keessan mirkaneessaatii irra deebi'aa yaalaa.",
   "languageLabel": "Afaan",
   "languageEnglish": "English",
   "languageAmharic": "አማርኛ",

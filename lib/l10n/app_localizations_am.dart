@@ -1005,6 +1005,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f05Unread => 'ያልተነበበ';
 
   @override
+  String get listLoadMore => 'ተጨማሪ ጫን';
+
+  @override
+  String get listLoadMoreError => 'ተጨማሪ መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
   String get languageLabel => 'ቋንቋ';
 
   @override

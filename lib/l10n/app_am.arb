@@ -410,6 +410,8 @@
   "f05LoadError": "ማሳወቂያዎችን መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡ።",
   "f05Retry": "እንደገና ሞክር",
   "f05Unread": "ያልተነበበ",
+  "listLoadMore": "ተጨማሪ ጫን",
+  "listLoadMoreError": "ተጨማሪ መጫን አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
   "languageLabel": "ቋንቋ",
   "languageEnglish": "English",
   "languageAmharic": "አማርኛ",

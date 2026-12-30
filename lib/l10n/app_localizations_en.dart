@@ -1035,6 +1035,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f05Unread => 'Unread';
 
   @override
+  String get listLoadMore => 'Load more';
+
+  @override
+  String get listLoadMoreError =>
+      'Couldn\'t load more. Check your connection and try again.';
+
+  @override
   String get languageLabel => 'Language';
 
   @override

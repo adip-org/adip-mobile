@@ -396,6 +396,8 @@
   "f05LoadError": "Couldn't load notifications. Check your connection.",
   "f05Retry": "Retry",
   "f05Unread": "Unread",
+  "listLoadMore": "Load more",
+  "listLoadMoreError": "Couldn't load more. Check your connection and try again.",
   "languageLabel": "Language",
   "languageEnglish": "English",
   "languageAmharic": "አማርኛ",

@@ -2017,6 +2017,18 @@ abstract class AppLocalizations {
   /// **'Unread'**
   String get f05Unread;
 
+  /// No description provided for @listLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get listLoadMore;
+
+  /// No description provided for @listLoadMoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more. Check your connection and try again.'**
+  String get listLoadMoreError;
+
   /// No description provided for @languageLabel.
   ///
   /// In en, this message translates to:

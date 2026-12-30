@@ -172,8 +172,15 @@ class FakeCropRepository implements CropRepository {
   }
 
   @override
-  Future<CasePage> listCases({String? cursor, int limit = 20}) async =>
-      CasePage(items: List.unmodifiable(_cases));
+  Future<CasePage> listCases({String? cursor, int limit = 20}) async {
+    // Offset cursor, like the server's opaque one: newest first, [limit] each.
+    final start = int.tryParse(cursor ?? '') ?? 0;
+    final end = (start + limit).clamp(0, _cases.length);
+    return CasePage(
+      items: List.unmodifiable(_cases.sublist(start.clamp(0, end), end)),
+      nextCursor: end < _cases.length ? '$end' : null,
+    );
+  }
 
   @override
   Future<CropCase> getCase(String caseId) async {
