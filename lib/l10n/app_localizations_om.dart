@@ -817,6 +817,23 @@ class AppLocalizationsOm extends AppLocalizations {
       'Ogeessi aanaa keessanii akka mirkaneessu gaafadhaa.';
 
   @override
+  String get f04PhotosHeading => 'Suuraawwan';
+
+  @override
+  String get f04AddPhoto => 'Suuraa dabali';
+
+  @override
+  String get f04PhotoCount =>
+      'Suuraawwan hanga 5 dabaluu dandeessa. Suuraan jalqabaa AI dhaan ilaalama; suuraawwan dabalataa ogeessa qonnaa gargaaru.';
+
+  @override
+  String get f04AddPhotoFailed =>
+      'Suuraan sun dabalamuu hin dandeenye. Walqunnamtii kee ilaaliitii irra deebi\'ii yaali.';
+
+  @override
+  String get f04PhotoLimitReached => 'Gabaasni kun duraan suuraawwan 5 qaba.';
+
+  @override
   String get signOutStaySignedIn => 'Akka seentanitti turaa';
 
   @override
@@ -1427,6 +1444,96 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get f02SwitchCamera => 'Kaameeraa jijjiiri';
+
+  @override
+  String get a01ForgotPassword => 'Jecha iccitii dagatteettaa?';
+
+  @override
+  String get a06Title => 'Jecha iccitii kee haaromsi';
+
+  @override
+  String get a06Subtitle =>
+      'Lakkoofsi bilbilaa kun galmaa\'ee yoo jiraate koodii lakkoofsa 6 SMS\'n ergina.';
+
+  @override
+  String get a06SendCode => 'Koodii ergi';
+
+  @override
+  String get a06CodeSent =>
+      'Lakkoofsi bilbilaa kun galmaa\'ee yoo jiraate koodiin SMS\'n ergameera. Asii gaditti galchi.';
+
+  @override
+  String get a06CodeLabel => 'Koodii SMS';
+
+  @override
+  String get a06CodeHint => 'Koodii lakkoofsa 6';
+
+  @override
+  String get a06CodeRequired => 'Koodii lakkoofsa 6 galchi.';
+
+  @override
+  String get a06Submit => 'Jecha iccitii haaraa kaa\'i';
+
+  @override
+  String get a06Done =>
+      'Jechi iccitii haaromfameera. Jecha iccitii haaraa keetiin seeni.';
+
+  @override
+  String get a06InvalidCode =>
+      'Koodiin sun sirrii miti. Koodii haaraa gaafadhuu irra deebi\'ii yaali.';
+
+  @override
+  String get a06Error =>
+      'Jecha iccitii kee haaromsuun hin danda\'amne. Walqunnamtii kee mirkaneessii irra deebi\'ii yaali.';
+
+  @override
+  String get a06Resend => 'Koodii haaraa ergi';
+
+  @override
+  String get a06BackToSignIn => 'Gara seensaa deebi\'i';
+
+  @override
+  String get e03CorrectAiTitle => 'Yaada AI sirreessi';
+
+  @override
+  String get e03CorrectAiQuestion => 'Yaadni AI sirriidha?';
+
+  @override
+  String get e03VerdictCorrect => 'Sirriidha';
+
+  @override
+  String get e03VerdictPartly => 'Gartokkoon sirriidha';
+
+  @override
+  String get e03VerdictIncorrect => 'Sirrii miti';
+
+  @override
+  String get e03CorrectedLabel => 'Rakkoo sirrii';
+
+  @override
+  String get e03CorrectedLabelHint => 'Rakkoo sirrii barreessi';
+
+  @override
+  String get e03CorrectedLabelRequired => 'Rakkoo sirrii galchi.';
+
+  @override
+  String get e03CorrectionNote => 'Yaadannoo garee pirojektiitiif (filannoo)';
+
+  @override
+  String get e03CorrectionNoteHelper =>
+      'Qonnaan bulaan deebii kee arga, yaadannoo kana miti.';
+
+  @override
+  String e03CorrectionSaved(String label) {
+    return 'Rakkoon sirreeffame dhimma waliin kuufameera: $label';
+  }
+
+  @override
+  String get f04CorrectedIssue => 'Rakkoo sirreeffame';
+
+  @override
+  String get f04CorrectedByWorker =>
+      'Hojjetaan ekisteenshinii yaada AI duraa sirreesseera.';
 
   @override
   String get f04AiTipsHeading => 'Gorsa jalqabaa';

@@ -27,6 +27,7 @@ class LoginScreen extends ConsumerStatefulWidget {
   static const passwordFieldKey = Key('a01-password');
   static const submitKey = Key('a01-submit');
   static const createAccountKey = Key('a01-create-account');
+  static const forgotPasswordKey = Key('a01-forgot-password');
 
   @override
   ConsumerState<LoginScreen> createState() => _LoginScreenState();
@@ -162,7 +163,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       )
                     : Text(l10n.a01Submit),
               ),
-              const SizedBox(height: FwSpacing.s2),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  key: LoginScreen.forgotPasswordKey,
+                  onPressed: _submitting
+                      ? null
+                      : () => context.go(Routes.passwordReset),
+                  child: Text(l10n.a01ForgotPassword),
+                ),
+              ),
               Wrap(
                 alignment: WrapAlignment.center,
                 crossAxisAlignment: WrapCrossAlignment.center,

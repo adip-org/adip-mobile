@@ -131,7 +131,22 @@ enum ReplyAction {
   );
 }
 
-/// OpenAPI `Reply`: `{id, action, message, createdAt, caseId}`.
+/// E03 verdict on the preliminary AI label (CR-009).
+enum CorrectionVerdict {
+  correct('correct'),
+  partlyCorrect('partly_correct'),
+  incorrect('incorrect');
+
+  const CorrectionVerdict(this.wire);
+  final String wire;
+
+  static CorrectionVerdict? fromWire(Object? value) =>
+      CorrectionVerdict.values.where((v) => v.wire == value).firstOrNull;
+}
+
+/// OpenAPI `Reply`: `{id, action, message, createdAt, caseId}` plus the
+/// optional CR-009 correction (`correctionVerdict`, `correctedLabel`).
+/// Older snapshots without the correction fields parse as no correction.
 class WorkerReplySnapshot {
   const WorkerReplySnapshot({
     required this.id,
@@ -139,6 +154,8 @@ class WorkerReplySnapshot {
     required this.message,
     required this.createdAt,
     required this.caseId,
+    this.correctionVerdict,
+    this.correctedLabel,
   });
 
   factory WorkerReplySnapshot.fromJson(Map<String, dynamic> json) =>
@@ -148,6 +165,10 @@ class WorkerReplySnapshot {
         message: json['message'] as String,
         createdAt: DateTime.parse(json['createdAt'] as String),
         caseId: json['caseId'] as String,
+        correctionVerdict: CorrectionVerdict.fromWire(
+          json['correctionVerdict'],
+        ),
+        correctedLabel: json['correctedLabel'] as String?,
       );
 
   final String id;
@@ -155,6 +176,8 @@ class WorkerReplySnapshot {
   final String message;
   final DateTime createdAt;
   final String caseId;
+  final CorrectionVerdict? correctionVerdict;
+  final String? correctedLabel;
 }
 
 /// OpenAPI `Case`.
@@ -167,6 +190,7 @@ class CropCase {
     required this.referralPending,
     required this.createdAt,
     this.photoId,
+    this.photoIds = const [],
     this.assessment,
     this.workerReply,
     this.referredAt,
@@ -180,6 +204,12 @@ class CropCase {
     symptoms: json['symptoms'] as String,
     status: CaseStatus.fromWire(json['status']),
     photoId: json['photoId'] as String?,
+    // CR-013: older payloads without photoIds fall back to the one photo.
+    photoIds: json['photoIds'] is List
+        ? [for (final id in json['photoIds'] as List) id as String]
+        : [
+            if (json['photoId'] is String) json['photoId'] as String,
+          ],
     referralPending: json['referralPending'] as bool? ?? false,
     assessment: json['assessment'] is Map<String, dynamic>
         ? AssessmentSnapshot.fromJson(
@@ -204,6 +234,10 @@ class CropCase {
   final String symptoms;
   final CaseStatus status;
   final String? photoId;
+
+  /// CR-013: every photo on the case, oldest first (maximum 5).
+  /// [photoId] is the newest of these.
+  final List<String> photoIds;
   final bool referralPending;
   final AssessmentSnapshot? assessment;
   final WorkerReplySnapshot? workerReply;
@@ -228,9 +262,16 @@ class CropCase {
   bool get canRequestReview =>
       status == CaseStatus.assessed && !referralPending;
 
+  /// CR-013: maximum photos per case, matching the backend cap.
+  static const int maxPhotos = 5;
+
+  bool get canAddPhoto =>
+      status != CaseStatus.answered && photoIds.length < maxPhotos;
+
   CropCase copyWith({
     CaseStatus? status,
     String? photoId,
+    List<String>? photoIds,
     bool? referralPending,
     AssessmentSnapshot? assessment,
     WorkerReplySnapshot? workerReply,
@@ -241,6 +282,7 @@ class CropCase {
     symptoms: symptoms,
     status: status ?? this.status,
     photoId: photoId ?? this.photoId,
+    photoIds: photoIds ?? this.photoIds,
     referralPending: referralPending ?? this.referralPending,
     assessment: assessment ?? this.assessment,
     workerReply: workerReply ?? this.workerReply,
