@@ -2700,6 +2700,45 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When an expert answers your crop report.'**
   String get pushChannelDescription;
+
+  /// No description provided for @f04AiTipsHeading.
+  String get f04AiTipsHeading;
+
+
+  /// No description provided for @f04AiTipsNote.
+  String get f04AiTipsNote;
+
+
+  /// No description provided for @f04AiTipHealthy.
+  String get f04AiTipHealthy;
+
+
+  /// No description provided for @f04AiTipBlight.
+  String get f04AiTipBlight;
+
+
+  /// No description provided for @f04AiTipRust.
+  String get f04AiTipRust;
+
+
+  /// No description provided for @f04AiTipWilt.
+  String get f04AiTipWilt;
+
+
+  /// No description provided for @f04AiTipLeafSpot.
+  String get f04AiTipLeafSpot;
+
+
+  /// No description provided for @f04AiTipPest.
+  String get f04AiTipPest;
+
+
+  /// No description provided for @f04AiTipNutrient.
+  String get f04AiTipNutrient;
+
+
+  /// No description provided for @f04AiTipGeneric.
+  String get f04AiTipGeneric;
 }
 
 class _AppLocalizationsDelegate

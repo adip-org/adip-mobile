@@ -1415,4 +1415,43 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get pushChannelDescription =>
       'Yeroo ogeessi gabaasa midhaan keessanii deebisu.';
+
+  @override
+  String get f04AiTipsHeading => 'Gorsa jalqabaa';
+
+
+  @override
+  String get f04AiTipsNote => 'Gorsa waliigalaa bu\'aa jalqabaa kanaaf. Gorsa ogeessaa miti.';
+
+
+  @override
+  String get f04AiTipHealthy => 'Rakkoon ifa ta\'e hin mul\'anne. Midhaan ilaaluu itti fufaa, mallattoon yoo mul\'ate deebisaa gabaasaa.';
+
+
+  @override
+  String get f04AiTipBlight => 'Baala baay\'ee miidhame lafa irraa balleessaa, biqiltuu dhukkubsataa irraa gara fayyaatti deemuu dhiisaa, erga tuqtanii booda harkaafi meeshaa dhiqadhaa.';
+
+
+  @override
+  String get f04AiTipRust => 'Tuqaa dabalataaf jala baalaa ilaalaa, yeroo bishaan obaaftan baala jiisuu dhiisaa, qilleensaaf biqiltoota gidduu iddoo dhiisaa.';
+
+
+  @override
+  String get f04AiTipWilt => 'Biyyoon baay\'ee gogaa ykn baay\'ee jiidhaa ta\'uu isaa ilaalaa, biqiltuu coollagu mallatteessaa, ogeessi hanga mirkaneessutti bishaan dabalataa hin dabaliinaa.';
+
+
+  @override
+  String get f04AiTipLeafSpot => 'Baala miidhamee kufe funaanaa, baala irratti bishaan obaasu dhiisaa, tuqaan gara baala haaraatti babal\'achaa jiraachuu isaa ilaalaa.';
+
+
+  @override
+  String get f04AiTipPest => 'Jala baalaa ilbiisa ykn hanqaaquu ilaalaa, biqiltoonni meeqa miidhaman galmeessaa. Ogeessi hanga mirkaneessutti facaasuu dhiisaa.';
+
+
+  @override
+  String get f04AiTipNutrient => 'Haala keelloo ta\'uu fi rooba ykn xaa\'oo dhiyeenya fayyadamtan galmeessaa. Ogeessi hanga mirkaneessutti xaa\'oo hin dabaliinaa.';
+
+
+  @override
+  String get f04AiTipGeneric => 'Biqiltuu miidhame mallatteessaa, biqiltuu dhihoo mallattoo walfakkaatuuf ilaalaa, yoo babal\'ate suuraa haaraa kaafadhaa.';
 }
