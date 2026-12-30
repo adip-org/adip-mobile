@@ -764,13 +764,15 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f04SaveDescription => 'አስቀምጥ';
 
   @override
-  String get f04EditDeleteLocked => 'የግብርና ባለሙያ ሪፖርቱን ከፍቷል፣ ስለዚህ መቀየር ወይም መሰረዝ አይቻልም።';
+  String get f04EditDeleteLocked =>
+      'የግብርና ባለሙያ ሪፖርቱን ከፍቷል፣ ስለዚህ መቀየር ወይም መሰረዝ አይቻልም።';
 
   @override
   String get f04EditDeleteFailed => 'አልተሳካም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።';
 
   @override
-  String get f04EditDeleteHint => 'የግብርና ባለሙያ እስኪከፍተው ድረስ ሪፖርቱን ማርትዕ ወይም መሰረዝ ይችላሉ።';
+  String get f04EditDeleteHint =>
+      'የግብርና ባለሙያ እስኪከፍተው ድረስ ሪፖርቱን ማርትዕ ወይም መሰረዝ ይችላሉ።';
 
   @override
   String get signOutStaySignedIn => 'እንደገቡ ይቆዩ';

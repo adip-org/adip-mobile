@@ -41,6 +41,13 @@ class _EmptyCropRepository implements CropRepository {
       throw UnimplementedError();
 
   @override
+  Future<CropCase> updateSymptoms(String caseId, String symptoms) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> deleteCase(String caseId) => throw UnimplementedError();
+
+  @override
   Future<CropCase> uploadPhoto(
     String caseId,
     PhotoSelection photo,

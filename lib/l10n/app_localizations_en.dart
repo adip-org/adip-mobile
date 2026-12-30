@@ -782,7 +782,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f04DeleteTitle => 'Delete this report?';
 
   @override
-  String get f04DeleteBody => 'The report and its photo will be removed. This cannot be undone.';
+  String get f04DeleteBody =>
+      'The report and its photo will be removed. This cannot be undone.';
 
   @override
   String get f04DeleteConfirm => 'Delete';
@@ -791,13 +792,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f04SaveDescription => 'Save';
 
   @override
-  String get f04EditDeleteLocked => 'An extension worker has already opened this report, so it can no longer be changed or deleted.';
+  String get f04EditDeleteLocked =>
+      'An extension worker has already opened this report, so it can no longer be changed or deleted.';
 
   @override
-  String get f04EditDeleteFailed => 'That did not work. Check your connection and try again.';
+  String get f04EditDeleteFailed =>
+      'That did not work. Check your connection and try again.';
 
   @override
-  String get f04EditDeleteHint => 'You can edit or delete this report until an extension worker opens it.';
+  String get f04EditDeleteHint =>
+      'You can edit or delete this report until an extension worker opens it.';
 
   @override
   String get signOutStaySignedIn => 'Stay signed in';

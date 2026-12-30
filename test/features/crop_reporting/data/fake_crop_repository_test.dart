@@ -66,11 +66,7 @@ void main() {
     await expectLater(
       repo.getCase(created.id),
       throwsA(
-        isA<AppFailure>().having(
-          (e) => e.kind,
-          'kind',
-          FailureKind.notFound,
-        ),
+        isA<AppFailure>().having((e) => e.kind, 'kind', FailureKind.notFound),
       ),
     );
     final page = await repo.listCases();
@@ -86,21 +82,13 @@ void main() {
     await expectLater(
       repo.updateSymptoms(answered.id, 'Changed'),
       throwsA(
-        isA<AppFailure>().having(
-          (e) => e.kind,
-          'kind',
-          FailureKind.conflict,
-        ),
+        isA<AppFailure>().having((e) => e.kind, 'kind', FailureKind.conflict),
       ),
     );
     await expectLater(
       repo.deleteCase(answered.id),
       throwsA(
-        isA<AppFailure>().having(
-          (e) => e.kind,
-          'kind',
-          FailureKind.conflict,
-        ),
+        isA<AppFailure>().having((e) => e.kind, 'kind', FailureKind.conflict),
       ),
     );
   });

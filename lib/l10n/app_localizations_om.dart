@@ -795,7 +795,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get f04DeleteTitle => 'Gabaasa kana haquu barbaaddaa?';
 
   @override
-  String get f04DeleteBody => 'Gabaasnii fi suuraan isaa ni haqamu. Kun deebi\'uu hin danda\'u.';
+  String get f04DeleteBody =>
+      'Gabaasnii fi suuraan isaa ni haqamu. Kun deebi\'uu hin danda\'u.';
 
   @override
   String get f04DeleteConfirm => 'Haqi';
@@ -804,13 +805,16 @@ class AppLocalizationsOm extends AppLocalizations {
   String get f04SaveDescription => 'Olkaa\'i';
 
   @override
-  String get f04EditDeleteLocked => 'Ogeessi qonnaa gabaasa kana duraan baneera, kanaaf jijjiiramuu yookaan haqamuu hin danda\'u.';
+  String get f04EditDeleteLocked =>
+      'Ogeessi qonnaa gabaasa kana duraan baneera, kanaaf jijjiiramuu yookaan haqamuu hin danda\'u.';
 
   @override
-  String get f04EditDeleteFailed => 'Kun hin milkoofne. Walqunnamtii kee ilaaliitii irra deebi\'ii yaali.';
+  String get f04EditDeleteFailed =>
+      'Kun hin milkoofne. Walqunnamtii kee ilaaliitii irra deebi\'ii yaali.';
 
   @override
-  String get f04EditDeleteHint => 'Hanga ogeessi qonnaa banutti gabaasa kana gulaaluu yookaan haquu dandeessa.';
+  String get f04EditDeleteHint =>
+      'Hanga ogeessi qonnaa banutti gabaasa kana gulaaluu yookaan haquu dandeessa.';
 
   @override
   String get signOutStaySignedIn => 'Akka seentanitti turaa';

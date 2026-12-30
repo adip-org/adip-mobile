@@ -80,6 +80,13 @@ class _TestCropRepository implements CropRepository {
       cases.first;
 
   @override
+  Future<CropCase> updateSymptoms(String caseId, String symptoms) =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> deleteCase(String caseId) => throw UnimplementedError();
+
+  @override
   Future<CropCase> uploadPhoto(
     String caseId,
     PhotoSelection photo,
