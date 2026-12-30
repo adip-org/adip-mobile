@@ -2041,6 +2041,18 @@ abstract class AppLocalizations {
   /// **'Unread'**
   String get f05Unread;
 
+  /// No description provided for @listLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get listLoadMore;
+
+  /// No description provided for @listLoadMoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load more. Check your connection and try again.'**
+  String get listLoadMoreError;
+
   /// No description provided for @languageLabel.
   ///
   /// In en, this message translates to:
@@ -2634,6 +2646,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get f09Save;
+
+  /// No description provided for @pushReplyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert replied'**
+  String get pushReplyTitle;
+
+  /// No description provided for @pushReplyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your crop report has a reply.'**
+  String get pushReplyBody;
+
+  /// No description provided for @pushChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert replies'**
+  String get pushChannelName;
+
+  /// No description provided for @pushChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'When an expert answers your crop report.'**
+  String get pushChannelDescription;
 }
 
 class _AppLocalizationsDelegate

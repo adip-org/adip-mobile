@@ -9,6 +9,7 @@ import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/widgets/fw_case_card.dart';
 import '../../../../core/widgets/fw_centered_empty_state.dart';
 import '../../../../core/widgets/fw_farmer_bottom_nav.dart';
+import '../../../../core/widgets/fw_load_more.dart';
 import '../../../../core/widgets/fw_logo_mark.dart';
 import '../../../../core/widgets/fw_search_field.dart';
 import '../../../../core/widgets/fw_state_card.dart';
@@ -129,9 +130,10 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
             }
 
             // Client-side search by crop name over the loaded cases only,
-            // combined with the status chip. When load more lands (PR #12),
-            // keep its button visible below a no-matches card while more
-            // pages exist: a match may sit on a page not loaded yet.
+            // combined with the status chip. While more pages exist the
+            // empty card stays hidden and Load more shows instead: a match
+            // may sit on a page not loaded yet.
+            final hasMore = ref.read(farmerCasesProvider.notifier).hasMore;
             final filtered = cases.where((c) {
               final inFilter = switch (_filter) {
                 _CaseFilter.all => true,
@@ -181,7 +183,7 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
                   ],
                 ),
                 const SizedBox(height: FwSpacing.s3),
-                if (filtered.isEmpty)
+                if (filtered.isEmpty && !hasMore)
                   FwStateCard(
                     title: _searchQuery.trim().isEmpty
                         ? l10n.f03EmptyFiltered
@@ -196,6 +198,12 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
                     if (i < filtered.length - 1)
                       const SizedBox(height: FwSpacing.s2),
                   ],
+                if (hasMore)
+                  FwLoadMore(
+                    onLoadMore: ref.read(farmerCasesProvider.notifier).loadMore,
+                    label: l10n.listLoadMore,
+                    errorLabel: l10n.listLoadMoreError,
+                  ),
               ],
             );
           },

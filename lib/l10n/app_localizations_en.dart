@@ -1048,6 +1048,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get f05Unread => 'Unread';
 
   @override
+  String get listLoadMore => 'Load more';
+
+  @override
+  String get listLoadMoreError =>
+      'Couldn\'t load more. Check your connection and try again.';
+
+  @override
   String get languageLabel => 'Language';
 
   @override
@@ -1356,4 +1363,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get f09Save => 'Save';
+
+  @override
+  String get pushReplyTitle => 'Expert replied';
+
+  @override
+  String get pushReplyBody => 'Your crop report has a reply.';
+
+  @override
+  String get pushChannelName => 'Expert replies';
+
+  @override
+  String get pushChannelDescription =>
+      'When an expert answers your crop report.';
 }

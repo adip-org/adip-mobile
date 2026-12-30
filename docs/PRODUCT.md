@@ -42,7 +42,7 @@ FarmWise is the user-facing crop health product within ADIP, the Group 2 project
 
 - **Components:** authentication, crop reporting, AI assessment, expert review, in-app notification, report management.
 - **Access rules:** farmers see only their own cases and notifications; workers see only cases within their assigned woreda(s), as authorized by the backend. Client routing is not an authorization boundary.
-- **Out of scope:** payments, marketplace, outbreak telemetry, multilingual crop guidance, weather, lessons, offline sync, push, SMS and email notifications, OTP sign-in.
+- **Out of scope:** payments, marketplace, outbreak telemetry, multilingual crop guidance, weather, lessons, offline sync, SMS and email notifications, OTP sign-in. (OS push for expert replies was brought into scope by CR-004, and a server-side SMS fallback for replies by CR-005.)
 - **Accounts and data:** accounts are seeded (phone and password). Use synthetic accounts and synthetic, public/licensed or properly anonymised data. No self-registration.
 - **Language:** English at first release; Amharic follows later, so every screen must leave room for it.
 - **Devices:** Android-first, with a proposed minimum API 24 subject to SDK and dependency verification. Test small phones (~360 dp), typical phones and wider layouts (~600 dp); iOS is not a required or verified release target.

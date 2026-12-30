@@ -13,7 +13,7 @@ All public routes have `/v1` in the configured base URL; do not duplicate it. Au
 | Crop | GET /admin-areas; GET /crops; PUT /cases/{caseId}; POST /cases/{caseId}/photos; GET /cases; GET /cases/{caseId}; POST /cases/{caseId}/refer | Henok |
 | Crop | Authorized photo retrieval route (exact path to confirm) | Henok |
 | Review | GET /worker/referrals; GET /worker/referrals/{referralId}; POST /worker/referrals/{referralId}/reply | Eyobed |
-| Notification | GET /notifications; POST /notifications/{notificationId}/read | Dureti |
+| Notification | GET /notifications; POST /notifications/{notificationId}/read; PUT /notifications/device-tokens; DELETE /notifications/device-tokens/{token} (CR-004) | Dureti |
 | Report | GET /worker/reports/cases; GET /worker/reports/summary; GET /worker/reports/export | Robel + Eyobed |
 
 ## 2. Shared proposed client interface
@@ -27,7 +27,7 @@ Agree DTO names/fields and provider signatures during the shared foundation PR. 
 | CropRepository | lookup areas/crops, saveCase(caseId,input), uploadPhoto(caseId,file,key), listCases(), caseDetail(id), refer(id,key) |
 | Assessment presentation | accepts case assessment snapshot; no network repository to AI |
 | ReviewRepository | listReferrals(filters), detail(referralId), reply(referralId,input,key) |
-| NotificationRepository | listNotifications(), markRead(id) |
+| NotificationRepository | listNotifications(), markRead(id), registerDeviceToken(token, platform), unregisterDeviceToken(token) |
 | ReportRepository | listCases(filters), summary(filters), exportXlsx(filters) returns bytes |
 
 A single session provider publishes initializing/signed-out/authenticated state with user ID and role, or safe error. Avoid logging credentials or tokens. Shared AppFailure categories: validation, unauthorized, forbidden, notFound, conflict, tooLarge, unsupportedMedia, rateLimited, unavailable, unknown. Keep server request ID when available. API owners must agree exact DTO field casing, pagination, photo field name, success status and response envelope; fixtures below are illustrative only.

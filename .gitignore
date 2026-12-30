@@ -49,3 +49,7 @@ app.*.map.json
 
 # Android Gradle build output
 /android/build/
+
+# Firebase client config (CR-004): keep local
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist

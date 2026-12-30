@@ -9,6 +9,7 @@ import '../../../../app/theme/fw_spacing.dart';
 import '../../../../core/widgets/fw_expert_bottom_nav.dart';
 import '../../../../core/widgets/fw_search_field.dart';
 import '../../../../core/widgets/fw_state_card.dart';
+import '../../../../core/widgets/fw_load_more.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../providers/referral_queue_provider.dart';
 import '../widgets/referral_card.dart';
@@ -97,8 +98,7 @@ class _ReferralQueueScreenState extends ConsumerState<ReferralQueueScreen> {
                     controller: _searchController,
                     hint: l10n.listSearchHint,
                     clearLabel: l10n.listSearchClear,
-                    onChanged: (value) =>
-                        setState(() => _searchQuery = value),
+                    onChanged: (value) => setState(() => _searchQuery = value),
                   ),
                 ],
               ),
@@ -129,7 +129,10 @@ class _ReferralQueueScreenState extends ConsumerState<ReferralQueueScreen> {
                           matchesCropNameSearch(item.cropName, _searchQuery);
                     }).toList();
 
-                    if (items.isEmpty && _searchQuery.trim().isNotEmpty) {
+                    final hasMore = page.nextCursor?.isNotEmpty ?? false;
+                    if (items.isEmpty &&
+                        !hasMore &&
+                        _searchQuery.trim().isNotEmpty) {
                       return ListView(
                         physics: const AlwaysScrollableScrollPhysics(),
                         padding: const EdgeInsets.all(FwSpacing.page),
@@ -143,7 +146,7 @@ class _ReferralQueueScreenState extends ConsumerState<ReferralQueueScreen> {
                       );
                     }
 
-                    if (items.isEmpty) {
+                    if (items.isEmpty && !hasMore) {
                       return _EmptyQueueView(
                         isPendingTab: _tab == _QueueFilterTab.pending,
                         onRefresh: () =>
@@ -159,15 +162,23 @@ class _ReferralQueueScreenState extends ConsumerState<ReferralQueueScreen> {
                         FwSpacing.page,
                         FwSpacing.s6,
                       ),
-                      itemCount: items.length,
+                      itemCount: items.length + (hasMore ? 1 : 0),
                       separatorBuilder: (_, _) =>
                           const SizedBox(height: FwSpacing.s3),
-                      itemBuilder: (context, index) => ReferralCard(
-                        item: items[index],
-                        onTap: () => context.push(
-                          Routes.expertReferralPath(items[index].id),
-                        ),
-                      ),
+                      itemBuilder: (context, index) => index == items.length
+                          ? FwLoadMore(
+                              onLoadMore: ref
+                                  .read(referralQueueProvider.notifier)
+                                  .loadMore,
+                              label: l10n.listLoadMore,
+                              errorLabel: l10n.listLoadMoreError,
+                            )
+                          : ReferralCard(
+                              item: items[index],
+                              onTap: () => context.push(
+                                Routes.expertReferralPath(items[index].id),
+                              ),
+                            ),
                     );
                   },
                 ),

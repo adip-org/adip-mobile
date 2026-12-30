@@ -11,6 +11,10 @@ class AppConfig {
     required this.reviewBaseUrl,
     required this.notificationBaseUrl,
     required this.reportBaseUrl,
+    this.firebaseApiKey = '',
+    this.firebaseAppId = '',
+    this.firebaseProjectId = '',
+    this.firebaseSenderId = '',
   });
 
   factory AppConfig.fromEnvironment() {
@@ -40,6 +44,10 @@ class AppConfig {
         'REPORT_BASE_URL',
         defaultValue: '$host:3006/v1',
       ),
+      firebaseApiKey: String.fromEnvironment('FIREBASE_API_KEY'),
+      firebaseAppId: String.fromEnvironment('FIREBASE_APP_ID'),
+      firebaseProjectId: String.fromEnvironment('FIREBASE_PROJECT_ID'),
+      firebaseSenderId: String.fromEnvironment('FIREBASE_MESSAGING_SENDER_ID'),
     ).._assertSafeForRelease();
   }
 
@@ -50,6 +58,21 @@ class AppConfig {
   final String reviewBaseUrl;
   final String notificationBaseUrl;
   final String reportBaseUrl;
+
+  /// Firebase client settings for OS push (CR-004). These are app
+  /// identifiers, not secrets, but stay in the git-ignored config/dev.json.
+  /// Leave them empty to run without push.
+  final String firebaseApiKey;
+  final String firebaseAppId;
+  final String firebaseProjectId;
+  final String firebaseSenderId;
+
+  /// True when all Firebase values are set (push can start).
+  bool get pushConfigured =>
+      firebaseApiKey.isNotEmpty &&
+      firebaseAppId.isNotEmpty &&
+      firebaseProjectId.isNotEmpty &&
+      firebaseSenderId.isNotEmpty;
 
   List<String> get serviceUrls => [
     authBaseUrl,
