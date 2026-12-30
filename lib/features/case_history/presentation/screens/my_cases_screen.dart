@@ -11,6 +11,7 @@ import '../../../../core/widgets/fw_centered_empty_state.dart';
 import '../../../../core/widgets/fw_farmer_bottom_nav.dart';
 import '../../../../core/widgets/fw_load_more.dart';
 import '../../../../core/widgets/fw_logo_mark.dart';
+import '../../../../core/widgets/fw_search_field.dart';
 import '../../../../core/widgets/fw_state_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../crop_reporting/data/models/crop_models.dart';
@@ -31,6 +32,14 @@ class MyCasesScreen extends ConsumerStatefulWidget {
 
 class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
   _CaseFilter _filter = _CaseFilter.all;
+  final _searchController = TextEditingController();
+  String _searchQuery = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -120,13 +129,20 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
               );
             }
 
+            // Client-side search by crop name over the loaded cases only,
+            // combined with the status chip. While more pages exist the
+            // empty card stays hidden and Load more shows instead: a match
+            // may sit on a page not loaded yet.
             final hasMore = ref.read(farmerCasesProvider.notifier).hasMore;
-            final filtered = switch (_filter) {
-              _CaseFilter.all => cases,
-              _CaseFilter.waiting => cases.where((c) => c.isWaiting).toList(),
-              _CaseFilter.answered =>
-                cases.where((c) => c.status == CaseStatus.answered).toList(),
-            };
+            final filtered = cases.where((c) {
+              final inFilter = switch (_filter) {
+                _CaseFilter.all => true,
+                _CaseFilter.waiting => c.isWaiting,
+                _CaseFilter.answered => c.status == CaseStatus.answered,
+              };
+              return inFilter &&
+                  matchesCropNameSearch(c.cropName, _searchQuery);
+            }).toList();
 
             return ListView(
               padding: const EdgeInsets.fromLTRB(
@@ -136,6 +152,13 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
                 104,
               ),
               children: [
+                FwSearchField(
+                  controller: _searchController,
+                  hint: l10n.listSearchHint,
+                  clearLabel: l10n.listSearchClear,
+                  onChanged: (value) => setState(() => _searchQuery = value),
+                ),
+                const SizedBox(height: FwSpacing.s3),
                 Wrap(
                   spacing: FwSpacing.s2,
                   runSpacing: FwSpacing.s2,
@@ -162,8 +185,12 @@ class _MyCasesScreenState extends ConsumerState<MyCasesScreen> {
                 const SizedBox(height: FwSpacing.s3),
                 if (filtered.isEmpty && !hasMore)
                   FwStateCard(
-                    title: l10n.f03EmptyFiltered,
-                    body: l10n.f01EmptyBody,
+                    title: _searchQuery.trim().isEmpty
+                        ? l10n.f03EmptyFiltered
+                        : l10n.listSearchNoMatches,
+                    body: _searchQuery.trim().isEmpty
+                        ? l10n.f01EmptyBody
+                        : l10n.listSearchNoMatchesBody,
                   )
                 else
                   for (var i = 0; i < filtered.length; i++) ...[

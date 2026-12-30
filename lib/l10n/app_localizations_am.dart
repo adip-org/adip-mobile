@@ -506,6 +506,19 @@ class AppLocalizationsAm extends AppLocalizations {
   String get f03StatusLabel => 'ሁኔታ';
 
   @override
+  String get listSearchHint => 'በሰብል ስም ፈልግ';
+
+  @override
+  String get listSearchClear => 'ፍለጋውን አጽዳ';
+
+  @override
+  String get listSearchNoMatches => 'ለፍለጋዎ የሚዛመድ የለም።';
+
+  @override
+  String get listSearchNoMatchesBody =>
+      'ሌላ የሰብል ስም ይሞክሩ። ፍለጋው የሚመለከተው አስቀድሞ የተጫኑ ጉዳዮችን ብቻ ነው።';
+
+  @override
   String get f02Title => 'አዲስ የሰብል ሪፖርት';
 
   @override
