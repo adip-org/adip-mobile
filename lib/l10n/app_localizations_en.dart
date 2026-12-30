@@ -1364,13 +1364,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get a06Title => 'Reset your password';
 
   @override
-  String get a06Subtitle => 'We will send a 6-digit code by SMS if this phone number is registered.';
+  String get a06Subtitle =>
+      'We will send a 6-digit code by SMS if this phone number is registered.';
 
   @override
   String get a06SendCode => 'Send code';
 
   @override
-  String get a06CodeSent => 'If this phone number is registered, a code has been sent by SMS. Enter it below.';
+  String get a06CodeSent =>
+      'If this phone number is registered, a code has been sent by SMS. Enter it below.';
 
   @override
   String get a06CodeLabel => 'SMS code';
@@ -1388,15 +1390,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get a06Done => 'Password updated. Sign in with your new password.';
 
   @override
-  String get a06InvalidCode => 'That code is not valid. Request a new code and try again.';
+  String get a06InvalidCode =>
+      'That code is not valid. Request a new code and try again.';
 
   @override
-  String get a06Error => 'Couldn\'t reset your password. Check your connection and try again.';
+  String get a06Error =>
+      'Couldn\'t reset your password. Check your connection and try again.';
 
   @override
   String get a06Resend => 'Send a new code';
 
   @override
   String get a06BackToSignIn => 'Back to sign in';
-
 }

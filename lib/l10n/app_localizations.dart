@@ -2704,7 +2704,7 @@ abstract class AppLocalizations {
   /// No description provided for @a06Error.
   ///
   /// In en, this message translates to:
-  /// **'Couldn't reset your password. Check your connection and try again.'**
+  /// **'Couldn\'t reset your password. Check your connection and try again.'**
   String get a06Error;
 
   /// No description provided for @a06Resend.
@@ -2718,7 +2718,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to sign in'**
   String get a06BackToSignIn;
-
 }
 
 class _AppLocalizationsDelegate

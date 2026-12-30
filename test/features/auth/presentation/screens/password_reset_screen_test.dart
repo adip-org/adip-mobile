@@ -22,6 +22,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // The link sits below the fold of the 800x600 test screen.
+    await tester.ensureVisible(find.byKey(LoginScreen.forgotPasswordKey));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(LoginScreen.forgotPasswordKey));
     await tester.pumpAndSettle();
   }

@@ -1355,12 +1355,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get a06InvalidCode => 'ኮዱ ትክክል አይደለም። አዲስ ኮድ ጠይቀው እንደገና ይሞክሩ።';
 
   @override
-  String get a06Error => 'የይለፍ ቃልዎን እንደገና ማዘጋጀት አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።';
+  String get a06Error =>
+      'የይለፍ ቃልዎን እንደገና ማዘጋጀት አልተቻለም። ግንኙነትዎን አረጋግጠው እንደገና ይሞክሩ።';
 
   @override
   String get a06Resend => 'አዲስ ኮድ ላክ';
 
   @override
   String get a06BackToSignIn => 'ወደ መግቢያ ተመለስ';
-
 }
