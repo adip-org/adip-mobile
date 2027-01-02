@@ -104,15 +104,18 @@ adip_mobile/
 
 ## 4. Service Endpoints & Configuration
 
-Five per-service `--dart-define` URLs (all ending in `/v1`):
+Five `--dart-define` URLs (all ending in `/v1`). Locally they all point at the
+backend nginx gateway on port `8080` (backend CR-016), which routes by path to
+auth (3001), crop-reporting (3002), expert-review (3004), notifications (3005)
+and report-management (3006). Phone on USB: `adb reverse tcp:8080 tcp:8080`.
 
-| Dart Define | Default Port | Android Emulator | Local Web / Desktop |
+| Dart Define | Service | Android Emulator | Local Web / Desktop / USB phone |
 | --- | ---: | --- | --- |
-| `AUTH_BASE_URL` | `3001` | `http://10.0.2.2:3001/v1` | `http://127.0.0.1:3001/v1` |
-| `CROP_BASE_URL` | `3002` | `http://10.0.2.2:3002/v1` | `http://127.0.0.1:3002/v1` |
-| `REVIEW_BASE_URL` | `3004` | `http://10.0.2.2:3004/v1` | `http://127.0.0.1:3004/v1` |
-| `NOTIFICATION_BASE_URL` | `3005` | `http://10.0.2.2:3005/v1` | `http://127.0.0.1:3005/v1` |
-| `REPORT_BASE_URL` | `3006` | `http://10.0.2.2:3006/v1` | `http://127.0.0.1:3006/v1` |
+| `AUTH_BASE_URL` | `3001` | `http://10.0.2.2:8080/v1` | `http://127.0.0.1:8080/v1` |
+| `CROP_BASE_URL` | `3002` | `http://10.0.2.2:8080/v1` | `http://127.0.0.1:8080/v1` |
+| `REVIEW_BASE_URL` | `3004` | `http://10.0.2.2:8080/v1` | `http://127.0.0.1:8080/v1` |
+| `NOTIFICATION_BASE_URL` | `3005` | `http://10.0.2.2:8080/v1` | `http://127.0.0.1:8080/v1` |
+| `REPORT_BASE_URL` | `3006` | `http://10.0.2.2:8080/v1` | `http://127.0.0.1:8080/v1` |
 | `USE_MOCKS` | — | `true` or `false` | `true` or `false` |
 
 Store local real-backend values in `config/dev.json` (gitignored) and launch with `--dart-define-from-file=config/dev.json`.

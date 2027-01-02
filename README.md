@@ -89,11 +89,11 @@ flutter run --dart-define-from-file=config/dev.json
 # Option 3: Web (Chrome / local web server)
 flutter run -d chrome --web-port=8095 \
   --dart-define=USE_MOCKS=false \
-  --dart-define=AUTH_BASE_URL=http://127.0.0.1:3001/v1 \
-  --dart-define=CROP_BASE_URL=http://127.0.0.1:3002/v1 \
-  --dart-define=REVIEW_BASE_URL=http://127.0.0.1:3004/v1 \
-  --dart-define=NOTIFICATION_BASE_URL=http://127.0.0.1:3005/v1 \
-  --dart-define=REPORT_BASE_URL=http://127.0.0.1:3006/v1
+  --dart-define=AUTH_BASE_URL=http://127.0.0.1:8080/v1 \
+  --dart-define=CROP_BASE_URL=http://127.0.0.1:8080/v1 \
+  --dart-define=REVIEW_BASE_URL=http://127.0.0.1:8080/v1 \
+  --dart-define=NOTIFICATION_BASE_URL=http://127.0.0.1:8080/v1 \
+  --dart-define=REPORT_BASE_URL=http://127.0.0.1:8080/v1
 ```
 
 ---
@@ -113,11 +113,11 @@ cp config/dev.example.json config/dev.json   # PowerShell: Copy-Item config/dev.
 {
   "APP_ENV": "dev",
   "USE_MOCKS": "true",
-  "AUTH_BASE_URL": "http://10.0.2.2:3001/v1",
-  "CROP_BASE_URL": "http://10.0.2.2:3002/v1",
-  "REVIEW_BASE_URL": "http://10.0.2.2:3004/v1",
-  "NOTIFICATION_BASE_URL": "http://10.0.2.2:3005/v1",
-  "REPORT_BASE_URL": "http://10.0.2.2:3006/v1",
+  "AUTH_BASE_URL": "http://10.0.2.2:8080/v1",
+  "CROP_BASE_URL": "http://10.0.2.2:8080/v1",
+  "REVIEW_BASE_URL": "http://10.0.2.2:8080/v1",
+  "NOTIFICATION_BASE_URL": "http://10.0.2.2:8080/v1",
+  "REPORT_BASE_URL": "http://10.0.2.2:8080/v1",
   "FIREBASE_API_KEY": "",
   "FIREBASE_APP_ID": "",
   "FIREBASE_PROJECT_ID": "",
@@ -125,13 +125,15 @@ cp config/dev.example.json config/dev.json   # PowerShell: Copy-Item config/dev.
 }
 ```
 
-- The app calls five backend services (auth 3001, crop-reporting 3002,
-  expert-review 3004, notifications 3005, report-management 3006);
-  ai-assessment (3003) is internal to the backend and is never called by
-  the app. Each base URL already ends in `/v1`; do not add it again.
+- The app reaches the five backend services through **one** address, the
+  backend's nginx gateway on port **8080** (backend CR-016), which routes
+  by path. All five base URLs point at it; the five keys stay so a
+  deployment can still split services. ai-assessment is never routed and
+  never called by the app. Each base URL already ends in `/v1`; do not add
+  it again.
 - For a phone on USB, use `127.0.0.1` as the host after
-  `adb reverse tcp:3001 tcp:3001` (repeat for 3002, 3004, 3005, 3006).
-  For a phone on Wi-Fi, use the PC's LAN IP.
+  `adb reverse tcp:8080 tcp:8080` (one port). For a phone on Wi-Fi, use the
+  PC's LAN IP and start the backend with `GATEWAY_BIND=0.0.0.0`.
 - Against the real backend, set `"USE_MOCKS": "false"` in `config/dev.json`
   and start the backend first (see the
   [backend README](https://github.com/adip-org/adip-backend)).
