@@ -4,7 +4,7 @@
 
 ## 1. API surface
 
-All public routes have `/v1` in the configured base URL; do not duplicate it. Auth 3001, crop 3002, review 3004, notification 3005, report 3006. AI 3003 is internal only. Flutter never accesses PostgreSQL, internal endpoints or AI keys. Use shared Dio factory and authenticated service adapters.
+All public routes have `/v1` in the configured base URL; do not duplicate it. Locally all five base URLs point at the backend nginx gateway (port 8080, backend CR-016), which routes by path to auth 3001, crop 3002, review 3004, notification 3005 and report 3006. AI 3003 is internal only and is never routed by the gateway. Flutter never accesses PostgreSQL, internal endpoints or AI keys. Use shared Dio factory and authenticated service adapters.
 
 | Service | Method and path relative to base | Owner |
 |---|---|---|

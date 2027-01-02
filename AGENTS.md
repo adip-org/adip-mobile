@@ -123,10 +123,12 @@ Feature folder names: `auth`, `farmer_dashboard`, `crop_reporting`, `case_histor
 
 ---
 
-## 5. Connecting to the backend (five service URLs)
+## 5. Connecting to the backend (one gateway, five service URLs)
 
-The app calls five backend services, each on its own port. Never call `ai-assessment` (3003).
-Each base URL already ends in `/v1`; do not add it again.
+The app calls five backend services through **one** address: the backend's nginx gateway on
+port **8080** (backend CR-016), which routes by path. All five base URLs point at the gateway;
+the five keys stay so a deployment can still split services. Never call `ai-assessment` (3003);
+the gateway does not route it. Each base URL already ends in `/v1`; do not add it again.
 
 `config/dev.json` (copy from `config/dev.example.json`; it is git-ignored):
 
@@ -134,15 +136,15 @@ Each base URL already ends in `/v1`; do not add it again.
 {
   "APP_ENV": "dev",
   "USE_MOCKS": "true",
-  "AUTH_BASE_URL": "http://10.0.2.2:3001/v1",
-  "CROP_BASE_URL": "http://10.0.2.2:3002/v1",
-  "REVIEW_BASE_URL": "http://10.0.2.2:3004/v1",
-  "NOTIFICATION_BASE_URL": "http://10.0.2.2:3005/v1",
-  "REPORT_BASE_URL": "http://10.0.2.2:3006/v1"
+  "AUTH_BASE_URL": "http://10.0.2.2:8080/v1",
+  "CROP_BASE_URL": "http://10.0.2.2:8080/v1",
+  "REVIEW_BASE_URL": "http://10.0.2.2:8080/v1",
+  "NOTIFICATION_BASE_URL": "http://10.0.2.2:8080/v1",
+  "REPORT_BASE_URL": "http://10.0.2.2:8080/v1"
 }
 ```
 
-| Service | Key | Port | Paths (after `/v1`) |
+| Service (behind the gateway) | Key | Service port | Paths (after `/v1`) |
 |---|---|---|---|
 | auth | `AUTH_BASE_URL` | 3001 | `/auth/*`, `/me` |
 | crop-reporting | `CROP_BASE_URL` | 3002 | `/cases*`, `/crops`, `/admin-areas` |
@@ -153,8 +155,8 @@ Each base URL already ends in `/v1`; do not add it again.
 | Where the app runs | Host to use in every URL |
 |---|---|
 | Android emulator | `10.0.2.2` |
-| Phone on USB (easiest) | `127.0.0.1`, after `adb reverse tcp:3001 tcp:3001` (repeat for 3002, 3004, 3005, 3006) |
-| Phone on Wi-Fi | your PC's LAN IP (allow the five ports in the firewall) |
+| Phone on USB (easiest) | `127.0.0.1`, after `adb reverse tcp:8080 tcp:8080` |
+| Phone on Wi-Fi | your PC's LAN IP; start the backend with `GATEWAY_BIND=0.0.0.0` and allow port 8080 in the firewall |
 | Release build | the approved HTTPS URLs; HTTP and mocks are rejected |
 
 ---
